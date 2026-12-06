@@ -1,6 +1,6 @@
 # Aksa Inovasi Indonesia - Official Website
 
-Repositori resmi website **Aksa Inovasi Indonesia** (`www.aksainovasi.com`), organisasi non-pemerintah (NGO) berlegalitas resmi NIB yang berfokus pada pemberdayaan pemuda, inovasi sosial, dan kompetisi ilmiah tingkat nasional bersama **Pusat Bisnis Nasional (Pusbisnas)**.
+Repositori resmi website **Aksa Inovasi Indonesia** (`www.aksainovasi.com`), organisasi non-pemerintah (NGO) berlegalitas resmi pemerintah nasional Indonesia NIB yang berfokus pada pemberdayaan pemuda, inovasi sosial, dan kompetisi ilmiah tingkat nasional bersama **Pusat Bisnis Nasional (Pusbisnas)**.
 
 > **Menyalakan `#LenteraDampak` bagi Negeri.**
 
