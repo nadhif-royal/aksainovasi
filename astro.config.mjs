@@ -13,7 +13,8 @@ const redirects = {
 export default defineConfig({
   site: 'https://www.aksainovasi.com',
   trailingSlash: 'never',
-  build: { format: 'file' },
+  build: { format: 'file', inlineStylesheets: 'never' },
+  compressHTML: false,
   redirects,
   integrations: [sitemap()],
   vite: { plugins: [tailwindcss()] },
