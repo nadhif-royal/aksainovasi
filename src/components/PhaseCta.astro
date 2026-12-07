@@ -18,8 +18,8 @@ const wa = waLink('Halo panitia Golden Quill 2027, saya ingin bertanya.');
 {
   part === 'primary' && (
     <>
-      <a data-ph="pre judging" href={links.guidebook} class:list={['btn', primary, sm, extra]}>Baca Guidebook</a>
-      <a data-ph="early normal last" href={links.daftar} class:list={['btn', primary, sm, extra]}>Daftar Sekarang</a>
+      <a data-ph="judging" href={links.guidebook} class:list={['btn', primary, sm, extra]}>Baca Guidebook</a>
+      <a data-ph="pre early normal last" href={links.daftar} class:list={['btn', primary, sm, extra]}>Daftar Sekarang</a>
       <a data-ph="upload" href={wa} rel="noopener" class:list={['btn', primary, sm, extra]}>Hubungi Panitia</a>
       <a data-ph="done" href={site.instagram.aksa.url} rel="noopener" class:list={['btn', primary, sm, extra]}>Pantau Pengumuman</a>
     </>
@@ -28,8 +28,7 @@ const wa = waLink('Halo panitia Golden Quill 2027, saya ingin bertanya.');
 {
   part === 'secondary' && (
     <>
-      <button type="button" data-ph="pre" data-save-date class:list={['btn', secondary, sm, extra]}>Simpan Tanggal</button>
-      <a data-ph="early normal last upload done" href={links.guidebook} class:list={['btn', secondary, sm, extra]}>Baca Guidebook</a>
+      <a data-ph="pre early normal last upload done" href={links.guidebook} class:list={['btn', secondary, sm, extra]}>Baca Guidebook</a>
       <a data-ph="judging" href="#jadwal" class:list={['btn', secondary, sm, extra]}>Lihat Jadwal</a>
     </>
   )
