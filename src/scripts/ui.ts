@@ -90,7 +90,11 @@ document.addEventListener('keydown', (e) => {
 
 // 4. Tab. Satu fungsi melayani tab utama (dengan hash) dan sub-tab seperti poster.
 //    Tanpa JavaScript semua panel tampil berurutan, jadi isi tetap terbaca.
-const STICKY_TOP = 78; // harus sama dengan top pada .js .tabbar di global.css
+const STICKY_TOP = (() => {
+  const tb = document.querySelector<HTMLElement>('.tabbar');
+  const v = tb ? parseFloat(getComputedStyle(tb).top) : NaN;
+  return Number.isFinite(v) ? v : 80;
+})(); // dibaca dari top pada .js .tabbar di global.css
 
 function initTabs(rootEl: HTMLElement, main: boolean) {
   const tablist = rootEl.querySelector<HTMLElement>('[role="tablist"]');

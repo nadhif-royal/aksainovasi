@@ -34,12 +34,30 @@ import { links, site, waLink } from '../data/site';
       </div>
       <div class="flex flex-col">
         <p class="pb-2 text-sm font-bold text-gold">Kontak resmi</p>
-        <a class="footer-link" href={waLink()} rel="noopener">WhatsApp {site.whatsapp.display}</a>
-        <a class="footer-link whitespace-nowrap" href={`mailto:${site.email}`}>{site.email}</a>
-        <a class="footer-link" href={site.instagram.aksa.url} rel="noopener">Instagram {site.instagram.aksa.handle}</a>
-        <a class="footer-link" href={site.instagram.pusbisnas.url} rel="noopener">Instagram {site.instagram.pusbisnas.handle}</a>
-        <a class="footer-link" href={site.linkedin.aksa} rel="noopener">LinkedIn Aksa Inovasi</a>
-        <a class="footer-link" href={site.pusbisnasUrl} rel="noopener">www.pusbisnas.com</a>
+        <a class="contact-item" href={waLink()} rel="noopener" aria-label="WhatsApp">
+          <span class="contact-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5zM9.2 8.4c.2 2 2.6 4.4 4.7 4.8l1.1-1.1-1.7-1.2-.8.6c-.7-.4-1.4-1.1-1.8-1.8l.6-.8-1.2-1.7z"></path></svg></span>
+          <span>{site.whatsapp.display}</span>
+        </a>
+        <a class="contact-item" href={`mailto:${site.email}`} rel="noopener" aria-label="Email">
+          <span class="contact-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4zM4 7.5l8 6 8-6"></path></svg></span>
+          <span>{site.email}</span>
+        </a>
+        <a class="contact-item" href={site.instagram.aksa.url} rel="noopener" aria-label="Instagram Aksa Inovasi">
+          <span class="contact-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17.3 6.7h.01"></path></svg></span>
+          <span>{site.instagram.aksa.handle}</span>
+        </a>
+        <a class="contact-item" href={site.instagram.pusbisnas.url} rel="noopener" aria-label="Instagram Pusbisnas">
+          <span class="contact-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17.3 6.7h.01"></path></svg></span>
+          <span>{site.instagram.pusbisnas.handle}</span>
+        </a>
+        <a class="contact-item" href={site.linkedin.aksa} rel="noopener" aria-label="LinkedIn Aksa Inovasi">
+          <span class="contact-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h3.6v11H4zM5.8 4a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zM10 9h3.4v1.6c.6-1.1 1.8-1.9 3.5-1.9 3.2 0 3.7 2.1 3.7 4.8V20H17v-5.6c0-1.3-.3-2.3-1.6-2.3-1.4 0-1.8 1-1.8 2.3V20H10z"></path></svg></span>
+          <span>Aksa Inovasi</span>
+        </a>
+        <a class="contact-item" href={site.pusbisnasUrl} rel="noopener" aria-label="Website Pusbisnas">
+          <span class="contact-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg></span>
+          <span>www.pusbisnas.com</span>
+        </a>
       </div>
     </div>
     <div class="flex flex-wrap items-center justify-between gap-3 border-t border-white/20 pt-6 text-sm">

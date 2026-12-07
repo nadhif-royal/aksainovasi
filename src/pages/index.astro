@@ -37,7 +37,7 @@ const tabs = [
 ];
 
 const section = 'mx-auto w-full max-w-[1120px] px-4 sm:px-6';
-const pad = 'py-16 sm:py-24';
+const pad = 'py-14 sm:py-20';
 const collab = waLink('Halo Aksa Inovasi Indonesia, kami ingin mengajukan kolaborasi.');
 ---
 
@@ -47,15 +47,15 @@ const collab = waLink('Halo Aksa Inovasi Indonesia, kami ingin mengajukan kolabo
   <main id="konten">
 
     <!-- ============ HERO ============ -->
-    <section class="relative overflow-hidden bg-gradient-to-b from-white to-canvas">
-      <div class="hex-pattern pointer-events-none absolute inset-0 opacity-70 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" aria-hidden="true"></div>
-      <div class={`${section} relative grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.25fr_0.75fr]`}>
-        <div class="flex flex-col gap-6">
-          <p class="reveal inline-flex w-fit items-center gap-2.5 rounded-lg border border-gold bg-champagne px-3.5 py-2 text-xs font-bold tracking-[0.06em] text-gold-deep">
-            <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 0l6 3.5v7L6 14l-6-3.5v-7z" fill="#047857"></path></svg>
+    <section class="relative overflow-hidden bg-gradient-to-b from-[#d3f6e5] via-[#e6fbf0] to-canvas">
+      <div class="hex-pattern pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class={`${section} relative grid items-center gap-10 py-10 sm:py-14 lg:grid-cols-[1.25fr_0.75fr]`}>
+        <div class="flex flex-col gap-5">
+          <p class="reveal inline-flex w-fit items-center gap-3 rounded-full border-2 border-gold bg-champagne py-2 pl-4 pr-5 text-xs font-bold tracking-[0.06em] text-gold-deep">
+            <span class="live-dot" aria-hidden="true"></span>
             #LenteraDampak
           </p>
-          <h1 class="reveal font-display text-[40px] font-bold leading-[1.06] text-ink sm:text-[56px] lg:text-[58px]" style="--d:60ms">
+          <h1 class="reveal font-display text-[38px] font-bold leading-[1.22] text-ink sm:text-[54px] lg:text-[58px]" style="--d:60ms">
             Satu Gagasan Bisa <span class="mark-hl">Menyalakan Dampak.</span>
           </h1>
           <p class="reveal max-w-[560px] text-[17px]" style="--d:120ms">
@@ -67,8 +67,8 @@ const collab = waLink('Halo Aksa Inovasi Indonesia, kami ingin mengajukan kolabo
           </div>
           <div class="reveal flex flex-wrap items-center gap-3 text-sm text-muted" style="--d:240ms">
             <span>Didukung oleh</span>
-            <span class="inline-flex items-center gap-2 rounded-full border-2 border-line bg-white py-1 pl-2 pr-4 font-semibold text-ink">
-              <Image densities={[1, 2]} src={pusbisnasLogo} alt="" width={40} height={30} class="h-7 w-auto" />
+            <span class="inline-flex items-center gap-3 rounded-full border-2 border-line bg-white py-1.5 pl-4 pr-6 font-semibold text-ink">
+              <Image densities={[1, 2]} src={pusbisnasLogo} alt="" width={40} height={30} class="h-6 w-auto" />
               Pusat Bisnis Nasional (Pusbisnas)
             </span>
           </div>
@@ -103,7 +103,7 @@ const collab = waLink('Halo Aksa Inovasi Indonesia, kami ingin mengajukan kolabo
         <dl class="grid w-full max-w-[920px] gap-5 sm:grid-cols-3">
           {
             impact.stats.map((s, n) => (
-              <div class="stat-card reveal flex flex-col items-center gap-2 px-6 py-8" style={`--d:${n * 90}ms`}>
+              <div class="stat-card reveal flex flex-col items-center gap-2 px-4 py-7 text-center sm:px-6 sm:py-8" style={`--d:${n * 90}ms`}>
                 <dd class="m-0 font-display text-[52px] font-bold leading-none text-gold tabular-nums sm:text-[60px]" data-count={s.value}>{s.value.toLocaleString('id-ID')}+</dd>
                 <dt class="text-base font-medium text-cream">{s.label}</dt>
               </div>
@@ -134,7 +134,7 @@ const collab = waLink('Halo Aksa Inovasi Indonesia, kami ingin mengajukan kolabo
                     <p class="text-sm text-muted">{p.text}</p>
                   </div>
                 </div>
-                <dl class="grid grid-cols-3 gap-3 border-t border-line pt-5">
+                <dl class="grid grid-cols-3 gap-3 border-t-2 border-line pt-5 text-center">
                   {
                     p.stats.map((s) => (
                       <div>
@@ -144,7 +144,7 @@ const collab = waLink('Halo Aksa Inovasi Indonesia, kami ingin mengajukan kolabo
                     ))
                   }
                 </dl>
-                <a href={site.instagram.aksa.url} rel="noopener" class="link-quiet w-fit gap-1.5">Lihat pemenang di Instagram <span aria-hidden="true">&rarr;</span></a>
+                <a href={site.instagram.aksa.url} rel="noopener" class="link-quiet gap-1.5 self-center">Lihat pemenang di Instagram <span aria-hidden="true">&rarr;</span></a>
               </article>
             ))
           }
@@ -152,7 +152,7 @@ const collab = waLink('Halo Aksa Inovasi Indonesia, kami ingin mengajukan kolabo
 
         <a href={links.goldenQuill} class="promo-banner reveal flex flex-wrap items-center justify-between gap-5 rounded-2xl border-2 border-gold bg-champagne p-6 no-underline shadow-[0_10px_28px_rgb(250_204_21/0.25)]">
           <div class="flex items-center gap-4">
-            <Image densities={[1, 2]} src={emblem} alt="" width={64} height={64} class="promo-logo h-16 w-16 rounded-xl bg-deep object-contain p-1.5" />
+            <Image densities={[1, 2]} src={emblem} alt="" width={64} height={64} class="promo-logo h-16 w-16 rounded-xl bg-logo object-contain p-1.5" />
             <div>
               <p class="text-xs font-bold tracking-[0.12em] text-gold-deep">PROGRAM AKTIF</p>
               <p class="font-display text-2xl font-bold text-ink">{gq.name}</p>
