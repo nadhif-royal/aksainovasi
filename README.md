@@ -22,21 +22,39 @@ Repositori resmi website **Aksa Inovasi Indonesia** (`www.aksainovasi.com`), org
 
 ## Struktur Direktori
 
+Situs statis biasa: tanpa build, tanpa instalasi. Buka `index.html` langsung di browser pun jalan.
+
 ```text
 aksainovasi/
-├── assets/
-│   ├── logo-aksainovasi.webp
-│   ├── logo-goldenquill.webp
-│   ├── logo-pusbisnas.webp
-│   ├── logo-sdgscanvas.webp
-│   ├── logo-sdgsessay.webp
-│   ├── poster-goldenquill2027.webp
-│   ├── qrcode-guidebook.png
-│   └── qrcode-pendaftaran.png
+├── index.html              Beranda Aksa Inovasi (tab: Program, Tentang, Mengapa Bergabung, FAQ)
+├── golden-quill.html       Halaman lomba (tab: Ringkasan, Sub-Tema, Biaya, Hadiah, Penilaian, Poster, FAQ)
+├── 404.html                Halaman tidak ditemukan
+├── daftar.html, guidebook.html, template.html, pembayaran.html   pintasan tautan
+├── css/style.css           seluruh gaya
+├── js/main.js              animasi pembuka, tab, menu, animasi gulir
+├── js/golden-quill.js      hitung mundur, kalkulator biaya, pencari sub-tema, checklist, kalender
+├── assets/                 logo, poster, QR (berkas asli) + img/ (versi ringan) + fonts/
+├── favicon.ico, favicon.png, apple-touch-icon.png, og.jpg, robots.txt, sitemap-*.xml
+├── vercel.json             pintasan tautan dan header keamanan (dipakai Vercel)
 ├── LICENSE
 └── README.md
-
 ```
+
+## Cara Memasang
+
+1. Unggah seluruh isi folder ke repo GitHub (drag and drop), lalu commit.
+2. Vercel: Add New Project, pilih repo ini, Framework Preset **Other**, kosongkan Build Command dan Output Directory, Deploy.
+3. Domain: di Vercel buka Settings, Domains, tambahkan `aksainovasi.com` dan `www.aksainovasi.com`, lalu arahkan DNS di registrar sesuai petunjuk Vercel. Alamat `.vercel.app` tetap aktif.
+
+> Catatan hosting: paket Vercel Hobby hanya untuk penggunaan non-komersial. Karena lomba berbiaya, pertimbangkan Vercel Pro atau Cloudflare Pages.
+
+## Cara Mengubah Isi
+
+- **Teks, harga, FAQ:** buka `golden-quill.html` atau `index.html`, cari kalimatnya (Ctrl+F), ubah, simpan.
+- **Tanggal fase pendaftaran:** ada di `js/golden-quill.js` (cari `phaseTable`, `timeline`, `waves`) dan di skrip kecil dalam `<head>` kedua file HTML (cari `phaseTable`). Ubah ketiganya agar konsisten.
+- **Nomor WhatsApp:** cari `6283898049886` dan `838-9804-9886` di seluruh berkas.
+- **Warna dan gaya:** `css/style.css` dibuat dengan Tailwind sehingga satu baris panjang. Untuk perubahan desain yang besar, lebih aman memakai kode sumber Astro (disimpan terpisah).
+- Uji tampilan fase lain dengan `golden-quill.html?fase=early`, `normal`, `last`, `upload`, `judging`, `done`. Animasi pembuka: `?splash` memaksa tampil, `?nosplash` mematikan.
 
 ## Kontak & Media Sosial Resmi
 
