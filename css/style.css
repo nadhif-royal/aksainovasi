@@ -455,7 +455,7 @@ summary::-webkit-details-marker{display:none}
 .sm\:py-12{padding-block:calc(var(--spacing) * 12)}
 .sm\:py-14{padding-block:calc(var(--spacing) * 14)}
 .sm\:py-20{padding-block:calc(var(--spacing) * 20)}
-.sm\:pr-6{padding-right:calc(var(--spacing) * 6)}
+.sm\:pr-9{padding-right:calc(var(--spacing) * 9)}
 .sm\:pl-5{padding-left:calc(var(--spacing) * 5)}
 .sm\:text-\[17px\]{font-size:17px}
 .sm\:text-\[26px\]{font-size:26px}
