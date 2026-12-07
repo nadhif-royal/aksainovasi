@@ -1,0 +1,234 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import SectionHead from '../components/SectionHead.astro';
+import TabBar from '../components/TabBar.astro';
+import aksaLogo from '../assets/brand/aksa.webp';
+import pusbisnasLogo from '../assets/brand/pusbisnas.webp';
+import sdgsCanvas from '../assets/brand/sdgs-canvas.webp';
+import sdgsEssay from '../assets/brand/sdgs-essay.webp';
+import emblem from '../assets/brand/gq-emblem.webp';
+import { gq, phases } from '../data/golden-quill';
+import { impact, programs, reasons, homeFaqs } from '../data/aksa';
+import { links, site, waLink } from '../data/site';
+
+const title = 'Aksa Inovasi Indonesia | Menyalakan #LenteraDampak bagi Negeri';
+const description =
+  'Aksa Inovasi Indonesia membuka ruang bagi pelajar, mahasiswa, dan pemuda untuk menguji ide, mengasah nalar, dan menawarkan solusi bagi negeri. Program aktif: Golden Quill 2027.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Aksa Inovasi Indonesia',
+  url: site.url,
+  logo: `${site.url}/apple-touch-icon.png`,
+  email: site.email,
+  slogan: site.tagline,
+  sameAs: [site.instagram.aksa.url, site.linkedin.aksa],
+};
+
+const tabs = [
+  { key: 'program', label: 'Program' },
+  { key: 'tentang', label: 'Tentang Kami' },
+  { key: 'mengapa', label: 'Mengapa Bergabung' },
+  { key: 'faq', label: 'FAQ' },
+];
+
+const section = 'mx-auto w-full max-w-[1120px] px-4 sm:px-6';
+const pad = 'py-16 sm:py-24';
+const collab = waLink('Halo Aksa Inovasi Indonesia, kami ingin mengajukan kolaborasi.');
+---
+
+<Base title={title} description={description} path="/" jsonLd={jsonLd} splash="home">
+  <Nav variant="home" />
+
+  <main id="konten">
+
+    <!-- ============ HERO ============ -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-white to-canvas">
+      <div class="hex-pattern pointer-events-none absolute inset-0 opacity-70 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" aria-hidden="true"></div>
+      <div class={`${section} relative grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.25fr_0.75fr]`}>
+        <div class="flex flex-col gap-6">
+          <p class="reveal inline-flex w-fit items-center gap-2.5 rounded-lg border border-gold bg-champagne px-3.5 py-2 text-xs font-bold tracking-[0.06em] text-gold-deep">
+            <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 0l6 3.5v7L6 14l-6-3.5v-7z" fill="#8a6512"></path></svg>
+            #LenteraDampak &middot; Didukung Pusbisnas
+          </p>
+          <h1 class="reveal font-display text-[40px] font-bold leading-[1.06] text-ink sm:text-[56px] lg:text-[64px]" style="--d:60ms">
+            Satu Gagasan Bisa <span class="text-gold-grad">Menyalakan Dampak.</span>
+          </h1>
+          <p class="reveal max-w-[560px] text-[17px]" style="--d:120ms">
+            Aksa Inovasi Indonesia membuka ruang bagi pelajar, mahasiswa, dan pemuda untuk menguji ide, mengasah nalar, dan menawarkan solusi bagi negeri.
+          </p>
+          <div class="reveal flex flex-wrap items-center gap-4" style="--d:180ms">
+            <a href={links.goldenQuill} class="btn btn-primary">Ikuti Golden Quill 2027</a>
+            <a href="#dampak" class="btn btn-outline">Lihat Dampak Kami</a>
+          </div>
+        </div>
+
+        <a href={links.goldenQuill} class="on-dark reveal group relative flex flex-col gap-4 overflow-hidden rounded-2xl bg-[#03241c] p-6 text-white no-underline shadow-[0_28px_56px_rgb(5_36_29/0.26)] transition-transform duration-300 hover:-translate-y-1.5" style="--d:140ms" aria-label="Buka halaman Golden Quill 2027">
+          <div class="hex-pattern-dark pointer-events-none absolute inset-0" aria-hidden="true"></div>
+          <p class="relative inline-flex w-fit items-center gap-2 rounded-md bg-gold px-3 py-1 text-xs font-bold tracking-wide text-ink">
+            {phases.map((p) => <span data-ph={p.id}>{p.id === 'pre' ? 'SEGERA DIBUKA, 8 DESEMBER' : p.id === 'done' ? 'PEMENANG DIUMUMKAN' : p.id === 'judging' ? 'PENJURIAN BERLANGSUNG' : p.id === 'upload' ? 'PENDAFTARAN DITUTUP' : 'PENDAFTARAN DIBUKA'}</span>)}
+          </p>
+          <div class="relative flex items-center gap-4">
+            <Image densities={[1, 2]} src={emblem} alt="" width={84} height={84} class="h-[84px] w-[84px] flex-none object-contain" />
+            <div>
+              <p class="font-display text-[26px] font-bold leading-tight text-gold">{gq.name}</p>
+              <p class="text-sm text-cream">{gq.subtitle}, 100% daring</p>
+            </div>
+          </div>
+          <p class="relative text-sm text-cream">{gq.prizeLabel} dan benefit senilai {gq.benefitValue} untuk peserta. Mulai Rp15.000 per karya untuk individu.</p>
+          <span class="relative inline-flex items-center gap-2 text-sm font-semibold text-gold">
+            Lihat detail lomba
+            <svg class="transition-transform duration-200 group-hover:translate-x-1.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ ANGKA DAMPAK ============ -->
+    <section id="dampak" class="on-dark relative overflow-hidden border-t-[3px] border-gold bg-ink py-16 text-white sm:py-20">
+      <div class="hex-pattern-dark pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class={`${section} relative flex flex-col items-center gap-10 text-center`}>
+        <SectionHead eyebrow={impact.eyebrow} title={impact.title} dark />
+        <dl class="grid w-full max-w-[880px] gap-8 sm:grid-cols-3">
+          {
+            impact.stats.map((s, n) => (
+              <div class="reveal flex flex-col items-center gap-1" style={`--d:${n * 90}ms`}>
+                <dd class="m-0 font-display text-[56px] font-bold leading-none text-gold tabular-nums sm:text-[64px]" data-count={s.value}>{s.value.toLocaleString('id-ID')}+</dd>
+                <dt class="text-base text-cream">{s.label}</dt>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="max-w-[560px] text-sm text-cream">{impact.note}</p>
+      </div>
+    </section>
+
+    <div data-tabs="main">
+      <TabBar tabs={tabs} label="Tentang Aksa Inovasi Indonesia" />
+    <div role="tabpanel" id="program" aria-labelledby="tab-program" class="is-active">
+    <!-- ============ REKAM JEJAK PROGRAM ============ -->
+    <section class={pad}>
+      <div class={`${section} flex flex-col gap-10`}>
+        <SectionHead title="Program yang Sudah Berjalan" lead="Dua kompetisi SDGs yang kami selenggarakan bersama Pusbisnas pada Juli sampai September 2026." />
+        <div class="grid gap-5 md:grid-cols-2">
+          {
+            programs.map((p, n) => (
+              <article class="card card-lift reveal flex flex-col gap-6 p-7" style={`--d:${n * 90}ms`}>
+                <div class="flex items-center gap-4">
+                  <span class="flex h-20 w-20 flex-none items-center justify-center overflow-hidden rounded-xl border border-line bg-white p-2">
+                    <Image densities={[1, 2]} src={p.id === 'canvas' ? sdgsCanvas : sdgsEssay} alt={`Logo ${p.name}`} width={72} class="max-h-full max-w-full object-contain" />
+                  </span>
+                  <div>
+                    <h3 class="text-xl font-bold text-ink">{p.name}</h3>
+                    <p class="text-sm text-muted">{p.text}</p>
+                  </div>
+                </div>
+                <dl class="grid grid-cols-3 gap-3 border-t border-line pt-5">
+                  {
+                    p.stats.map((s) => (
+                      <div>
+                        <dd class="m-0 font-display text-[34px] font-bold leading-none text-gold-deep tabular-nums" data-count={s.value}>{s.value}+</dd>
+                        <dt class="text-[13px] text-muted">{s.label}</dt>
+                      </div>
+                    ))
+                  }
+                </dl>
+                <a href={site.instagram.aksa.url} rel="noopener" class="link-quiet w-fit">Lihat pemenang di Instagram</a>
+              </article>
+            ))
+          }
+        </div>
+
+        <a href={links.goldenQuill} class="reveal card card-lift flex flex-wrap items-center justify-between gap-5 border-gold bg-champagne p-6 no-underline">
+          <div class="flex items-center gap-4">
+            <Image densities={[1, 2]} src={emblem} alt="" width={64} height={64} class="h-16 w-16 rounded-xl bg-ink object-contain p-1.5" />
+            <div>
+              <p class="text-xs font-bold tracking-[0.12em] text-gold-deep">PROGRAM AKTIF</p>
+              <p class="font-display text-2xl font-bold text-ink">{gq.name}</p>
+              <p class="text-sm text-muted">Lomba esai nasional, deadline 31 Januari 2027.</p>
+            </div>
+          </div>
+          <span class="btn btn-primary">Buka Halaman Lomba</span>
+        </a>
+      </div>
+    </section>
+    </div>
+
+    <!-- ============ TENTANG ============ -->
+    <section role="tabpanel" id="tentang" aria-labelledby="tab-tentang" class={`bg-white ${pad}`}>
+      <div class={`${section} grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr]`}>
+        <div class="reveal mx-auto grid w-full max-w-[360px] place-items-center rounded-3xl border border-line bg-canvas p-10">
+          <Image densities={[1, 2]} src={aksaLogo} alt="Logo Aksa Inovasi Indonesia: huruf A dengan nyala lentera" width={280} class="h-auto w-full" />
+        </div>
+        <div class="reveal flex flex-col gap-5" style="--d:100ms">
+          <h2 class="font-display text-[28px] font-bold leading-tight text-ink sm:text-[34px]">Kami Menyebutnya Lentera Dampak.</h2>
+          <span class="gold-rule reveal-rule" aria-hidden="true"></span>
+          <p class="text-[17px]">Aksa Inovasi Indonesia adalah organisasi non-pemerintah yang berfokus pada pemberdayaan pemuda, inovasi sosial, dan pembangunan berkelanjutan. Kami percaya gagasan yang baik perlu tempat untuk diuji, dihargai, dan diteruskan.</p>
+          <p class="text-[15px] text-muted">Setiap program kami dirancang dengan penilaian yang terbuka dan penyelenggaraan yang bisa dipertanggungjawabkan, bersama Pusat Bisnis Nasional (Pusbisnas).</p>
+          <div class="flex items-center gap-4 pt-2">
+            <Image densities={[1, 2]} src={pusbisnasLogo} alt="Pusbisnas, Pusat Bisnis Nasional" width={72} class="h-14 w-auto" />
+            <p class="text-sm text-muted">Mitra penyelenggara dan supervisi nasional.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ALASAN BERGABUNG ============ -->
+    <section role="tabpanel" id="mengapa" aria-labelledby="tab-mengapa" class={pad}>
+      <div class={`${section} flex flex-col gap-10`}>
+        <SectionHead title="Mengapa Bergabung" />
+        <div class="grid gap-5 md:grid-cols-3">
+          {
+            reasons.map((r, n) => (
+              <article class="card card-lift reveal flex flex-col gap-3 p-7" style={`--d:${n * 80}ms`}>
+                <span class="hex-clip card-icon grid h-12 w-11 place-items-center bg-ink font-bold text-gold">{n + 1}</span>
+                <h3 class="text-lg font-bold text-ink">{r.title}</h3>
+                <p class="text-sm text-muted">{r.text}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section role="tabpanel" id="faq" aria-labelledby="tab-faq" class={`bg-white ${pad}`}>
+      <div class="mx-auto flex w-full max-w-[720px] flex-col gap-3 px-4 sm:px-6">
+        <div class="pb-6"><SectionHead title="Pertanyaan yang Sering Muncul" /></div>
+        {
+          homeFaqs.map((f, n) => (
+            <details class="faq reveal rounded-xl border border-line bg-canvas" style={`--d:${(n % 4) * 40}ms`}>
+              <summary class="flex min-h-[56px] cursor-pointer items-center justify-between gap-4 px-5 py-3 font-semibold text-ink">
+                <span>{f.q}</span>
+                <svg class="faq-plus flex-none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6512" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+              </summary>
+              <p class="px-5 pb-5 text-[15px] text-body">{f.a}</p>
+            </details>
+          ))
+        }
+        <p class="pt-4 text-center text-sm text-muted">Pertanyaan lain? Tulis ke {site.email} atau WhatsApp {site.whatsapp.display}.</p>
+      </div>
+    </section>
+    </div>
+
+    <!-- ============ KOLABORASI ============ -->
+    <section class={`on-dark relative overflow-hidden border-t-[3px] border-gold bg-ink text-center text-white ${pad}`}>
+      <div class="hex-pattern-dark pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class="relative mx-auto flex w-full max-w-[720px] flex-col items-center gap-5 px-4 sm:px-6">
+        <h2 class="reveal font-display text-[30px] font-bold leading-tight sm:text-[42px]">Mari Menyalakan Lebih Banyak Dampak.</h2>
+        <p class="reveal text-cream">Terbuka untuk media partner, sponsor, dan komunitas.</p>
+        <div class="reveal flex flex-wrap justify-center gap-4">
+          <a href={collab} rel="noopener" class="btn btn-gold">Ajukan Kolaborasi</a>
+          <a href={`mailto:${site.email}`} class="btn btn-ghost-light">Kirim Email</a>
+        </div>
+        <p class="reveal text-sm text-cream">WhatsApp {site.whatsapp.display}</p>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+</Base>

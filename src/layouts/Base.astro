@@ -1,0 +1,114 @@
+---
+import '../styles/global.css';
+import { Image } from 'astro:assets';
+import emblem from '../assets/brand/gq-emblem.webp';
+import aksaMark from '../assets/brand/aksa-mark.webp';
+import { phaseTable } from '../data/golden-quill';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  ogImage?: string;
+  jsonLd?: Record<string, unknown>;
+  /** Animasi pembuka sekali per sesi. Tanpa prop ini, tidak ada animasi. */
+  splash?: 'gq' | 'home';
+}
+const { title, description, path = '/', ogImage = '/og.jpg', jsonLd, splash } = Astro.props;
+const canonical = new URL(path, site.url).toString();
+const og = new URL(ogImage, site.url).toString();
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#05241D" />
+    <meta name="author" content={site.name} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+
+    <!-- Tentukan fase pendaftaran sebelum halaman digambar agar tidak berkedip.
+         Uji tampilan fase lain lewat ?fase=early, normal, last, upload, judging, done. -->
+    <script is:inline define:vars={{ phaseTable }}>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        var q = new URLSearchParams(location.search).get('fase');
+        var now = Date.now();
+        var cur = phaseTable[0].id;
+        phaseTable.forEach(function (p) {
+          if (now >= p.from) cur = p.id;
+        });
+        if (q && phaseTable.some(function (p) { return p.id === q; })) cur = q;
+        d.setAttribute('data-phase', cur);
+
+        // Animasi pembuka: sekali per sesi, dilewati bila gerak dikurangi atau ada tautan #bagian.
+        // Uji ulang dengan ?splash, matikan dengan ?nosplash.
+        try {
+          var force = /[?&]splash(=|&|$)/.test(location.search);
+          var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var seen = sessionStorage.getItem('aksa-splash');
+          if (force || (!calm && !seen && !location.hash && !/[?&]nosplash/.test(location.search))) {
+            d.classList.add('splash-on');
+            sessionStorage.setItem('aksa-splash', '1');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body id="top">
+    {
+      splash && (
+        <div id="splash" aria-hidden="true">
+          <div class="hex-pattern-dark absolute inset-0"></div>
+          <div class="sp-center">
+            <div class="sp-badge">
+              <svg class="sp-ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"></circle><circle class="r2" cx="100" cy="100" r="80"></circle></svg>
+              {splash === 'gq' ? <Image src={emblem} alt="" width={120} height={120} loading="eager" /> : <Image src={aksaMark} alt="" width={120} height={120} loading="eager" />}
+            </div>
+            <div class="sp-row">
+              <span></span>
+              <p class="sp-title">{splash === 'gq' ? 'GOLDEN QUILL 2027' : 'AKSA INOVASI'}</p>
+              <span></span>
+            </div>
+            <p class="sp-sub">{splash === 'gq' ? 'National Essay Competition' : 'Menyalakan #LenteraDampak bagi Negeri'}</p>
+          </div>
+        </div>
+      )
+    }
+    <a
+      href="#konten"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-ink focus:px-4 focus:py-3 focus:text-white"
+    >
+      Lewati ke konten utama
+    </a>
+    <slot />
+    <script>
+      import '../scripts/ui.ts';
+    </script>
+  </body>
+</html>

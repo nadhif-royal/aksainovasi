@@ -1,0 +1,36 @@
+---
+// Tombol yang berubah sesuai fase pendaftaran. Tampil/sembunyi lewat atribut data-ph (lihat global.css).
+import { links, site, waLink } from '../data/site';
+
+interface Props {
+  part: 'primary' | 'secondary';
+  size?: 'sm' | 'md';
+  tone?: 'light' | 'dark';
+  class?: string;
+}
+const { part, size = 'md', tone = 'light', class: extra = '' } = Astro.props;
+const sm = size === 'sm' ? 'btn-sm' : '';
+const primary = tone === 'dark' ? 'btn-gold' : 'btn-primary';
+const secondary = tone === 'dark' ? 'btn-ghost-light' : 'btn-outline';
+const wa = waLink('Halo panitia Golden Quill 2027, saya ingin bertanya.');
+---
+
+{
+  part === 'primary' && (
+    <>
+      <a data-ph="pre judging" href={links.guidebook} class:list={['btn', primary, sm, extra]}>Baca Guidebook</a>
+      <a data-ph="early normal last" href={links.daftar} class:list={['btn', primary, sm, extra]}>Daftar Sekarang</a>
+      <a data-ph="upload" href={wa} rel="noopener" class:list={['btn', primary, sm, extra]}>Hubungi Panitia</a>
+      <a data-ph="done" href={site.instagram.aksa.url} rel="noopener" class:list={['btn', primary, sm, extra]}>Pantau Pengumuman</a>
+    </>
+  )
+}
+{
+  part === 'secondary' && (
+    <>
+      <button type="button" data-ph="pre" data-save-date class:list={['btn', secondary, sm, extra]}>Simpan Tanggal</button>
+      <a data-ph="early normal last upload done" href={links.guidebook} class:list={['btn', secondary, sm, extra]}>Baca Guidebook</a>
+      <a data-ph="judging" href="#jadwal" class:list={['btn', secondary, sm, extra]}>Lihat Jadwal</a>
+    </>
+  )
+}

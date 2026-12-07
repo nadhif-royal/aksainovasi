@@ -1,0 +1,713 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import SectionHead from '../components/SectionHead.astro';
+import PhaseCta from '../components/PhaseCta.astro';
+import TabBar from '../components/TabBar.astro';
+import poster1 from '../assets/poster-goldenquill2027.webp';
+import poster2 from '../assets/poster-goldenquill2027-slide2.webp';
+import poster3 from '../assets/poster-goldenquill2027-slide3.webp';
+import mark from '../assets/brand/gq-mark.webp';
+import aksaLogo from '../assets/brand/aksa.webp';
+import pusbisnasLogo from '../assets/brand/pusbisnas.webp';
+import sdgsCanvas from '../assets/brand/sdgs-canvas.webp';
+import sdgsEssay from '../assets/brand/sdgs-essay.webp';
+import qrGuidebook from '../assets/qrcode-guidebook.png';
+import qrDaftar from '../assets/qrcode-pendaftaran.png';
+import { gq, phases, timeline, waves, topics, rubric, checklist, awards, benefits, steps, faqs, posters, eligibility, rules } from '../data/golden-quill';
+import { impact, programs } from '../data/aksa';
+import { links, site } from '../data/site';
+
+const rp = (n: number) => 'Rp' + n.toLocaleString('id-ID');
+const title = 'GOLDEN QUILL 2027, Lomba Esai Nasional | Aksa Inovasi Indonesia x Pusbisnas';
+const description =
+  'Lomba esai nasional 100% daring untuk siswa SMA/SMK/MA, mahasiswa D3/D4/S1, dan pemuda 15 sampai 27 tahun. Tanpa presentasi, mulai Rp15.000. Deadline 31 Januari 2027.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: 'GOLDEN QUILL 2027 National Essay Competition',
+  description,
+  startDate: '2026-12-08T00:00:00+07:00',
+  endDate: '2027-02-06T23:59:59+07:00',
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode',
+  location: { '@type': 'VirtualLocation', url: 'https://www.aksainovasi.com/golden-quill' },
+  image: ['https://www.aksainovasi.com/og.jpg'],
+  organizer: [
+    { '@type': 'Organization', name: 'Aksa Inovasi Indonesia', url: 'https://www.aksainovasi.com' },
+    { '@type': 'Organization', name: 'Pusat Bisnis Nasional (Pusbisnas)', url: 'https://www.pusbisnas.com' },
+  ],
+  offers: {
+    '@type': 'Offer',
+    url: 'https://www.aksainovasi.com/golden-quill',
+    price: '15000',
+    priceCurrency: 'IDR',
+    availability: 'https://schema.org/InStock',
+    validFrom: '2026-12-08T00:00:00+07:00',
+  },
+};
+
+const posterImgs = [poster1, poster2, poster3];
+const tabs = [
+  { key: 'ringkasan', label: 'Ringkasan & Linimasa' },
+  { key: 'subtema', label: 'Sub-Tema' },
+  { key: 'biaya', label: 'Biaya & Daftar' },
+  { key: 'hadiah', label: 'Hadiah & Benefit' },
+  { key: 'penilaian', label: 'Penilaian & Format' },
+  { key: 'poster', label: 'Poster' },
+  { key: 'faq', label: 'FAQ & Transparansi' },
+];
+
+const section = 'mx-auto w-full max-w-[1120px] px-4 sm:px-6';
+const pad = 'py-16 sm:py-24';
+---
+
+<Base title={title} description={description} path="/golden-quill" jsonLd={jsonLd} splash="gq">
+  <Nav variant="gq" />
+
+  <main id="konten">
+
+    <!-- ============ HERO ============ -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-white to-canvas">
+      <div class="hex-pattern pointer-events-none absolute inset-0 opacity-70 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" aria-hidden="true"></div>
+      <div class={`${section} relative grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-[1.12fr_0.88fr] lg:py-20`}>
+        <div class="flex flex-col gap-6">
+          <p class="reveal inline-flex w-fit items-center gap-2.5 rounded-lg border border-gold bg-champagne px-3.5 py-2 text-xs font-bold tracking-[0.06em] text-gold-deep">
+            <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 0l6 3.5v7L6 14l-6-3.5v-7z" fill="#8a6512"></path></svg>
+            {phases.map((p) => <span data-ph={p.id}>{p.badge}</span>)}
+          </p>
+
+          <div class="reveal flex flex-col gap-2" style="--d:60ms">
+            <p class="text-[13px] font-semibold tracking-[0.18em] text-muted">{gq.subtitle.toUpperCase()}</p>
+            <h1 class="font-display text-[40px] font-bold leading-[1.05] text-ink sm:text-[56px] lg:text-[64px]">
+              GOLDEN QUILL <span class="text-gold-grad">2027</span>
+            </h1>
+            <p class="font-display text-[22px] font-semibold italic leading-snug text-gold-deep sm:text-[28px]">{gq.tagline}</p>
+          </div>
+
+          <p class="reveal max-w-[560px] text-[17px] text-body" style="--d:120ms">
+            Lomba esai nasional 100% daring untuk siswa SMA/SMK/MA, mahasiswa D3/D4/S1, dan pemuda umum 15 sampai 27 tahun. Tanpa presentasi, cukup kirim naskah PDF.
+          </p>
+
+          <div class="reveal grid overflow-hidden rounded-xl border border-line border-t-4 border-t-gold bg-white shadow-[0_12px_32px_rgb(5_36_29/0.07)] sm:grid-cols-2" style="--d:180ms">
+            <div class="flex flex-col px-5 py-4">
+              <span class="text-[13px] text-muted">Total Hadiah</span>
+              <span class="font-display text-[28px] font-bold leading-tight text-ink">Jutaan Rupiah</span>
+            </div>
+            <div class="flex flex-col bg-champagne px-5 py-4">
+              <span class="text-[13px] text-muted">Benefit untuk peserta, senilai</span>
+              <span class="font-display text-[28px] font-bold leading-tight text-gold-deep">{gq.benefitValue}</span>
+            </div>
+          </div>
+
+          <ul class="reveal flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-ink" style="--d:220ms">
+            {
+              ['Mulai Rp15.000 per karya', 'Individu atau tim sampai 3 orang', `Deadline ${gq.deadlineLabel}`].map((f) => (
+                <li class="flex items-center gap-2">
+                  <svg width="9" height="10" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 0l6 3.5v7L6 14l-6-3.5v-7z" fill="#d8ac58"></path></svg>
+                  {f}
+                </li>
+              ))
+            }
+          </ul>
+
+          <div class="reveal flex flex-wrap items-center gap-4" style="--d:260ms">
+            <PhaseCta part="primary" />
+            <PhaseCta part="secondary" />
+            <a href={links.template} class="link-quiet">Unduh Template Esai</a>
+            <a href="#poster" class="link-quiet">Lihat poster resmi</a>
+          </div>
+
+          <div class="reveal flex flex-col gap-2" style="--d:300ms" data-ph="pre early normal last upload judging">
+            <p class="text-[13px] font-semibold text-muted" data-cd-label>Pendaftaran dibuka dalam</p>
+            <div class="grid max-w-[400px] grid-cols-4 gap-2" role="timer" aria-label="Hitung mundur">
+              {
+                [
+                  ['d', 'hari'],
+                  ['h', 'jam'],
+                  ['m', 'menit'],
+                  ['s', 'detik'],
+                ].map(([k, l]) => (
+                  <div class="rounded-lg border border-line bg-white py-2 text-center">
+                    <div class="font-display text-[28px] font-bold leading-tight text-ink tabular-nums" data-cd={k}>00</div>
+                    <div class="text-xs text-muted">{l}</div>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal flex flex-col items-center gap-5" style="--d:140ms">
+          <div class="float-slow relative w-full max-w-[420px]" data-tilt>
+            <div class="emblem-frame relative overflow-hidden rounded-2xl bg-[#03241c] p-2.5 shadow-[0_32px_64px_rgb(5_36_29/0.28)]">
+              <div class="hex-pattern-dark relative rounded-[10px] border border-gold px-6 py-8">
+                <Image src={mark} alt="Emblem Golden Quill 2027: pena bulu emas dalam bingkai lingkaran dan daun laurel" widths={[360, 720]} sizes="(min-width: 1024px) 380px, 80vw" width={720} loading="eager" class="mx-auto h-auto w-full" />
+                <div class="emblem-shine" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-5 rounded-xl border border-line bg-white px-6 py-3">
+            <Image densities={[1, 2]} src={aksaLogo} alt="Aksa Inovasi Indonesia" width={52} class="h-[46px] w-auto" />
+            <span class="h-9 w-px bg-gold" aria-hidden="true"></span>
+            <Image densities={[1, 2]} src={pusbisnasLogo} alt="Pusbisnas, Pusat Bisnis Nasional" width={64} class="h-[56px] w-auto" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BUKTI PENYELENGGARA ============ -->
+    <section class="on-dark border-t-[3px] border-gold bg-ink text-white" aria-label="Rekam jejak penyelenggara">
+      <div class={`${section} flex flex-wrap items-center justify-between gap-6 py-8`}>
+        <p class="max-w-[300px] text-sm text-cream">Dari penyelenggara <strong class="text-white">SDGs Competition 2026</strong>, Juli sampai September 2026</p>
+        <dl class="flex flex-wrap gap-x-14 gap-y-5">
+          {
+            impact.stats.map((s) => (
+              <div>
+                <dt class="sr-only">{s.label}</dt>
+                <dd class="m-0">
+                  <span class="font-display text-[40px] font-bold leading-none text-gold tabular-nums" data-count={s.value}>
+                    {s.value.toLocaleString('id-ID')}+
+                  </span>
+                  <span class="block text-[13px]">{s.label}</span>
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
+
+    <div data-tabs="main">
+      <TabBar tabs={tabs} label="Informasi Golden Quill 2027" />
+
+    <!-- ============ TAB 1: RINGKASAN & LINIMASA ============ -->
+    <div role="tabpanel" id="ringkasan" aria-labelledby="tab-ringkasan" class="is-active">
+      <section class={pad}>
+        <div class={`${section} flex flex-col gap-14`}>
+        <div class="reveal mx-auto flex max-w-[820px] flex-col items-center gap-3 text-center">
+          <p class="text-xs font-bold tracking-[0.16em] text-gold-deep">TEMA UTAMA</p>
+          <blockquote class="font-display text-[22px] font-semibold leading-snug text-ink sm:text-[28px]">&ldquo;{gq.theme}&rdquo;</blockquote>
+          <span class="gold-rule reveal-rule" aria-hidden="true"></span>
+        </div>
+          <div class="flex flex-col gap-8">
+            <SectionHead title="Siapa yang Bisa Ikut" lead="Terbuka untuk tiga kelompok peserta dari seluruh Indonesia." />
+            <div class="grid gap-4 md:grid-cols-3">
+              {
+                eligibility.map((e, n) => (
+                  <article class="card card-lift reveal flex items-start gap-4 p-6" style={`--d:${n * 70}ms`}>
+                    <span class="hex-clip card-icon grid h-14 w-12 flex-none place-items-center bg-ink">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d8ac58" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={e.icon}></path></svg>
+                    </span>
+                    <div>
+                      <h3 class="text-lg font-bold text-ink">{e.title}</h3>
+                      <p class="text-sm text-muted">{e.text}</p>
+                    </div>
+                  </article>
+                ))
+              }
+            </div>
+            <ul class="reveal grid gap-x-8 gap-y-3 rounded-xl border border-gold bg-champagne p-6 text-sm text-ink sm:grid-cols-2">
+              {
+                rules.map((r) => (
+                  <li class="flex items-start gap-3">
+                    <svg class="mt-1.5 flex-none" width="9" height="10" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 0l6 3.5v7L6 14l-6-3.5v-7z" fill="#8a6512"></path></svg>
+                    {r}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    <section id="jadwal" class={`border-y border-line bg-white ${pad}`}>
+      <div class="mx-auto flex w-full max-w-[820px] flex-col gap-8 px-4 sm:px-6">
+        <SectionHead title="Catat Tanggalnya" lead="Seluruh rangkaian berlangsung daring. Semua waktu dalam WIB." />
+        <ol class="flex flex-col gap-2.5">
+          {
+            timeline.map((s, n) => (
+              <li class="stage reveal" style={`--d:${n * 40}ms`} data-start={s.start} data-end={s.end} data-state="upcoming">
+                <span class="stage-dot" aria-hidden="true"></span>
+                <div class="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-4 gap-y-1">
+                  <div class="flex flex-col">
+                    <span class="font-semibold text-ink">{s.name}</span>
+                    <span class="text-sm text-muted">{s.date}{s.note ? `, ${s.note.toLowerCase()}` : ''}</span>
+                  </div>
+                  <span class="js-status text-xs font-bold text-gold-deep"></span>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="reveal flex flex-wrap items-center justify-center gap-x-6 gap-y-2" data-ph="pre early normal last upload judging">
+          <button type="button" data-save-date class="btn btn-outline btn-sm">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 11h18"></path></svg>
+            Simpan semua tanggal ke kalender
+          </button>
+          <p class="text-[13px] text-muted">Mengunduh file .ics dengan pengingat sehari sebelumnya.</p>
+        </div>
+      </div>
+    </section>
+
+      <section class={pad}>
+        <div class={`${section} flex flex-col gap-12`}>
+          <SectionHead title="Fokus pada Tulisanmu" />
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            [
+              { t: 'Tanpa presentasi', d: 'Penilaian dari naskah PDF yang kamu kirim. Tidak ada babak final pitching.', i: 'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 14h8M8 17h5' },
+              { t: 'Tanpa surat terpisah', d: 'Cukup centang pernyataan keaslian karya di formulir. Tidak perlu surat orisinalitas.', i: 'M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8 12l3 3 5-6' },
+              { t: 'AI sebagai alat bantu', d: 'Boleh untuk riset, ide, dan penyuntingan. Gagasan inti tetap milikmu.', i: 'M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM19 16l1 2 2 1-2 1-1 2-1-2-2-1 2-1z' },
+              { t: 'Sampai 3 karya', d: 'Tim yang sama boleh mengirim beberapa judul. Tiap karya didaftarkan dan dibayar terpisah.', i: 'M8 3h10a2 2 0 0 1 2 2v12M6 7h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z' },
+            ].map((c, n) => (
+              <article class="card card-lift reveal flex flex-col gap-3 p-6" style={`--d:${n * 70}ms`}>
+                <svg class="card-icon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#8a6512" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={c.i}></path></svg>
+                <h3 class="text-lg font-bold text-ink">{c.t}</h3>
+                <p class="text-sm text-muted">{c.d}</p>
+              </article>
+            ))
+          }
+        </div>
+        </div>
+      </section>
+    </div>
+
+
+    <!-- ============ TAB 2: SUB-TEMA ============ -->
+    <section role="tabpanel" id="subtema" aria-labelledby="tab-subtema" class={`bg-white ${pad}`}>
+      <div class={`${section} flex flex-col gap-8`}>
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div class="reveal flex max-w-[620px] flex-col gap-3">
+            <h2 class="font-display text-[28px] font-bold leading-tight text-ink sm:text-[34px]">Apa pun Jurusanmu, Ada Ruang untuk Gagasanmu</h2>
+            <span class="gold-rule reveal-rule" aria-hidden="true"></span>
+            <p class="text-muted">Pilih 1 dari 12 kluster atau kategori Sub Tema Lainnya. Ketik jurusanmu, lalu buka kartunya untuk melihat fokus gagasan.</p>
+          </div>
+          <div class="reveal flex w-full flex-col gap-1.5 sm:w-[360px]">
+            <label for="topic-search" class="text-[13px] font-semibold text-ink">Cari jurusan atau topik</label>
+            <div class="relative">
+              <svg class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#57606a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+              <input id="topic-search" type="search" autocomplete="off" placeholder="Contoh: Informatika, Hukum, Gizi" class="min-h-[48px] w-full rounded-lg border border-[#8a8577] bg-canvas pl-10 pr-3 text-[15px] text-body placeholder:text-muted" />
+            </div>
+            <p id="topic-count" class="text-xs text-muted" aria-live="polite">13 kategori</p>
+          </div>
+        </div>
+
+        <div id="topic-grid" class="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {
+            topics.map((t, n) => (
+              <details class="topic reveal rounded-xl border border-line bg-canvas transition-[border-color,box-shadow] duration-200 open:border-gold open:bg-white" style={`--d:${(n % 3) * 60}ms`} data-topic data-text={`${t.name} ${t.majors} ${t.focus}`.toLowerCase()}>
+                <summary class="flex cursor-pointer items-start gap-3.5 px-5 py-[18px]">
+                  <span class="hex-clip grid h-11 w-10 flex-none place-items-center bg-ink text-sm font-bold text-gold">{t.no}</span>
+                  <span class="flex min-w-0 flex-col gap-1">
+                    <span class="font-semibold leading-snug text-ink">{t.name}</span>
+                    <span class="text-[13px] leading-relaxed text-muted">{t.majors}</span>
+                  </span>
+                </summary>
+                <div class="px-5 pb-5 pl-[74px] text-sm text-body">
+                  <p>{t.focus}</p>
+                  <p class={`mt-3 inline-block rounded-md px-2.5 py-1 text-xs font-semibold ${t.best ? 'bg-champagne text-gold-deep' : 'bg-line/60 text-muted'}`}>{t.best ? 'Berhak Best Paper Award sub-tema' : 'Tanpa Best Paper Award'}</p>
+                </div>
+              </details>
+            ))
+          }
+        </div>
+        <p id="topic-empty" class="hidden rounded-xl border border-dashed border-gold-deep bg-champagne p-5 text-center text-sm">Belum ada yang cocok. Gagasan lintas disiplin bisa masuk ke Sub Tema Lainnya.</p>
+        <p class="text-[13px] text-muted">12 kluster utama memperebutkan Best Paper Award per sub-tema, masing-masing 1 pemenang. Sub Tema Lainnya tidak termasuk Best Paper, tetapi tetap bisa meraih Juara, Harapan, Special Distinction, dan Finalis.</p>
+      </div>
+    </section>
+
+
+    <!-- ============ TAB 3: BIAYA & CARA DAFTAR ============ -->
+    <div role="tabpanel" id="biaya" aria-labelledby="tab-biaya">
+    <section class={`bg-white ${pad}`}>
+      <div class="mx-auto flex w-full max-w-[920px] flex-col gap-8 px-4 sm:px-6">
+        <SectionHead title="Satu Karya, Satu Biaya Jelas" lead="Biaya dihitung per judul karya. Pendaftar individu lebih hemat Rp5.000 di setiap gelombang." />
+
+        <div class="reveal overflow-x-auto rounded-xl border border-line">
+          <table class="w-full min-w-[560px] border-collapse text-center">
+            <caption class="sr-only">Biaya pendaftaran per karya menurut gelombang</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="bg-ink p-4 text-left text-[13px] font-semibold text-white">Peserta</th>
+                {
+                  waves.map((w) => (
+                    <th scope="col" data-wave={w.id} class="wave-head p-4 text-sm font-semibold text-white transition-colors">
+                      {w.name}
+                      <span class="block text-xs font-normal text-gold">{w.period}</span>
+                    </th>
+                  ))
+                }
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="border-b border-line p-4 text-left font-semibold text-ink">Individu<span class="block text-xs font-normal text-muted">1 orang</span></th>
+                {waves.map((w) => <td data-wave={w.id} class="wave-cell border-b border-line px-2 py-5 font-display text-2xl font-bold text-ink">{rp(w.individu)}</td>)}
+              </tr>
+              <tr>
+                <th scope="row" class="p-4 text-left font-semibold text-ink">Tim<span class="block text-xs font-normal text-muted">2 sampai 3 orang</span></th>
+                {waves.map((w) => <td data-wave={w.id} class="wave-cell px-2 py-5 font-display text-2xl font-bold text-ink">{rp(w.tim)}</td>)}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="reveal grid gap-4 md:grid-cols-[1.1fr_1fr]">
+          <div id="calc" class="card flex flex-col gap-5 p-6" data-ph="pre early normal last">
+            <div>
+              <h3 class="text-lg font-bold text-ink">Hitung biayamu</h3>
+              <p class="text-sm text-muted">Sesuai tarif gelombang yang sedang berlaku.</p>
+            </div>
+            <fieldset class="flex flex-col gap-2">
+              <legend class="mb-1 text-[13px] font-semibold text-ink">Kamu mendaftar sebagai</legend>
+              <div class="grid grid-cols-2 gap-2">
+                {
+                  [
+                    ['individu', 'Individu'],
+                    ['tim', 'Tim 2 sampai 3 orang'],
+                  ].map(([v, l], n) => (
+                    <label class="cursor-pointer">
+                      <input type="radio" name="calc-type" value={v} class="peer sr-only" checked={n === 0} />
+                      <span class="flex min-h-[48px] items-center justify-center rounded-lg border-2 border-line bg-canvas px-2 text-center text-sm font-semibold text-ink transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gold-deep">{l}</span>
+                    </label>
+                  ))
+                }
+              </div>
+            </fieldset>
+            <fieldset class="flex flex-col gap-2">
+              <legend class="mb-1 text-[13px] font-semibold text-ink">Jumlah karya (maksimal 3)</legend>
+              <div class="grid grid-cols-3 gap-2">
+                {
+                  [1, 2, 3].map((q) => (
+                    <label class="cursor-pointer">
+                      <input type="radio" name="calc-qty" value={q} class="peer sr-only" checked={q === 1} />
+                      <span class="flex min-h-[48px] items-center justify-center rounded-lg border-2 border-line bg-canvas text-sm font-semibold text-ink transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gold-deep">{q} karya</span>
+                    </label>
+                  ))
+                }
+              </div>
+            </fieldset>
+            <div class="rounded-lg bg-champagne p-4" aria-live="polite">
+              <p class="font-display text-[32px] font-bold leading-none text-ink tabular-nums" id="calc-total">Rp15.000</p>
+              <p class="mt-1.5 text-[13px] text-muted" id="calc-detail">1 karya x Rp15.000, gelombang Early Bird</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-4">
+            <div class="rounded-xl border border-gold bg-champagne p-5 text-center font-semibold text-ink">Setiap pendaftaran valid mendapat benefit senilai {gq.benefitValue} untuk peserta.</div>
+            <ul class="flex list-disc flex-col gap-2 pl-5 text-sm text-muted marker:text-gold-deep">
+              <li>Kuota Early Bird terbatas. Jika penuh lebih awal, tarif langsung naik ke gelombang berikutnya dan diumumkan di Instagram penyelenggara.</li>
+              <li>Pembayaran lewat QRIS. Kode QRIS ada di guidebook Bab 8 dan formulir pendaftaran; unggah bukti bayar di formulir, tanpa konfirmasi manual ke WhatsApp.</li>
+              <li>Biaya yang sudah dibayar tidak dapat dikembalikan, kecuali terjadi force majeure.</li>
+            </ul>
+            <div class="flex flex-wrap gap-3">
+              <a href={links.guidebook} class="btn btn-outline btn-sm">Lihat QRIS di guidebook</a>
+              <a href={links.pembayaran} class="link-quiet">Tautan alternatif unduh QRIS</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="daftar" class={`border-t border-line ${pad}`}>
+      <div class={`${section} flex flex-col gap-10`}>
+        <SectionHead title="Enam Langkah Menuju Naskah Terkirim" />
+        <ol class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {
+            steps.map((s, n) => (
+              <li class="card card-lift reveal flex gap-4 bg-white p-5" style={`--d:${(n % 3) * 70}ms`}>
+                <span class="hex-clip grid h-11 w-10 flex-none place-items-center bg-ink font-bold text-gold">{n + 1}</span>
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-semibold text-ink">{s.title}</h3>
+                  <p class="text-sm text-muted">{s.text}</p>
+                  {s.link && <a href={s.link.href} class="link-quiet !min-h-[36px]">{s.link.label}</a>}
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+
+        <div class="reveal mx-auto flex w-full max-w-[760px] flex-wrap items-center justify-center gap-x-10 gap-y-6 rounded-xl border border-gold bg-champagne p-6">
+          <div class="flex max-w-[260px] flex-col gap-1">
+            <p class="font-bold text-ink">Buka dari laptop, lanjut di HP</p>
+            <p class="text-sm text-muted">Pindai dengan kamera ponsel untuk membuka guidebook atau formulir.</p>
+          </div>
+          <div class="flex gap-5">
+            <figure class="flex flex-col items-center gap-1.5">
+              <Image densities={[1, 2]} src={qrGuidebook} alt="Kode QR menuju guidebook Golden Quill 2027" width={112} height={112} class="rounded-lg border border-line bg-white p-1.5" />
+              <figcaption class="text-xs font-semibold text-ink">Guidebook</figcaption>
+            </figure>
+            <figure class="flex flex-col items-center gap-1.5" data-ph="early normal last">
+              <Image densities={[1, 2]} src={qrDaftar} alt="Kode QR menuju formulir pendaftaran Golden Quill 2027" width={112} height={112} class="rounded-lg border border-line bg-white p-1.5" />
+              <figcaption class="text-xs font-semibold text-ink">Pendaftaran</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="reveal flex flex-wrap items-center justify-center gap-4">
+          <PhaseCta part="primary" />
+        </div>
+      </div>
+    </section>
+    </div>
+
+
+    <!-- ============ TAB 4: HADIAH & BENEFIT ============ -->
+    <div role="tabpanel" id="hadiah" aria-labelledby="tab-hadiah">
+    <section class={pad}>
+      <div class="mx-auto flex w-full max-w-[920px] flex-col gap-4 px-4 sm:px-6">
+        <div class="reveal flex flex-col items-center gap-3 pb-6 text-center">
+          <h2 class="font-display text-[28px] font-bold leading-tight text-ink sm:text-[34px]">Karya Terbaik Layak Dirayakan</h2>
+          <span class="gold-rule reveal-rule" aria-hidden="true"></span>
+          <p class="font-display text-2xl font-semibold italic text-gold-deep">{gq.prizeLabel}</p>
+        </div>
+        {
+          awards.map((a, n) =>
+            a.hero ? (
+              <div class="on-dark award-row reveal flex flex-wrap items-center gap-x-6 gap-y-2 rounded-xl border border-gold bg-ink px-6 py-6 text-white" style={`--d:${n * 50}ms`}>
+                <svg class="flex-none" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#d8ac58" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21c-4-2-5.5-7-3.5-12M17 21c4-2 5.5-7 3.5-12M4 13c2 0 3 1 3 3M20 13c-2 0-3 1-3 3M4.5 9c2 0 3 1 3 3M19.5 9c-2 0-3 1-3 3"></path><path d="M12 4l1.8 3.7 4 .6-2.9 2.8.7 4L12 13.2 8.4 15l.7-4-2.9-2.8 4-.6z"></path></svg>
+                <h3 class="font-display text-2xl font-bold text-gold md:w-[300px] md:flex-none">{a.title}</h3>
+                <p class="min-w-[240px] flex-1 text-sm text-cream">{a.text}</p>
+              </div>
+            ) : (
+              <div class="award-row reveal flex flex-wrap items-center gap-x-6 gap-y-1.5 rounded-xl border border-line bg-white px-6 py-[18px]" style={`--d:${n * 50}ms`}>
+                <h3 class="font-display text-xl font-bold text-ink md:w-[300px] md:flex-none">{a.title}</h3>
+                <p class="min-w-[240px] flex-1 text-sm text-body">{a.text}</p>
+              </div>
+            )
+          )
+        }
+        <p class="reveal pt-2 text-center text-[13px] text-muted">Hadiah uang tunai dicairkan 7 sampai 14 hari kerja setelah pengumuman dan verifikasi data ketua tim.</p>
+      </div>
+    </section>
+
+    <section id="benefit" class={`on-dark relative overflow-hidden bg-ink text-white ${pad}`}>
+      <div class="hex-pattern-dark pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class={`${section} relative flex flex-col gap-10`}>
+        <div class="reveal flex flex-col items-center gap-3 text-center">
+          <h2 class="font-display text-[28px] font-bold leading-tight sm:text-[34px]">Setiap Karya Membawa Pulang Sesuatu</h2>
+          <span class="gold-rule reveal-rule" aria-hidden="true"></span>
+          <p class="font-display text-2xl font-semibold italic text-gold">Benefit senilai {gq.benefitValue} untuk peserta</p>
+          <p class="max-w-[640px] text-sm text-cream">Untuk individu atau tim yang menyelesaikan pendaftaran dan mengumpulkan karya secara valid. Tautan dibagikan setelah pengumuman 6 Februari 2027.</p>
+        </div>
+        <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            benefits.map((b, n) => (
+              <li class="card-dark reveal flex flex-col gap-2 rounded-xl border border-forest-line bg-white/[0.03] p-5 transition-[transform,border-color] duration-200" style={`--d:${(n % 4) * 60}ms`}>
+                <h3 class="text-base font-bold text-gold">{b.title}</h3>
+                <p class="text-sm text-cream">{b.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+    </div>
+
+
+    <!-- ============ TAB 5: PENILAIAN & FORMAT ============ -->
+    <section role="tabpanel" id="penilaian" aria-labelledby="tab-penilaian" class={pad}>
+      <div class={`${section} grid items-start gap-10 lg:grid-cols-[1.1fr_0.9fr]`}>
+        <div class="flex flex-col gap-6">
+          <div class="reveal flex flex-col gap-3">
+            <h2 class="font-display text-[28px] font-bold leading-tight text-ink sm:text-[34px]">Lima Aspek, Bobot Setara</h2>
+            <span class="gold-rule reveal-rule" aria-hidden="true"></span>
+            <p class="text-muted">Rubrik terbuka sejak awal. Skor penilaianmu dibagikan lewat grup WhatsApp setelah pengumuman pemenang.</p>
+          </div>
+          <ol class="flex flex-col gap-5">
+            {
+              rubric.map((r, n) => (
+                <li class="reveal flex gap-4" style={`--d:${n * 60}ms`}>
+                  <span class="w-14 flex-none font-display text-xl font-bold text-gold-deep">20%</span>
+                  <div class="flex min-w-0 flex-1 flex-col gap-1.5">
+                    <h3 class="font-semibold text-ink">{r.title}</h3>
+                    <p class="text-sm text-muted">{r.text}</p>
+                    <div class="rubric-bar reveal-bar mt-1" style={`--d:${200 + n * 80}ms`} aria-hidden="true"><span></span></div>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+
+        <div class="reveal card flex flex-col gap-4 border-t-4 border-t-gold p-6" style="--d:100ms">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h3 class="text-xl font-bold text-ink">Cek format sebelum unggah</h3>
+              <p class="text-sm text-muted">Centang satu per satu. Progresmu tersimpan di perangkat ini.</p>
+            </div>
+            <button type="button" id="check-reset" class="min-h-[44px] flex-none px-2 text-[13px] font-semibold text-gold-deep underline underline-offset-4">Atur ulang</button>
+          </div>
+          <ul id="checklist" class="flex flex-col">
+            {
+              checklist.map((c, n) => (
+                <li class="border-b border-line last:border-0">
+                  <label class="check-item relative flex min-h-[48px] cursor-pointer items-start gap-3 py-3">
+                    <input type="checkbox" data-i={n} />
+                    <span class="check-box mt-0.5" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d8ac58" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>
+                    </span>
+                    <span class="check-text text-sm">{c}</span>
+                  </label>
+                </li>
+              ))
+            }
+          </ul>
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between text-[13px] font-semibold text-ink">
+              <span id="check-progress">0 dari {checklist.length} terpenuhi</span>
+              <span id="check-done" class="hidden text-gold-deep">Siap diunggah</span>
+            </div>
+            <div class="h-1.5 overflow-hidden rounded-full bg-line"><div id="check-bar" class="h-full w-full origin-left scale-x-0 rounded-full bg-gradient-to-r from-forest to-gold transition-transform duration-500"></div></div>
+          </div>
+          <a href={links.template} class="btn btn-outline">Unduh Template Esai</a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ TAB 6: POSTER ============ -->
+    <section role="tabpanel" id="poster" aria-labelledby="tab-poster" class={`bg-white ${pad}`}>
+      <div class={`${section} flex flex-col gap-10`}>
+        <SectionHead title="Poster Resmi" lead="Slide 1 adalah poster utama yang memuat seluruh ketentuan. Slide 2 dan 3 merangkum benefit dan akses cepat." />
+        <div data-tabs="poster" class="mx-auto grid w-full max-w-[1020px] items-start gap-8 lg:grid-cols-[minmax(0,460px)_1fr] lg:gap-12">
+          {
+            posters.map((p, n) => (
+              <figure role="tabpanel" id={`poster-${p.id}`} aria-labelledby={`tab-poster-${p.id}`} class:list={['m-0 lg:col-start-1 lg:row-start-1', n === 0 && 'is-active']}>
+                <div class="poster-frame">
+                  <Image src={posterImgs[n]} alt={p.alt} widths={[480, 720, 920]} sizes="(min-width: 1024px) 460px, 92vw" class="h-auto w-full rounded-lg" loading={n === 0 ? 'eager' : 'lazy'} />
+                </div>
+                <figcaption class="mt-4 flex flex-wrap items-center justify-center gap-3">
+                  <button type="button" class="btn btn-outline btn-sm" data-zoom data-full={posterImgs[n].src} data-alt={p.alt}>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4M11 8v6M8 11h6"></path></svg>
+                    Perbesar
+                  </button>
+                  <a href={posterImgs[n].src} download={p.file} class="btn btn-primary btn-sm">Unduh slide {n + 1}</a>
+                </figcaption>
+              </figure>
+            ))
+          }
+          <div class="order-first flex flex-col gap-3 lg:order-none lg:col-start-2 lg:row-start-1">
+            <p class="text-xs font-bold tracking-[0.16em] text-gold-deep">PILIH SLIDE</p>
+            <div role="tablist" aria-label="Slide poster" class="flex flex-col gap-3">
+              {
+                posters.map((p, n) => (
+                  <button type="button" role="tab" class="poster-tab" id={`tab-poster-${p.id}`} data-key={`poster-${p.id}`} aria-controls={`poster-${p.id}`} aria-selected={n === 0 ? 'true' : 'false'} tabindex={n === 0 ? 0 : -1}>
+                    <span class="hex-clip grid h-12 w-11 flex-none place-items-center bg-ink text-sm font-bold text-gold">{p.no}</span>
+                    <span class="flex flex-col gap-0.5">
+                      <span class="font-semibold text-ink">{p.title}{n === 0 && <span class="ml-2 rounded bg-gold px-1.5 py-0.5 align-middle text-[10px] font-bold tracking-wide text-ink">UTAMA</span>}</span>
+                      <span class="hidden text-[13px] leading-snug text-muted sm:block">{p.text}</span>
+                    </span>
+                  </button>
+                ))
+              }
+            </div>
+            <p class="pt-2 text-[13px] text-muted">Nomor kontak panitia di poster: WhatsApp {site.whatsapp.display}. Poster dapat dibagikan bebas untuk membantu teman mendaftar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <dialog id="poster-dialog" class="poster-dialog" aria-label="Poster diperbesar">
+      <form method="dialog" class="absolute -top-12 right-0">
+        <button class="btn btn-gold btn-sm" aria-label="Tutup poster">Tutup</button>
+      </form>
+      <img id="poster-dialog-img" src="" alt="" class="h-auto max-h-[90vh] w-auto max-w-full rounded-lg bg-white" />
+    </dialog>
+
+
+    <!-- ============ TAB 7: FAQ & TRANSPARANSI ============ -->
+    <div role="tabpanel" id="faq" aria-labelledby="tab-faq">
+    <section class={`bg-white ${pad}`}>
+      <div class="mx-auto flex w-full max-w-[720px] flex-col gap-3 px-4 sm:px-6">
+        <div class="pb-6"><SectionHead title="Jelas Sebelum Mendaftar" /></div>
+        {
+          faqs.map((f, n) => (
+            <details class="faq reveal rounded-xl border border-line bg-canvas" style={`--d:${(n % 4) * 40}ms`}>
+              <summary class="flex min-h-[56px] cursor-pointer items-center justify-between gap-4 px-5 py-3 font-semibold text-ink">
+                <span>{f.q}</span>
+                <svg class="faq-plus flex-none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6512" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+              </summary>
+              <p class="px-5 pb-5 text-[15px] text-body">{f.a}</p>
+            </details>
+          ))
+        }
+        <p class="pt-4 text-center text-sm text-muted">Belum terjawab? Hubungi panitia lewat WhatsApp {site.whatsapp.display}.</p>
+      </div>
+    </section>
+
+    <section class={pad}>
+      <div class={`${section} flex flex-col gap-8`}>
+        <SectionHead title="Rekam Jejak Penyelenggara" lead="Angka pendaftar program SDGs Competition 2026, bukan pendaftar Golden Quill." />
+        <div class="grid gap-4 md:grid-cols-2">
+          {
+            programs.map((p, n) => (
+              <article class="card card-lift reveal flex flex-col gap-5 p-6" style={`--d:${n * 80}ms`}>
+                <div class="flex items-center gap-4">
+                  <span class="flex h-16 w-16 flex-none items-center justify-center overflow-hidden rounded-lg border border-line bg-white p-1.5">
+                    <Image densities={[1, 2]} src={p.id === 'canvas' ? sdgsCanvas : sdgsEssay} alt={`Logo ${p.name}`} width={56} class="max-h-full max-w-full object-contain" />
+                  </span>
+                  <div>
+                    <h3 class="text-lg font-bold text-ink">{p.name}</h3>
+                    <p class="text-sm text-muted">{p.text}</p>
+                  </div>
+                </div>
+                <dl class="grid grid-cols-3 gap-2">
+                  {
+                    p.stats.map((s) => (
+                      <div>
+                        <dd class="m-0 font-display text-[30px] font-bold leading-none text-gold-deep tabular-nums" data-count={s.value}>{s.value}+</dd>
+                        <dt class="text-[13px] text-muted">{s.label}</dt>
+                      </div>
+                    ))
+                  }
+                </dl>
+              </article>
+            ))
+          }
+        </div>
+
+        <div class="reveal flex flex-col gap-5 rounded-xl border border-gold bg-champagne p-7">
+          <h3 class="font-display text-2xl font-bold text-ink">Biaya Daftar dan Hadiah Dipisah</h3>
+          <div class="grid gap-6 text-sm md:grid-cols-3">
+            <div><p class="mb-1 font-bold text-ink">Biaya pendaftaran</p>Seluruhnya untuk operasional: sistem digital, media partner, panitia, honor juri independen, fasilitas peserta, dan penerbitan e-sertifikat.</div>
+            <div><p class="mb-1 font-bold text-ink">Hadiah uang tunai</p>Berasal dari sponsor, donatur, dan atau anggaran penyelenggara. Tidak bergantung pada jumlah pendaftar dan bebas unsur judi.</div>
+            <div><p class="mb-1 font-bold text-ink">Sisa dana operasional</p>Dikelola penyelenggara untuk keberlanjutan program pemuda, pendidikan, dan inovasi sosial.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    </div>
+
+    <!-- ============ PENUTUP ============ -->
+    <section class={`on-dark relative overflow-hidden border-t-[3px] border-gold bg-ink text-center text-white ${pad}`}>
+      <div class="hex-pattern-dark pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class="relative mx-auto flex w-full max-w-[760px] flex-col items-center gap-5 px-4 sm:px-6">
+        <h2 class="reveal font-display text-[30px] font-bold leading-tight sm:text-[42px]">Gagasanmu Tidak Akan Dinilai Jika Tidak Dikirim.</h2>
+        <p class="reveal text-cream">Daftar, susun naskahmu, lalu unggah sebelum 31 Januari 2027.</p>
+        <div class="reveal flex flex-wrap justify-center gap-4">
+          <PhaseCta part="primary" tone="dark" />
+          <PhaseCta part="secondary" tone="dark" />
+        </div>
+        <p class="reveal pt-4 font-display italic text-gold">{gq.slogan}</p>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+  <div class="h-20 md:hidden" aria-hidden="true"></div>
+
+  <div id="sticky-cta" class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 p-3 shadow-[0_-8px_24px_rgb(5_36_29/0.08)] backdrop-blur md:hidden">
+    <PhaseCta part="primary" class="w-full" />
+  </div>
+
+  <script>
+    import '../scripts/golden-quill.ts';
+  </script>
+</Base>

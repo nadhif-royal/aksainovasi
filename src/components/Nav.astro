@@ -1,0 +1,89 @@
+---
+import { Image } from 'astro:assets';
+import emblem from '../assets/brand/gq-emblem.webp';
+import aksaMark from '../assets/brand/aksa-mark.webp';
+import PhaseCta from './PhaseCta.astro';
+import { links, site } from '../data/site';
+
+interface Props {
+  variant: 'gq' | 'home';
+}
+const { variant } = Astro.props;
+const home = variant === 'home';
+
+// Di halaman bertab, tautan menu membuka tab yang sesuai (lihat src/scripts/ui.ts).
+const items = home
+  ? [
+      { href: '#dampak', label: 'Dampak' },
+      { href: '#program', label: 'Program' },
+      { href: '#tentang', label: 'Tentang' },
+      { href: '#faq', label: 'FAQ' },
+    ]
+  : [
+      { href: '#ringkasan', label: 'Ringkasan' },
+      { href: '#subtema', label: 'Sub-Tema' },
+      { href: '#biaya', label: 'Biaya' },
+      { href: '#hadiah', label: 'Hadiah' },
+      { href: '#faq', label: 'FAQ' },
+    ];
+---
+
+<header class="sticky top-0 z-50 px-3 pt-3 sm:px-5">
+  <div class="nav-pill relative mx-auto flex min-h-[60px] w-full max-w-[1120px] items-center justify-between gap-3 rounded-full border border-line bg-white/85 py-1.5 pl-2.5 pr-2 backdrop-blur-md">
+    <span class="pointer-events-none absolute inset-0 overflow-hidden rounded-full" aria-hidden="true"><span id="scroll-progress"></span></span>
+
+    <a href={home ? '/' : links.goldenQuill} class="relative flex min-w-0 items-center gap-2.5 whitespace-nowrap no-underline" aria-label={home ? 'Aksa Inovasi Indonesia, beranda' : 'Golden Quill 2027, awal halaman'}>
+      {
+        home ? (
+          <span class="grid h-10 w-10 flex-none place-items-center rounded-full bg-champagne ring-1 ring-line">
+            <Image densities={[1, 2]} src={aksaMark} alt="" width={28} height={28} class="h-7 w-7 object-contain" />
+          </span>
+        ) : (
+          <span class="grid h-10 w-10 flex-none place-items-center rounded-full bg-ink">
+            <Image densities={[1, 2]} src={emblem} alt="" width={30} height={30} class="h-[30px] w-[30px] object-contain" />
+          </span>
+        )
+      }
+      <span class="flex min-w-0 flex-col leading-tight">
+        <span class="font-display text-[16px] font-bold text-ink sm:text-[17px]">{home ? site.name : 'Golden Quill 2027'}</span>
+        <span class="hidden text-xs text-muted sm:block">{home ? '#LenteraDampak' : 'Aksa Inovasi x Pusbisnas'}</span>
+      </span>
+    </a>
+
+    <nav aria-label="Menu utama" class="relative hidden items-center gap-0.5 lg:flex">
+      {items.map((i) => <a class="nav-link" href={i.href}>{i.label}</a>)}
+      {!home && <a class="nav-link" href="/">Beranda Aksa</a>}
+      {home && <a class="nav-link" href="#kontak">Kontak</a>}
+    </nav>
+
+    <div class="relative flex items-center gap-2">
+      <div class="hidden sm:block">
+        {home ? <a href={links.goldenQuill} class="btn btn-primary btn-sm">Golden Quill 2027</a> : <PhaseCta part="primary" size="sm" />}
+      </div>
+      <button
+        type="button"
+        id="menu-toggle"
+        class="grid h-11 w-11 place-items-center rounded-full border border-line bg-white lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Buka menu"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#05241D" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path id="menu-icon-open" d="M4 7h16M4 12h16M4 17h16"></path>
+          <path id="menu-icon-close" class="hidden" d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="mx-auto mt-2 hidden w-full max-w-[1120px] rounded-2xl border border-line bg-white p-2 shadow-[0_18px_44px_rgb(5_36_29/0.16)] lg:hidden">
+    <nav aria-label="Menu seluler" class="flex flex-col">
+      {items.map((i) => <a class="flex min-h-[48px] items-center rounded-lg px-3 text-[15px] font-medium text-body no-underline hover:bg-champagne" href={i.href}>{i.label}</a>)}
+      {!home && <a class="flex min-h-[48px] items-center rounded-lg px-3 text-[15px] font-medium text-body no-underline hover:bg-champagne" href="/">Beranda Aksa</a>}
+      {home && <a class="flex min-h-[48px] items-center rounded-lg px-3 text-[15px] font-medium text-body no-underline hover:bg-champagne" href="#kontak">Kontak</a>}
+    </nav>
+    <div class="p-2 pt-1 sm:hidden">
+      {home ? <a href={links.goldenQuill} class="btn btn-primary w-full">Golden Quill 2027</a> : <PhaseCta part="primary" class="w-full" />}
+    </div>
+  </div>
+</header>

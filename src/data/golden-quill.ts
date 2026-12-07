@@ -1,0 +1,210 @@
+// Data Golden Quill 2027. Sumber: Guidebook versi 5 Desember 2026 (23.14 WIB).
+// Semua tanggal memakai zona WIB (+07:00).
+
+export const WIB = '+07:00';
+export const at = (iso: string) => new Date(`${iso}${WIB}`).getTime();
+
+export const gq = {
+  name: 'GOLDEN QUILL 2027',
+  subtitle: 'National Essay Competition',
+  tagline: 'Tulis Gagasanmu. Beri Arah bagi Masa Depan.',
+  slogan: "Empowering Critical Minds, Writing the Nation's Future.",
+  theme: 'Menulis Masa Depan: Nalar Kritis Generasi Muda sebagai Katalis Inovasi dan Transformasi Indonesia',
+  deadlineLabel: '31 Januari 2027, 23.59 WIB',
+  prizeLabel: 'Total Hadiah Jutaan Rupiah',
+  benefitValue: 'Rp1.200.000++',
+};
+
+// ---------- Fase pendaftaran (dipakai skrip fase dan tampilan) ----------
+export type PhaseId = 'pre' | 'early' | 'normal' | 'last' | 'upload' | 'judging' | 'done';
+
+export interface Phase {
+  id: PhaseId;
+  from: string; // ISO tanpa zona, WIB
+  badge: string;
+  countdownLabel: string;
+  countdownTo: string | null;
+}
+
+export const phases: Phase[] = [
+  { id: 'pre', from: '1970-01-01T00:00:00', badge: 'PENDAFTARAN DIBUKA 8 DESEMBER 2026', countdownLabel: 'Pendaftaran dibuka dalam', countdownTo: '2026-12-08T00:00:00' },
+  { id: 'early', from: '2026-12-08T00:00:00', badge: 'EARLY BIRD DIBUKA SAMPAI 10 JANUARI', countdownLabel: 'Early Bird berakhir dalam', countdownTo: '2027-01-11T00:00:00' },
+  { id: 'normal', from: '2027-01-11T00:00:00', badge: 'HARGA NORMAL SAMPAI 20 JANUARI', countdownLabel: 'Harga Normal berakhir dalam', countdownTo: '2027-01-21T00:00:00' },
+  { id: 'last', from: '2027-01-21T00:00:00', badge: 'LAST CALL, PENDAFTARAN TUTUP 30 JANUARI', countdownLabel: 'Pendaftaran ditutup dalam', countdownTo: '2027-01-31T00:00:00' },
+  { id: 'upload', from: '2027-01-31T00:00:00', badge: 'PENDAFTARAN DITUTUP, UNGGAH NASKAH HARI INI', countdownLabel: 'Batas unggah naskah dalam', countdownTo: '2027-02-01T00:00:00' },
+  { id: 'judging', from: '2027-02-01T00:00:00', badge: 'PENJURIAN NASKAH BERLANGSUNG', countdownLabel: 'Pengumuman pemenang dalam', countdownTo: '2027-02-06T00:00:00' },
+  { id: 'done', from: '2027-02-06T00:00:00', badge: 'PEMENANG DIUMUMKAN 6 FEBRUARI 2027', countdownLabel: '', countdownTo: null },
+];
+
+// Versi ringkas untuk skrip di browser.
+export const phaseTable = phases.map((p) => ({
+  id: p.id,
+  from: at(p.from),
+  badge: p.badge,
+  label: p.countdownLabel,
+  to: p.countdownTo ? at(p.countdownTo) : null,
+}));
+
+// ---------- Lini masa ----------
+export interface Stage {
+  name: string;
+  date: string;
+  start: string;
+  end: string;
+  note?: string;
+}
+
+export const timeline: Stage[] = [
+  { name: 'Gelombang 1: Early Bird', date: '8 Desember 2026 sampai 10 Januari 2027', start: '2026-12-08T00:00:00', end: '2027-01-10T23:59:59', note: 'Kuota terbatas' },
+  { name: 'Gelombang 2: Normal Price', date: '11 sampai 20 Januari 2027', start: '2027-01-11T00:00:00', end: '2027-01-20T23:59:59' },
+  { name: 'Gelombang 3: Last Call', date: '21 sampai 26 Januari 2027', start: '2027-01-21T00:00:00', end: '2027-01-26T23:59:59' },
+  { name: 'Gelombang Extended', date: '27 sampai 30 Januari 2027', start: '2027-01-27T00:00:00', end: '2027-01-30T23:59:59' },
+  { name: 'Batas akhir pengumpulan karya', date: '31 Januari 2027, pukul 23.59 WIB', start: '2027-01-31T00:00:00', end: '2027-01-31T23:59:59' },
+  { name: 'Penjurian naskah', date: '1 sampai 5 Februari 2027', start: '2027-02-01T00:00:00', end: '2027-02-05T23:59:59' },
+  { name: 'Pengumuman pemenang', date: '6 Februari 2027', start: '2027-02-06T00:00:00', end: '2027-02-06T23:59:59' },
+];
+
+// Acara untuk file kalender (.ics) pada tombol Simpan Tanggal.
+export const calendarEvents = [
+  { title: 'Golden Quill 2027: pendaftaran dibuka', start: '2026-12-08T08:00:00', hours: 1 },
+  { title: 'Golden Quill 2027: Early Bird berakhir hari ini', start: '2027-01-10T08:00:00', hours: 1 },
+  { title: 'Golden Quill 2027: harga Normal berakhir hari ini', start: '2027-01-20T08:00:00', hours: 1 },
+  { title: 'Golden Quill 2027: pendaftaran ditutup hari ini', start: '2027-01-30T08:00:00', hours: 1 },
+  { title: 'Golden Quill 2027: batas unggah naskah 23.59 WIB', start: '2027-01-31T20:00:00', hours: 4 },
+  { title: 'Golden Quill 2027: pengumuman pemenang', start: '2027-02-06T09:00:00', hours: 1 },
+];
+
+// ---------- Biaya ----------
+export type WaveId = 'early' | 'normal' | 'last';
+export const waves: { id: WaveId; name: string; period: string; individu: number; tim: number }[] = [
+  { id: 'early', name: 'Early Bird', period: '8 Des sampai 10 Jan', individu: 15000, tim: 20000 },
+  { id: 'normal', name: 'Normal', period: '11 sampai 20 Jan', individu: 25000, tim: 30000 },
+  { id: 'last', name: 'Last Call dan Extended', period: '21 sampai 30 Jan', individu: 34000, tim: 39000 },
+];
+
+// ---------- Sub-tema ----------
+export interface Topic { no: string; name: string; majors: string; focus: string; best: boolean }
+export const topics: Topic[] = [
+  { no: '1', name: 'Teknologi, AI dan Transformasi Digital', majors: 'Informatika, Sistem Informasi, Teknik Elektro, Sains Data, Robotika', focus: 'AI, robotika, dan IoT di sektor publik, keamanan siber, otomasi industri, sains data, pemerataan infrastruktur digital.', best: true },
+  { no: '2', name: 'Sains, Bioteknologi dan Antariksa', majors: 'Biologi, Bioteknologi, Fisika, Kimia, Astronomi, Kedirgantaraan, MIPA', focus: 'Rekayasa genetika, bioteknologi pangan dan biomedis, riset sains dasar, astronomi, teknologi satelit dan antariksa.', best: true },
+  { no: '3', name: 'Ekonomi, Bisnis, UMKM dan Keuangan', majors: 'Ekonomi, Manajemen, Bisnis, Akuntansi, Kewirausahaan', focus: 'Digitalisasi UMKM daerah, FinTech untuk inklusi keuangan, kewirausahaan pemuda, literasi investasi berkelanjutan, perluasan lapangan kerja.', best: true },
+  { no: '4', name: 'Pendidikan, Literasi dan Pengembangan SDM', majors: 'Pendidikan, Psikologi, Sosiologi, Humaniora', focus: 'EdTech, kurikulum abad ke-21, pemerataan pendidikan daerah 3T, penguatan literasi nasional, kesiapan talenta Gen Z.', best: true },
+  { no: '5', name: 'Kesehatan, Gizi dan Kesejahteraan Mental', majors: 'Kedokteran, Kesehatan Masyarakat, Gizi, Farmasi, Keperawatan, Psikologi', focus: 'HealthTech, penurunan stunting, gizi seimbang, kesehatan mental generasi muda, penguatan faskes primer daerah terpencil.', best: true },
+  { no: '6', name: 'Lingkungan, Energi Terbarukan dan Ekonomi Sirkular', majors: 'Teknik Lingkungan, Kehutanan, Energi Terbarukan, Sains Alam', focus: 'Transisi energi bersih, ekonomi sirkular, pengelolaan dan daur ulang limbah, penurunan jejak karbon, mitigasi perubahan iklim.', best: true },
+  { no: '7', name: 'Pangan, Pertanian dan Kemaritiman', majors: 'Pertanian, Teknologi Pangan, Peternakan, Perikanan, Kelautan', focus: 'Ketahanan pangan nasional, AgriTech, penanganan food waste, optimalisasi perikanan tangkap dan budidaya, ekonomi biru.', best: true },
+  { no: '8', name: 'Hukum, Kebijakan Publik dan Pemerintahan', majors: 'Ilmu Hukum, Administrasi Publik, Ilmu Pemerintahan, Ilmu Politik', focus: 'Reformasi tata kelola birokrasi, penegakan hukum yang transparan, pengawasan partisipatif, penguatan demokrasi, HAM, pelayanan publik digital.', best: true },
+  { no: '9', name: 'Geopolitik, Diplomasi dan Konflik Global', majors: 'Hubungan Internasional, Studi Keamanan, Ilmu Politik, Kajian Wilayah', focus: 'Dinamika geopolitik, strategi diplomasi Indonesia, mitigasi konflik dan perdamaian, keamanan internasional, pemulihan pascakonflik.', best: true },
+  { no: '10', name: 'Sosial, Budaya, Media dan Pemberdayaan', majors: 'Ilmu Komunikasi, Sosiologi, Antropologi, Kesejahteraan Sosial', focus: 'Literasi media dan penangkalan disinformasi, kesetaraan gender dan disabilitas, pemberdayaan komunitas marjinal, ketimpangan sosial.', best: true },
+  { no: '11', name: 'Pariwisata, Industri Kreatif dan Kearifan Lokal', majors: 'Pariwisata, Desain, Seni, Sastra, Ekonomi Kreatif', focus: 'Desa wisata berbasis komunitas, produk ekonomi kreatif lokal, pelestarian seni dan budaya adat, narasi lokal untuk pasar global.', best: true },
+  { no: '12', name: 'Infrastruktur, Tata Ruang dan Mitigasi Bencana', majors: 'Perencanaan Wilayah Kota, Teknik Sipil, Arsitektur, Geografi', focus: 'Kota cerdas, transportasi publik ramah lingkungan, arsitektur hijau tangguh bencana, tata kelola risiko bencana berbasis komunitas.', best: true },
+  { no: '+', name: 'Sub Tema Lainnya', majors: 'Lintas disiplin atau topik visioner di luar 12 kluster', focus: 'Tidak termasuk Best Paper Award, tetapi tetap memperebutkan Juara 1 sampai 3, Harapan, Special Distinction, dan Finalis Top 10, 25, 50.', best: false },
+];
+
+// ---------- Penilaian ----------
+export const rubric = [
+  { title: 'Ketajaman Analisis dan Urgensi Masalah', text: 'Akar masalah nyata, data kuantitatif atau kualitatif yang akurat dan terkini, solusi yang sesuai dengan masalah.' },
+  { title: 'Orisinalitas dan Inovasi Solusi', text: 'Kebaruan dan keunikan gagasan serta relevansinya dengan kluster sub-tema yang dipilih.' },
+  { title: 'Kelayakan Implementasi dan Dampak', text: 'Realistis diterapkan, pemangku kepentingan jelas, berpotensi diperluas dan berdampak berkelanjutan.' },
+  { title: 'Struktur Argumentasi dan Kedalaman Riset', text: 'Alur logis dari Pendahuluan sampai Penutup, literatur bermutu, sitasi Harvard-Anglia tepat.' },
+  { title: 'Tata Tulis dan Sistematika Penyajian', text: 'Patuh pada format Bab 4, ejaan Indonesia tertib, dokumen rapi.' },
+];
+
+// ---------- Daftar periksa format ----------
+export const checklist = [
+  'Kertas A4, margin kiri 4 cm, atas 3 cm, kanan 3 cm, bawah 3 cm',
+  'Times New Roman 12 pt, judul 14 pt tebal rata tengah, spasi 1,5, rata kiri-kanan',
+  'Baris pertama tiap paragraf menjorok 1 sampai 1,5 cm',
+  'BAB 1 Pendahuluan, BAB 2 Pembahasan, BAB 3 Penutup ditulis eksplisit',
+  'Sitasi dan daftar referensi gaya Harvard-Anglia, urut A sampai Z',
+  'Halaman inti maksimal 20, seluruh dokumen maksimal 30',
+  'PDF murni (bukan hasil scan), ukuran maksimal 25 MB',
+  'Nama berkas: Nama Tim_Judul Esai.pdf (judul maksimal 6 kata pertama)',
+];
+
+// ---------- Hadiah dan benefit ----------
+export const awards = [
+  { title: 'Juara 1', text: 'Uang tunai, E-Sertifikat Nasional Resmi, SK Pemenang Resmi, serta publikasi eksklusif di LinkedIn dan Instagram.', hero: true },
+  { title: 'Juara 2 dan Juara 3', text: 'Uang tunai, E-Sertifikat Nasional Resmi, SK Pemenang Resmi, serta publikasi eksklusif di LinkedIn dan Instagram.' },
+  { title: 'Juara Harapan 1 sampai 3', text: 'E-Sertifikat Nasional Resmi, SK Pemenang Resmi, serta publikasi eksklusif di LinkedIn dan Instagram.' },
+  { title: '12 Golden Quill Best Paper Award', text: 'Satu karya terbaik di tiap kluster utama: E-Sertifikat eksklusif, Surat Pengakuan Karya Terpilih, dan publikasi. Tidak dirangkap oleh peraih Juara dan Harapan.' },
+  { title: '3 Special Distinction Awards', text: 'Best High School Essay, Best Innovation, dan Best Research and Data: E-Sertifikat khusus dan publikasi.' },
+  { title: 'Finalis Top 10, Top 25, dan Top 50', text: 'E-Sertifikat Nasional Resmi sesuai peringkat finalis serta publikasi di LinkedIn dan Instagram.' },
+];
+
+export const benefits = [
+  { title: 'E-Sertifikat Nasional Resmi', text: 'Bukti prestasi untuk CV, beasiswa, dan rekrutmen. Pengakuan sebagai SKPI mengikuti ketentuan kampus masing-masing.' },
+  { title: 'Skor Penilaian dan SK', text: 'Rekap Evaluation Score naskahmu dan salinan SK penetapan pemenang untuk keperluan administrasi.' },
+  { title: '70.000+ Prompt ChatGPT', text: 'Kumpulan perintah terstruktur untuk riset, penulisan ilmiah, copywriting, dan produktivitas.' },
+  { title: 'Ribuan Template Desain', text: 'Template Canva, Instagram Kit, portofolio visual, dan digital planner.' },
+  { title: 'E-Book dan Contoh Esai Juara', text: 'Bahan belajar pengembangan diri dan contoh naskah Juara 1 kompetisi lain yang sudah berizin publikasi edukatif.' },
+  { title: 'Jejaring Nasional', text: 'Akses ke pelajar, mahasiswa, dan pemikir muda berbakat dari berbagai daerah.' },
+  { title: 'Pengalaman Menulis Ilmiah', text: 'Latihan riset dan analisis berstandar nasional sebagai bekal beasiswa dan kompetisi berikutnya.' },
+  { title: 'Hak Cipta Tetap Milikmu', text: 'Naskahmu bebas masuk portofolio dan boleh dikembangkan lagi untuk kebutuhan akademik atau karier.' },
+];
+
+// ---------- Langkah daftar ----------
+export const steps = [
+  { title: 'Baca guidebook', text: 'Pahami tema, format, dan jadwal sebelum menulis.', link: { label: 'Buka guidebook', href: '/guidebook' } },
+  { title: 'Follow, like, dan repost', text: 'Follow @aksa_inovasi dan @pusbisnas, like poster, unggah ulang ke Story. Simpan tangkapan layarnya.' },
+  { title: 'Bayar lewat QRIS', text: 'Kode QRIS resmi ada di guidebook Bab 8 dan di formulir pendaftaran. Tidak sempat memindai? Unduh gambarnya lewat tautan alternatif.', link: { label: 'Tautan alternatif QRIS', href: '/pembayaran' } },
+  { title: 'Isi formulir pendaftaran', text: 'Unggah bukti bayar dan bukti media sosial. Satu formulir untuk satu judul karya.' },
+  { title: 'Masuk grup WhatsApp', text: 'Tautan undangan ada di akhir formulir. Tautan pengumpulan karya dibagikan di deskripsi grup.' },
+  { title: 'Unggah naskah PDF', text: 'Paling lambat 31 Januari 2027 pukul 23.59 WIB.' },
+];
+
+// ---------- FAQ ----------
+export const faqs: { q: string; a: string }[] = [
+  { q: 'Apakah ada babak presentasi atau final pitching?', a: 'Tidak ada. Kompetisi ini full submission, 100% daring. Penilaian murni dari naskah PDF yang dikumpulkan sebelum tenggat.' },
+  { q: 'Bolehkah mengirim lebih dari satu karya?', a: 'Boleh, maksimal 3 judul berbeda per individu atau tim. Tim yang sama tidak perlu diganti ketuanya. Setiap judul didaftarkan dan dibayar terpisah, dengan formulir terpisah.' },
+  { q: 'Bolehkah anggota tim lintas jurusan, sekolah, atau kampus?', a: 'Boleh, termasuk kolaborasi pelajar, mahasiswa, dan pemuda umum 15 sampai 27 tahun. Untuk tim lintas instansi, cantumkan seluruh nama dan logo instansi sejajar horizontal di halaman sampul.' },
+  { q: 'Bolehkah ikut di beberapa tim sekaligus?', a: 'Boleh, sebagai ketua maupun anggota, selama setiap karya didaftarkan terpisah dan jumlahnya tidak melebihi 3 karya.' },
+  { q: 'Apakah template esai wajib dipakai?', a: 'Tidak. Template hanya acuan fleksibel. Naskahmu tetap harus mematuhi format dasar dan memuat struktur wajib.' },
+  { q: 'Bolehkah memakai naskah yang pernah dilombakan?', a: 'Boleh, selama belum pernah meraih Juara 1, 2, atau 3 tingkat nasional atau internasional, belum dipublikasikan di jurnal ilmiah atau media massa terakreditasi, dan sudah disesuaikan dengan format Golden Quill 2027.' },
+  { q: 'Bolehkah memakai AI seperti ChatGPT?', a: 'Boleh sebagai alat bantu riset, brainstorming, dan penyuntingan bahasa, selama gagasan inti orisinal dan bisa kamu pertanggungjawabkan. Plagiarisme langsung dan fabrikasi data dilarang dan dapat berujung diskualifikasi.' },
+  { q: 'Di mana kode QRIS untuk membayar?', a: 'Kode QRIS yang sama tersedia di Bab 8 guidebook dan di formulir pendaftaran. Jika kesulitan memindai dari ponsel, unduh gambar QRIS resolusi tinggi lewat tautan alternatif. Setelah membayar, unggah bukti transfer di formulir, tanpa konfirmasi manual ke WhatsApp.' },
+  { q: 'Apa yang terjadi jika naskah tidak sesuai ketentuan?', a: 'Ketidaksesuaian format dapat mengurangi nilai komponen Tata Tulis dan Sistematika (bobot 20%). Pelanggaran berat seperti plagiarisme atau fabrikasi data dapat berujung diskualifikasi. Keputusan juri bersifat mutlak.' },
+  { q: 'Kapan sertifikat dan bonus digital dibagikan?', a: 'Serentak lewat grup WhatsApp resmi dan email peserta setelah pengumuman pemenang pada 6 Februari 2027.' },
+  { q: 'Apakah kompetisi ini bebas dari unsur judi (maisir)?', a: 'Ya. Biaya pendaftaran 100% untuk operasional dan fasilitas peserta. Hadiah uang tunai berasal dari sponsor, donatur, dan atau anggaran penyelenggara, terpisah dari biaya pendaftaran dan tidak bergantung pada jumlah pendaftar.' },
+  { q: 'Siapa penyelenggaranya?', a: 'Aksa Inovasi Indonesia, organisasi non-pemerintah yang terdaftar dengan NIB, bersama Pusat Bisnis Nasional (Pusbisnas). Program sebelumnya, SDGs Competition 2026, diikuti 1.100+ peserta dari 150+ instansi.' },
+];
+
+// Poster resmi. Slide 1 adalah poster utama yang memuat seluruh ketentuan.
+export const posters = [
+  {
+    id: 'utama',
+    no: '01',
+    title: 'Poster Utama',
+    text: 'Syarat, tema, biaya, hadiah, QR guidebook dan pendaftaran, serta linimasa dalam satu lembar.',
+    alt: 'Poster utama Golden Quill 2027: syarat dan ketentuan, tema utama, biaya pendaftaran mulai Rp15.000, benefit dan hadiah, kode QR guidebook dan pendaftaran, serta linimasa kegiatan.',
+    file: 'poster-golden-quill-2027-slide-1.webp',
+  },
+  {
+    id: 'benefit',
+    no: '02',
+    title: 'Benefit dan Sub-Tema',
+    text: 'Enam benefit untuk seluruh peserta dan 12 kluster sub-tema beserta Best Paper Award.',
+    alt: 'Poster Golden Quill 2027 slide 2: benefit gratis untuk seluruh peserta senilai Rp1.200.000++ dan 12 kluster sub-tema utama.',
+    file: 'poster-golden-quill-2027-slide-2.webp',
+  },
+  {
+    id: 'daftar',
+    no: '03',
+    title: 'Scan dan Daftar',
+    text: 'Kode QR guidebook dan formulir pendaftaran, tautan template esai, serta batas Early Bird.',
+    alt: 'Poster Golden Quill 2027 slide 3: pindai kode QR untuk guidebook dan formulir pendaftaran, tautan template esai, dan batas waktu Early Bird.',
+    file: 'poster-golden-quill-2027-slide-3.webp',
+  },
+];
+
+// Syarat peserta (sumber: poster utama dan guidebook).
+export const eligibility = [
+  { title: 'Siswa', text: 'SMA, SMK, MA, dan sederajat', icon: 'M3 9l9-5 9 5-9 5zM7 11.5V16c0 1 2.2 2.5 5 2.5s5-1.5 5-2.5v-4.5' },
+  { title: 'Mahasiswa aktif', text: 'D3, D4, dan S1 dari seluruh Indonesia', icon: 'M4 20V8l8-4 8 4v12M9 20v-5h6v5M4 20h16' },
+  { title: 'Pemuda umum', text: 'Berusia 15 sampai 27 tahun', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c0-4 3.6-6 8-6s8 2 8 6' },
+];
+export const rules = [
+  'Individu (1 orang) atau tim (2 sampai 3 orang), boleh lintas jurusan dan lintas kampus',
+  '100% daring dan full submission only, tanpa babak presentasi',
+  'Maksimal 3 karya berbeda per individu atau tim',
+  'Boleh bergabung di lebih dari 1 tim',
+];
