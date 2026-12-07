@@ -8,7 +8,7 @@ export const impact = {
   note: 'Gabungan SDGs Canvas dan SDGs Essay Indonesia, Juli sampai September 2026.',
   stats: [
     { value: 1100, label: 'peserta terdaftar' },
-    { value: 450, label: 'tim' },
+    { value: 450, label: 'tim berpartisipasi' },
     { value: 150, label: 'instansi terlibat' },
   ],
 };
