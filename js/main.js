@@ -73,7 +73,11 @@
 	document.addEventListener("keydown", (e) => {
 		if (e.key === "Escape") setMenu(false);
 	});
-	const STICKY_TOP = 78;
+	const STICKY_TOP = (() => {
+		const tb = document.querySelector(".tabbar");
+		const v = tb ? parseFloat(getComputedStyle(tb).top) : NaN;
+		return Number.isFinite(v) ? v : 80;
+	})();
 	function initTabs(rootEl, main) {
 		const tablist = rootEl.querySelector("[role=\"tablist\"]");
 		if (!tablist) return null;
@@ -91,7 +95,7 @@
 		};
 		const alignRoot = (always) => {
 			const top = rootEl.getBoundingClientRect().top;
-			if (always || top < 76) window.scrollTo({
+			if (always || top < STICKY_TOP - 2) window.scrollTo({
 				top: window.scrollY + top - STICKY_TOP,
 				behavior
 			});
