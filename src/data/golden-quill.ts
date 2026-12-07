@@ -52,16 +52,17 @@ export interface Stage {
   start: string;
   end: string;
   note?: string;
+  tip?: string;
 }
 
 export const timeline: Stage[] = [
-  { name: 'Gelombang 1: Early Bird', date: '8 Desember 2026 sampai 10 Januari 2027', start: '2026-12-08T00:00:00', end: '2027-01-10T23:59:59', note: 'Kuota terbatas' },
-  { name: 'Gelombang 2: Normal Price', date: '11 sampai 20 Januari 2027', start: '2027-01-11T00:00:00', end: '2027-01-20T23:59:59' },
-  { name: 'Gelombang 3: Last Call', date: '21 sampai 26 Januari 2027', start: '2027-01-21T00:00:00', end: '2027-01-26T23:59:59' },
-  { name: 'Gelombang Extended', date: '27 sampai 30 Januari 2027', start: '2027-01-27T00:00:00', end: '2027-01-30T23:59:59' },
-  { name: 'Batas akhir pengumpulan karya', date: '31 Januari 2027, pukul 23.59 WIB', start: '2027-01-31T00:00:00', end: '2027-01-31T23:59:59' },
-  { name: 'Penjurian naskah', date: '1 sampai 5 Februari 2027', start: '2027-02-01T00:00:00', end: '2027-02-05T23:59:59' },
-  { name: 'Pengumuman pemenang', date: '6 Februari 2027', start: '2027-02-06T00:00:00', end: '2027-02-06T23:59:59' },
+  { name: 'Gelombang 1: Early Bird', tip: 'Harga paling hemat: Rp15.000 per karya untuk individu dan Rp20.000 untuk tim. Kuota terbatas, jadi daftar lebih awal lebih aman.', date: '8 Desember 2026 sampai 10 Januari 2027', start: '2026-12-08T00:00:00', end: '2027-01-10T23:59:59', note: 'Kuota terbatas' },
+  { name: 'Gelombang 2: Normal Price', tip: 'Rp25.000 per karya untuk individu dan Rp30.000 untuk tim.', date: '11 sampai 20 Januari 2027', start: '2027-01-11T00:00:00', end: '2027-01-20T23:59:59' },
+  { name: 'Gelombang 3: Last Call', tip: 'Rp34.000 per karya untuk individu dan Rp39.000 untuk tim. Siapkan bukti bayar sebelum mengisi formulir.', date: '21 sampai 26 Januari 2027', start: '2027-01-21T00:00:00', end: '2027-01-26T23:59:59' },
+  { name: 'Gelombang Extended', tip: 'Kesempatan terakhir mendaftar dengan biaya Last Call. Pastikan naskahmu sudah hampir rampung.', date: '27 sampai 30 Januari 2027', start: '2027-01-27T00:00:00', end: '2027-01-30T23:59:59' },
+  { name: 'Batas akhir pengumpulan karya', tip: 'Naskah PDF diunggah lewat formulir pendaftaran paling lambat pukul 23.59 WIB. Setelah itu sistem tidak menerima karya baru.', date: '31 Januari 2027, pukul 23.59 WIB', start: '2027-01-31T00:00:00', end: '2027-01-31T23:59:59' },
+  { name: 'Penjurian naskah', tip: 'Juri independen menilai naskah dengan rubrik lima aspek berbobot setara. Tidak ada babak presentasi.', date: '1 sampai 5 Februari 2027', start: '2027-02-01T00:00:00', end: '2027-02-05T23:59:59' },
+  { name: 'Pengumuman pemenang', tip: 'Hasil diumumkan lewat Instagram resmi. Tautan benefit peserta dibagikan setelah pengumuman.', date: '6 Februari 2027', start: '2027-02-06T00:00:00', end: '2027-02-06T23:59:59' },
 ];
 
 // Acara untuk file kalender (.ics) pada tombol Simpan Tanggal.
@@ -132,14 +133,14 @@ export const awards = [
 ];
 
 export const benefits = [
-  { title: 'E-Sertifikat Nasional Resmi', text: 'Bukti prestasi untuk CV, beasiswa, dan rekrutmen. Pengakuan sebagai SKPI mengikuti ketentuan kampus masing-masing.' },
-  { title: 'Skor Penilaian dan SK', text: 'Rekap Evaluation Score naskahmu dan salinan SK penetapan pemenang untuk keperluan administrasi.' },
-  { title: '70.000+ Prompt ChatGPT', text: 'Kumpulan perintah terstruktur untuk riset, penulisan ilmiah, copywriting, dan produktivitas.' },
-  { title: 'Ribuan Template Desain', text: 'Template Canva, Instagram Kit, portofolio visual, dan digital planner.' },
-  { title: 'E-Book dan Contoh Esai Juara', text: 'Bahan belajar pengembangan diri dan contoh naskah Juara 1 kompetisi lain yang sudah berizin publikasi edukatif.' },
-  { title: 'Jejaring Nasional', text: 'Akses ke pelajar, mahasiswa, dan pemikir muda berbakat dari berbagai daerah.' },
-  { title: 'Pengalaman Menulis Ilmiah', text: 'Latihan riset dan analisis berstandar nasional sebagai bekal beasiswa dan kompetisi berikutnya.' },
-  { title: 'Hak Cipta Tetap Milikmu', text: 'Naskahmu bebas masuk portofolio dan boleh dikembangkan lagi untuk kebutuhan akademik atau karier.' },
+  { title: 'E-Sertifikat Nasional Resmi', icon: 'M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.5 13.5L7 21l5-3 5 3-1.5-7.5', text: 'Bukti prestasi untuk CV, beasiswa, dan rekrutmen. Pengakuan sebagai SKPI mengikuti ketentuan kampus masing-masing.' },
+  { title: 'Skor Penilaian dan SK', icon: 'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M9 15l2 2 4-4', text: 'Rekap Evaluation Score naskahmu dan salinan SK penetapan pemenang untuk keperluan administrasi.' },
+  { title: '70.000+ Prompt ChatGPT', icon: 'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM12 8l.9 2.1L15 11l-2.1.9L12 14l-.9-2.1L9 11l2.1-.9z', tag: 'Siap pakai di ChatGPT', text: 'Kumpulan perintah terstruktur untuk riset, penulisan ilmiah, copywriting, dan produktivitas.' },
+  { title: 'Ribuan Template Desain', icon: 'M4 4h16v6H4zM4 14h7v6H4zM15 14h5v6h-5z', tag: 'Format Canva', text: 'Template Canva, Instagram Kit, portofolio visual, dan digital planner.' },
+  { title: 'E-Book dan Contoh Esai Juara', icon: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M9 7h6M9 11h6', tag: 'Bahan belajar', text: 'Bahan belajar pengembangan diri dan contoh naskah Juara 1 kompetisi lain yang sudah berizin publikasi edukatif.' },
+  { title: 'Jejaring Nasional', icon: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 4.2a3.5 3.5 0 0 1 0 6.6', text: 'Akses ke pelajar, mahasiswa, dan pemikir muda berbakat dari berbagai daerah.' },
+  { title: 'Pengalaman Menulis Ilmiah', icon: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4M14 20h6', text: 'Latihan riset dan analisis berstandar nasional sebagai bekal beasiswa dan kompetisi berikutnya.' },
+  { title: 'Hak Cipta Tetap Milikmu', icon: 'M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6zM9 12l2 2 4-4', text: 'Naskahmu bebas masuk portofolio dan boleh dikembangkan lagi untuk kebutuhan akademik atau karier.' },
 ];
 
 // ---------- Langkah daftar ----------
@@ -165,7 +166,7 @@ export const faqs: { q: string; a: string }[] = [
   { q: 'Apa yang terjadi jika naskah tidak sesuai ketentuan?', a: 'Ketidaksesuaian format dapat mengurangi nilai komponen Tata Tulis dan Sistematika (bobot 20%). Pelanggaran berat seperti plagiarisme atau fabrikasi data dapat berujung diskualifikasi. Keputusan juri bersifat mutlak.' },
   { q: 'Kapan sertifikat dan bonus digital dibagikan?', a: 'Serentak lewat grup WhatsApp resmi dan email peserta setelah pengumuman pemenang pada 6 Februari 2027.' },
   { q: 'Apakah kompetisi ini bebas dari unsur judi (maisir)?', a: 'Ya. Biaya pendaftaran 100% untuk operasional dan fasilitas peserta. Hadiah uang tunai berasal dari sponsor, donatur, dan atau anggaran penyelenggara, terpisah dari biaya pendaftaran dan tidak bergantung pada jumlah pendaftar.' },
-  { q: 'Siapa penyelenggaranya?', a: 'Aksa Inovasi Indonesia, organisasi non-pemerintah yang terdaftar dengan NIB, bersama Pusat Bisnis Nasional (Pusbisnas). Program sebelumnya, SDGs Competition 2026, diikuti 1.100+ peserta dari 150+ instansi.' },
+  { q: 'Siapa penyelenggaranya?', a: 'Aksa Inovasi Indonesia, organisasi non-pemerintah yang terdaftar dengan legalitas resmi nasional pemerintah Indonesia (NIB), bersama Pusat Bisnis Nasional (Pusbisnas). Program sebelumnya, SDGs Competition 2026, diikuti 1.100+ peserta dari 150+ instansi.' },
 ];
 
 // Poster resmi. Slide 1 adalah poster utama yang memuat seluruh ketentuan.

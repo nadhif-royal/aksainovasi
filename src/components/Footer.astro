@@ -5,16 +5,16 @@ import pusbisnas from '../assets/brand/pusbisnas.webp';
 import { links, site, waLink } from '../data/site';
 ---
 
-<footer id="kontak" class="on-dark bg-ink-deep text-cream">
-  <div class="h-[3px] w-full bg-gradient-to-r from-gold-deep via-gold to-gold-deep"></div>
+<footer id="kontak" class="on-dark bg-deepest text-cream">
+  <div class="h-[4px] w-full bg-gradient-to-r from-mint via-gold to-mint"></div>
   <div class="mx-auto flex w-full max-w-[1120px] flex-col gap-10 px-4 py-14 sm:px-6">
-    <div class="grid gap-10 md:grid-cols-[1.6fr_1fr_1fr_1.3fr]">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.8fr_1fr_1.7fr]">
       <div class="flex flex-col gap-4">
         <div class="flex items-center gap-3">
           <span class="grid h-14 w-14 place-items-center rounded-lg bg-white"><Image densities={[1, 2]} src={aksa} alt="Aksa Inovasi Indonesia" width={44} height={40} class="h-10 w-11 object-contain" /></span>
           <span class="grid h-14 w-14 place-items-center rounded-lg bg-white"><Image densities={[1, 2]} src={pusbisnas} alt="Pusat Bisnis Nasional" width={44} height={40} class="h-10 w-11 object-contain" /></span>
         </div>
-        <p class="font-display text-xl font-bold text-white">{site.name}</p>
+        <p class="font-display text-xl text-white">{site.name}</p>
         <p class="max-w-[320px] text-sm">Organisasi non-pemerintah untuk pemberdayaan pemuda, inovasi sosial, dan pembangunan berkelanjutan, bersama Pusat Bisnis Nasional.</p>
         <p class="font-semibold text-gold">{site.hashtag}</p>
       </div>
@@ -35,14 +35,14 @@ import { links, site, waLink } from '../data/site';
       <div class="flex flex-col">
         <p class="pb-2 text-sm font-bold text-gold">Kontak resmi</p>
         <a class="footer-link" href={waLink()} rel="noopener">WhatsApp {site.whatsapp.display}</a>
-        <a class="footer-link break-all" href={`mailto:${site.email}`}>{site.email}</a>
+        <a class="footer-link whitespace-nowrap" href={`mailto:${site.email}`}>{site.email}</a>
         <a class="footer-link" href={site.instagram.aksa.url} rel="noopener">Instagram {site.instagram.aksa.handle}</a>
         <a class="footer-link" href={site.instagram.pusbisnas.url} rel="noopener">Instagram {site.instagram.pusbisnas.handle}</a>
         <a class="footer-link" href={site.linkedin.aksa} rel="noopener">LinkedIn Aksa Inovasi</a>
         <a class="footer-link" href={site.pusbisnasUrl} rel="noopener">www.pusbisnas.com</a>
       </div>
     </div>
-    <div class="flex flex-wrap items-center justify-between gap-3 border-t border-gold/60 pt-6 text-sm">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-t border-white/20 pt-6 text-sm">
       <p>&copy; 2027 {site.name} x Pusbisnas</p>
       <a href="#top" class="inline-flex min-h-[44px] items-center font-semibold text-gold no-underline">Kembali ke atas</a>
     </div>

@@ -14,7 +14,7 @@ import { gq, phases } from '../data/golden-quill';
 import { impact, programs, reasons, homeFaqs } from '../data/aksa';
 import { links, site, waLink } from '../data/site';
 
-const title = 'Aksa Inovasi Indonesia | Menyalakan #LenteraDampak bagi Negeri';
+const title = 'Aksa Inovasi Indonesia';
 const description =
   'Aksa Inovasi Indonesia membuka ruang bagi pelajar, mahasiswa, dan pemuda untuk menguji ide, mengasah nalar, dan menawarkan solusi bagi negeri. Program aktif: Golden Quill 2027.';
 
@@ -52,11 +52,11 @@ const collab = waLink('Halo Aksa Inovasi Indonesia, kami ingin mengajukan kolabo
       <div class={`${section} relative grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.25fr_0.75fr]`}>
         <div class="flex flex-col gap-6">
           <p class="reveal inline-flex w-fit items-center gap-2.5 rounded-lg border border-gold bg-champagne px-3.5 py-2 text-xs font-bold tracking-[0.06em] text-gold-deep">
-            <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 0l6 3.5v7L6 14l-6-3.5v-7z" fill="#8a6512"></path></svg>
-            #LenteraDampak &middot; Didukung Pusbisnas
+            <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 0l6 3.5v7L6 14l-6-3.5v-7z" fill="#047857"></path></svg>
+            #LenteraDampak
           </p>
-          <h1 class="reveal font-display text-[40px] font-bold leading-[1.06] text-ink sm:text-[56px] lg:text-[64px]" style="--d:60ms">
-            Satu Gagasan Bisa <span class="text-gold-grad">Menyalakan Dampak.</span>
+          <h1 class="reveal font-display text-[40px] font-bold leading-[1.06] text-ink sm:text-[56px] lg:text-[58px]" style="--d:60ms">
+            Satu Gagasan Bisa <span class="mark-hl">Menyalakan Dampak.</span>
           </h1>
           <p class="reveal max-w-[560px] text-[17px]" style="--d:120ms">
             Aksa Inovasi Indonesia membuka ruang bagi pelajar, mahasiswa, dan pemuda untuk menguji ide, mengasah nalar, dan menawarkan solusi bagi negeri.
@@ -65,9 +65,16 @@ const collab = waLink('Halo Aksa Inovasi Indonesia, kami ingin mengajukan kolabo
             <a href={links.goldenQuill} class="btn btn-primary">Ikuti Golden Quill 2027</a>
             <a href="#dampak" class="btn btn-outline">Lihat Dampak Kami</a>
           </div>
+          <div class="reveal flex flex-wrap items-center gap-3 text-sm text-muted" style="--d:240ms">
+            <span>Didukung oleh</span>
+            <span class="inline-flex items-center gap-2 rounded-full border-2 border-line bg-white py-1 pl-2 pr-4 font-semibold text-ink">
+              <Image densities={[1, 2]} src={pusbisnasLogo} alt="" width={40} height={30} class="h-7 w-auto" />
+              Pusat Bisnis Nasional (Pusbisnas)
+            </span>
+          </div>
         </div>
 
-        <a href={links.goldenQuill} class="on-dark reveal group relative flex flex-col gap-4 overflow-hidden rounded-2xl bg-[#03241c] p-6 text-white no-underline shadow-[0_28px_56px_rgb(5_36_29/0.26)] transition-transform duration-300 hover:-translate-y-1.5" style="--d:140ms" aria-label="Buka halaman Golden Quill 2027">
+        <a href={links.goldenQuill} class="on-dark reveal group relative flex flex-col gap-4 overflow-hidden rounded-2xl bg-deep p-6 text-white no-underline shadow-[0_28px_56px_rgb(6_95_70/0.26)] transition-transform duration-300 hover:-translate-y-1.5" style="--d:140ms" aria-label="Buka halaman Golden Quill 2027">
           <div class="hex-pattern-dark pointer-events-none absolute inset-0" aria-hidden="true"></div>
           <p class="relative inline-flex w-fit items-center gap-2 rounded-md bg-gold px-3 py-1 text-xs font-bold tracking-wide text-ink">
             {phases.map((p) => <span data-ph={p.id}>{p.id === 'pre' ? 'SEGERA DIBUKA, 8 DESEMBER' : p.id === 'done' ? 'PEMENANG DIUMUMKAN' : p.id === 'judging' ? 'PENJURIAN BERLANGSUNG' : p.id === 'upload' ? 'PENDAFTARAN DITUTUP' : 'PENDAFTARAN DIBUKA'}</span>)}
@@ -89,16 +96,16 @@ const collab = waLink('Halo Aksa Inovasi Indonesia, kami ingin mengajukan kolabo
     </section>
 
     <!-- ============ ANGKA DAMPAK ============ -->
-    <section id="dampak" class="on-dark relative overflow-hidden border-t-[3px] border-gold bg-ink py-16 text-white sm:py-20">
+    <section id="dampak" class="on-dark relative overflow-hidden border-t-[3px] border-gold bg-deep py-16 text-white sm:py-20">
       <div class="hex-pattern-dark pointer-events-none absolute inset-0" aria-hidden="true"></div>
       <div class={`${section} relative flex flex-col items-center gap-10 text-center`}>
         <SectionHead eyebrow={impact.eyebrow} title={impact.title} dark />
-        <dl class="grid w-full max-w-[880px] gap-8 sm:grid-cols-3">
+        <dl class="grid w-full max-w-[920px] gap-5 sm:grid-cols-3">
           {
             impact.stats.map((s, n) => (
-              <div class="reveal flex flex-col items-center gap-1" style={`--d:${n * 90}ms`}>
-                <dd class="m-0 font-display text-[56px] font-bold leading-none text-gold tabular-nums sm:text-[64px]" data-count={s.value}>{s.value.toLocaleString('id-ID')}+</dd>
-                <dt class="text-base text-cream">{s.label}</dt>
+              <div class="stat-card reveal flex flex-col items-center gap-2 px-6 py-8" style={`--d:${n * 90}ms`}>
+                <dd class="m-0 font-display text-[52px] font-bold leading-none text-gold tabular-nums sm:text-[60px]" data-count={s.value}>{s.value.toLocaleString('id-ID')}+</dd>
+                <dt class="text-base font-medium text-cream">{s.label}</dt>
               </div>
             ))
           }
@@ -119,7 +126,7 @@ const collab = waLink('Halo Aksa Inovasi Indonesia, kami ingin mengajukan kolabo
             programs.map((p, n) => (
               <article class="card card-lift reveal flex flex-col gap-6 p-7" style={`--d:${n * 90}ms`}>
                 <div class="flex items-center gap-4">
-                  <span class="flex h-20 w-20 flex-none items-center justify-center overflow-hidden rounded-xl border border-line bg-white p-2">
+                  <span class="logo-box flex h-20 w-20 flex-none items-center justify-center overflow-hidden rounded-xl border-2 border-line bg-white p-2">
                     <Image densities={[1, 2]} src={p.id === 'canvas' ? sdgsCanvas : sdgsEssay} alt={`Logo ${p.name}`} width={72} class="max-h-full max-w-full object-contain" />
                   </span>
                   <div>
@@ -137,22 +144,22 @@ const collab = waLink('Halo Aksa Inovasi Indonesia, kami ingin mengajukan kolabo
                     ))
                   }
                 </dl>
-                <a href={site.instagram.aksa.url} rel="noopener" class="link-quiet w-fit">Lihat pemenang di Instagram</a>
+                <a href={site.instagram.aksa.url} rel="noopener" class="link-quiet w-fit gap-1.5">Lihat pemenang di Instagram <span aria-hidden="true">&rarr;</span></a>
               </article>
             ))
           }
         </div>
 
-        <a href={links.goldenQuill} class="reveal card card-lift flex flex-wrap items-center justify-between gap-5 border-gold bg-champagne p-6 no-underline">
+        <a href={links.goldenQuill} class="promo-banner reveal flex flex-wrap items-center justify-between gap-5 rounded-2xl border-2 border-gold bg-champagne p-6 no-underline shadow-[0_10px_28px_rgb(250_204_21/0.25)]">
           <div class="flex items-center gap-4">
-            <Image densities={[1, 2]} src={emblem} alt="" width={64} height={64} class="h-16 w-16 rounded-xl bg-ink object-contain p-1.5" />
+            <Image densities={[1, 2]} src={emblem} alt="" width={64} height={64} class="promo-logo h-16 w-16 rounded-xl bg-deep object-contain p-1.5" />
             <div>
               <p class="text-xs font-bold tracking-[0.12em] text-gold-deep">PROGRAM AKTIF</p>
               <p class="font-display text-2xl font-bold text-ink">{gq.name}</p>
               <p class="text-sm text-muted">Lomba esai nasional, deadline 31 Januari 2027.</p>
             </div>
           </div>
-          <span class="btn btn-primary">Buka Halaman Lomba</span>
+          <span class="btn btn-primary">Buka Halaman Lomba <svg class="promo-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
         </a>
       </div>
     </section>
@@ -185,7 +192,7 @@ const collab = waLink('Halo Aksa Inovasi Indonesia, kami ingin mengajukan kolabo
           {
             reasons.map((r, n) => (
               <article class="card card-lift reveal flex flex-col gap-3 p-7" style={`--d:${n * 80}ms`}>
-                <span class="hex-clip card-icon grid h-12 w-11 place-items-center bg-ink font-bold text-gold">{n + 1}</span>
+                <span class="hex-clip card-icon grid h-12 w-11 place-items-center bg-deep font-bold text-gold">{n + 1}</span>
                 <h3 class="text-lg font-bold text-ink">{r.title}</h3>
                 <p class="text-sm text-muted">{r.text}</p>
               </article>
@@ -203,7 +210,7 @@ const collab = waLink('Halo Aksa Inovasi Indonesia, kami ingin mengajukan kolabo
             <details class="faq reveal rounded-xl border border-line bg-canvas" style={`--d:${(n % 4) * 40}ms`}>
               <summary class="flex min-h-[56px] cursor-pointer items-center justify-between gap-4 px-5 py-3 font-semibold text-ink">
                 <span>{f.q}</span>
-                <svg class="faq-plus flex-none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6512" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                <svg class="faq-plus flex-none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
               </summary>
               <p class="px-5 pb-5 text-[15px] text-body">{f.a}</p>
             </details>
@@ -215,7 +222,7 @@ const collab = waLink('Halo Aksa Inovasi Indonesia, kami ingin mengajukan kolabo
     </div>
 
     <!-- ============ KOLABORASI ============ -->
-    <section class={`on-dark relative overflow-hidden border-t-[3px] border-gold bg-ink text-center text-white ${pad}`}>
+    <section class={`on-dark relative overflow-hidden border-t-[3px] border-gold bg-deep text-center text-white ${pad}`}>
       <div class="hex-pattern-dark pointer-events-none absolute inset-0" aria-hidden="true"></div>
       <div class="relative mx-auto flex w-full max-w-[720px] flex-col items-center gap-5 px-4 sm:px-6">
         <h2 class="reveal font-display text-[30px] font-bold leading-tight sm:text-[42px]">Mari Menyalakan Lebih Banyak Dampak.</h2>

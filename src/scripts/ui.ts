@@ -270,3 +270,14 @@ const hero = document.querySelector<HTMLElement>('main > section');
 if (sticky && hero && 'IntersectionObserver' in window) {
   new IntersectionObserver(([e]) => sticky.classList.toggle('show', !e.isIntersecting), { threshold: 0 }).observe(hero);
 }
+
+
+// ---------- Jadwal: ketuk tahap untuk membuka detail ----------
+document.querySelectorAll<HTMLElement>('li.stage').forEach((li) => {
+  const btn = li.querySelector<HTMLButtonElement>('.stage-btn');
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    const open = li.toggleAttribute('data-open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+});
