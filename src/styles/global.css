@@ -516,6 +516,7 @@ details.faq[open] {
   transform-origin: left;
 }
 #sticky-cta {
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
   transform: translateY(110%);
   transition: transform 260ms var(--ease-out-soft);
 }
@@ -808,6 +809,10 @@ details[open] > summary .topic-hint {
   gap: 4px;
   overflow-x: auto;
   padding: 8px 0;
+  --fade-l: 0px;
+  --fade-r: 0px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
@@ -922,9 +927,25 @@ dialog.poster-dialog {
   border: 0;
   padding: 0;
   background: transparent;
-  max-width: min(94vw, 760px);
-  max-height: 94vh;
+  /* Preflight Tailwind menghapus margin bawaan, jadi dialog harus dipusatkan sendiri. */
+  margin: auto;
+  inset: 0;
+  width: fit-content;
+  max-width: min(92vw, 760px);
+  max-height: 92dvh;
   overflow: visible;
+}
+dialog.poster-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+dialog.poster-dialog img {
+  max-height: calc(92dvh - 60px);
+  max-width: 100%;
+  height: auto;
+  width: auto;
 }
 dialog.poster-dialog::backdrop {
   background: rgb(3 24 26 / 0.82);
@@ -1227,5 +1248,11 @@ html.splash-out .sp-center {
   }
   .contact-item:hover {
     color: var(--color-gold);
+  }
+}
+
+@media (max-width: 1023px) {
+  .footer-link {
+    min-height: 44px;
   }
 }

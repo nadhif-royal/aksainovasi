@@ -70,9 +70,9 @@ def fix_html(name, absolute=False):
     for f in ('favicon.ico', 'favicon.png', 'apple-touch-icon.png'):
         h = h.replace(f'href="/{f}"', f'href="{"/" if absolute else ""}{f}"')
     pre = '/' if absolute else ''
-    h = re.sub(r'href="/(golden-quill)(#[^"]*)?"', lambda m: f'href="{pre}golden-quill.html{m.group(2) or ""}"', h)
-    h = re.sub(r'href="/(daftar|guidebook|template|pembayaran)"', lambda m: f'href="{pre}{m.group(1)}.html"', h)
-    h = h.replace('href="/"', f'href="{pre or "./"}"')
+    # Tautan bersih tanpa .html: Vercel (cleanUrls) langsung melayani tanpa redirect tambahan.
+    h = re.sub(r'href="/(golden-quill)(#[^"]*)?"', lambda m: f'href="/golden-quill{m.group(2) or ""}"', h)
+    h = re.sub(r'href="/(daftar|guidebook|template|pembayaran)"', lambda m: f'href="/{m.group(1)}"', h)
     scripts = f'    <script src="{pre}js/main.js" defer></script>\n'
     if name == 'golden-quill.html': scripts += f'    <script src="{pre}js/golden-quill.js" defer></script>\n'
     h = h.replace('</body>', scripts + '  </body>')

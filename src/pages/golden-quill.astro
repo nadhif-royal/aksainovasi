@@ -338,16 +338,16 @@ const pad = 'py-14 sm:py-20';
         <SectionHead title="Satu Karya, Satu Biaya Jelas" lead="Biaya dihitung per judul karya. Pendaftar individu lebih hemat Rp5.000 di setiap gelombang." />
 
         <div class="reveal overflow-x-auto rounded-xl border border-line">
-          <table class="w-full min-w-[560px] border-collapse text-center">
+          <table class="w-full border-collapse text-center sm:min-w-[560px]">
             <caption class="sr-only">Biaya pendaftaran per karya menurut gelombang</caption>
             <thead>
               <tr>
-                <th scope="col" class="bg-deep p-4 text-left text-[13px] font-semibold text-white">Peserta</th>
+                <th scope="col" class="bg-deep p-2.5 text-left text-xs font-semibold text-white sm:p-4 sm:text-[13px]">Peserta</th>
                 {
                   waves.map((w) => (
-                    <th scope="col" data-wave={w.id} class="wave-head p-4 text-sm font-semibold text-white transition-colors">
+                    <th scope="col" data-wave={w.id} class="wave-head p-2 text-[13px] font-semibold leading-tight text-white transition-colors sm:p-4 sm:text-sm">
                       {w.name}
-                      <span class="block text-xs font-normal text-gold">{w.period}</span>
+                      <span class="mt-1 block text-[11px] font-normal leading-tight text-gold sm:text-xs">{w.period}</span>
                     </th>
                   ))
                 }
@@ -355,12 +355,12 @@ const pad = 'py-14 sm:py-20';
             </thead>
             <tbody>
               <tr>
-                <th scope="row" class="border-b border-line p-4 text-left font-semibold text-ink">Individu<span class="block text-xs font-normal text-muted">1 orang</span></th>
-                {waves.map((w) => <td data-wave={w.id} class="wave-cell border-b border-line px-2 py-5 font-display text-2xl font-bold text-ink">{rp(w.individu)}</td>)}
+                <th scope="row" class="border-b border-line p-2.5 text-left text-[15px] font-semibold text-ink sm:p-4 sm:text-base">Individu<span class="block text-xs font-normal text-muted">1 orang</span></th>
+                {waves.map((w) => <td data-wave={w.id} class="wave-cell border-b border-line px-1 py-4 font-display text-[17px] font-bold text-ink sm:px-2 sm:py-5 sm:text-2xl">{rp(w.individu)}</td>)}
               </tr>
               <tr>
-                <th scope="row" class="p-4 text-left font-semibold text-ink">Tim<span class="block text-xs font-normal text-muted">2 sampai 3 orang</span></th>
-                {waves.map((w) => <td data-wave={w.id} class="wave-cell px-2 py-5 font-display text-2xl font-bold text-ink">{rp(w.tim)}</td>)}
+                <th scope="row" class="p-2.5 text-left text-[15px] font-semibold text-ink sm:p-4 sm:text-base">Tim<span class="block text-xs font-normal text-muted">2 sampai 3 orang</span></th>
+                {waves.map((w) => <td data-wave={w.id} class="wave-cell px-1 py-4 font-display text-[17px] font-bold text-ink sm:px-2 sm:py-5 sm:text-2xl">{rp(w.tim)}</td>)}
               </tr>
             </tbody>
           </table>
@@ -646,10 +646,10 @@ const pad = 'py-14 sm:py-20';
     </section>
 
     <dialog id="poster-dialog" class="poster-dialog" aria-label="Poster diperbesar">
-      <form method="dialog" class="absolute -top-12 right-0">
+      <form method="dialog" class="flex-none">
         <button class="btn btn-gold btn-sm" aria-label="Tutup poster">Tutup</button>
       </form>
-      <img id="poster-dialog-img" src="" alt="" class="h-auto max-h-[90vh] w-auto max-w-full rounded-lg bg-white" />
+      <img id="poster-dialog-img" src="" alt="" class="rounded-lg bg-white" />
     </dialog>
 
 
