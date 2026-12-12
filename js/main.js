@@ -84,6 +84,14 @@
 		const tabs = Array.from(tablist.querySelectorAll("[role=\"tab\"]"));
 		const panels = Array.from(rootEl.querySelectorAll(":scope > [role=\"tabpanel\"]"));
 		const indicator = tablist.querySelector(".tab-indicator");
+		const syncFade = () => {
+			const max = tablist.scrollWidth - tablist.clientWidth;
+			tablist.style.setProperty("--fade-l", tablist.scrollLeft > 4 ? "28px" : "0px");
+			tablist.style.setProperty("--fade-r", max - tablist.scrollLeft > 4 ? "44px" : "0px");
+		};
+		tablist.addEventListener("scroll", syncFade, { passive: true });
+		window.addEventListener("resize", syncFade);
+		requestAnimationFrame(syncFade);
 		const vertical = tablist.getAttribute("aria-orientation") === "vertical" || !indicator;
 		let current = Math.max(0, tabs.findIndex((t) => t.getAttribute("aria-selected") === "true"));
 		const moveIndicator = () => {
