@@ -82,6 +82,11 @@ fix_html('index.html'); fix_html('golden-quill.html'); fix_html('404.html', abso
 for n in ('daftar.html', 'guidebook.html', 'template.html', 'pembayaran.html', 'robots.txt', 'sitemap-index.xml', 'sitemap-0.xml', 'og.jpg', 'favicon.ico', 'favicon.png', 'apple-touch-icon.png'):
     shutil.copy(dist / n, out / n)
 
+# fungsi Vercel (profil juri yang dibuka otomatis saat waktu reveal)
+api_src = Path(__file__).resolve().parent.parent / 'api'
+if api_src.is_dir():
+    shutil.copytree(api_src, out / 'api', dirs_exist_ok=True)
+
 # gambar olahan yang tidak dipakai halaman mana pun dibuang
 used = ''.join((out / n).read_text() for n in ('index.html', 'golden-quill.html', '404.html', 'css/style.css'))
 for p in (out / 'assets/img').iterdir():

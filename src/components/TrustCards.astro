@@ -62,8 +62,9 @@ const cards = [
                 <div class="flex flex-col gap-2">
                   <span class="flip-badge">{c.badge}</span>
                   <h3 class="font-display text-[20px] font-bold leading-snug text-ink">{c.title}</h3>
-                  <p class="text-sm font-semibold text-deep">{c.sub}</p>
-                  {c.role && <p class="text-sm leading-snug text-muted">{c.role}</p>}
+                  <p class="text-sm font-semibold text-deep" data-judge-sub={c.countdown ? '' : undefined}>{c.sub}</p>
+                  {c.role && <p class="text-sm leading-snug text-muted" data-judge-role={c.countdown ? '' : undefined}>{c.role}</p>}
+                  {c.countdown && <p class="text-sm leading-snug text-muted empty:hidden" data-judge-role></p>}
                   {c.countdown && (
                     <p class="mt-1 rounded-lg bg-deep px-3 py-2 text-center text-sm font-bold text-gold tabular-nums" data-reveal-cd={trust.revealAt}>
                       Menghitung mundur
@@ -75,8 +76,11 @@ const cards = [
               <div class="flip-face flip-back" aria-hidden="true">
                 <div class="flex flex-col gap-2">
                   <p class="text-xs font-bold tracking-[0.12em] text-gold">{c.backTitle.toUpperCase()}</p>
-                  <p class="text-sm leading-relaxed text-cream">{c.back}</p>
+                  <p class="text-sm leading-relaxed text-cream" data-judge-back={c.countdown ? '' : undefined}>{c.back}</p>
                 </div>
+                {c.countdown && (
+                  <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm w-full" tabindex="-1" data-flip-link hidden></a>
+                )}
                 {c.link && (
                   <a href={c.link.url} target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm w-full" tabindex="-1" data-flip-link>
                     Instagram {c.link.handle}

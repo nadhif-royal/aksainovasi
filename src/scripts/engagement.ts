@@ -1,6 +1,6 @@
 // Fitur keterlibatan Golden Quill: kartu Story, asisten Quill, dan kartu balik kepercayaan.
 // Semua berjalan di peramban tanpa pustaka tambahan dan tanpa mengirim data ke server.
-import { at, faqs, gq, steps, timeline, waves, eligibility, rules, checklist } from '../data/golden-quill';
+import { at, faqs, rubric, gq, steps, timeline, waves, eligibility, rules, checklist } from '../data/golden-quill';
 import { waLink } from '../data/site';
 import { copyText, toast } from './toast';
 
@@ -606,23 +606,77 @@ document.querySelectorAll<HTMLElement>('[data-copy]').forEach((b) =>
 );
 
 /* ============================================================
-   5. Hitung mundur Judges Reveal
+   5. Judges Reveal: hitung mundur, lalu profil juri diambil dari server
+   Profil tidak ada di kode situs. Server (api/judges) baru mau menjawab
+   setelah waktu reveal, jadi mengubah jam perangkat tidak membukanya lebih awal.
    ============================================================ */
+type Judge = { name: string; credentials: string; role: string; instagram: { handle: string; url: string } };
+
+function showJudge(card: HTMLElement, j: Judge): void {
+  const set = (sel: string, text: string) => {
+    const n = card.querySelector<HTMLElement>(sel);
+    if (n) n.textContent = text;
+  };
+  set('.flip-front .flip-badge', 'Dewan Juri');
+  set('.flip-front h3', j.name);
+  set('[data-judge-sub]', j.credentials);
+  set('[data-judge-role]', j.role);
+  card.querySelector('[data-reveal-cd]')?.remove();
+  set('.flip-front .flip-hint', 'Ketuk untuk lihat peran');
+  set('.flip-back p:first-child', 'PERAN DI GOLDEN QUILL 2027');
+  const back = card.querySelector<HTMLElement>('.flip-back [data-judge-back]');
+  if (back) back.textContent = `Menilai naskah memakai ${rubric.length} kriteria rubrik resmi. Setiap kriteria berbobot 20 persen.`;
+  const a = card.querySelector<HTMLAnchorElement>('[data-flip-link]');
+  if (a && j.instagram.url) {
+    a.href = j.instagram.url;
+    a.textContent = `Instagram ${j.instagram.handle}`;
+    a.hidden = false;
+    a.setAttribute('tabindex', card.getAttribute('aria-pressed') === 'true' ? '0' : '-1');
+  }
+}
+
 document.querySelectorAll<HTMLElement>('[data-reveal-cd]').forEach((el) => {
+  const card = el.closest<HTMLElement>('.flip');
   const target = at(el.dataset.revealCd || '');
   const two = (n: number) => String(n).padStart(2, '0');
+  let loaded = false;
+  let tries = 0;
+  const load = async () => {
+    if (loaded || tries++ > 40) return;
+    try {
+      const r = await fetch('/api/judges', { cache: 'no-store' });
+      if (!r.ok) return;
+      const d = (await r.json()) as { ok?: boolean; judge?: Judge };
+      if (d.ok && d.judge && card) {
+        loaded = true;
+        showJudge(card, d.judge);
+      }
+    } catch {
+      /* jaringan putus: coba lagi di putaran berikutnya */
+    }
+  };
   const tick = () => {
     const left = Math.floor((target - Date.now()) / 1000);
     if (left <= 0) {
-      el.textContent = 'Segera diumumkan';
-      return;
+      if (!loaded) el.textContent = 'Segera diumumkan';
+      return false;
     }
     el.textContent = `${Math.floor(left / 86400)} hari ${two(Math.floor((left % 86400) / 3600))} jam ${two(Math.floor((left % 3600) / 60))} menit ${two(left % 60)} detik`;
+    return true;
   };
-  tick();
-  const id = window.setInterval(() => {
-    if (document.hidden) return;
+  if (tick()) {
+    const id = window.setInterval(() => {
+      if (document.hidden) return;
+      if (!tick()) {
+        clearInterval(id);
+        void load();
+        // Jika server belum siap (mis. selisih jam), coba lagi tiap 15 detik, maksimal 10 menit.
+        const retry = window.setInterval(() => (loaded || tries > 40 ? clearInterval(retry) : void load()), 15000);
+      }
+    }, 1000);
+  } else {
     tick();
-    if (target - Date.now() <= 0) clearInterval(id);
-  }, 1000);
+    void load();
+    const retry = window.setInterval(() => (loaded || tries > 40 ? clearInterval(retry) : void load()), 15000);
+  }
 });
