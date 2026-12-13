@@ -2,17 +2,28 @@
 // Kartu kepercayaan yang bisa dibalik: juri, legalitas, dan cara penilaian.
 import { trust, rubric } from '../data/golden-quill';
 const cards = [
-  {
-    id: 'juri',
-    badge: 'Dewan Juri',
-    title: trust.juror.name,
-    sub: `${trust.juror.credentials}`,
-    role: trust.juror.role,
-    hint: 'Ketuk untuk lihat peran',
-    backTitle: 'Peran di Golden Quill 2027',
-    back: `Menilai naskah memakai ${rubric.length} kriteria rubrik resmi. Setiap kriteria berbobot 20 persen.`,
-    link: trust.juror.instagram,
-  },
+  trust.juror
+    ? {
+        id: 'juri',
+        badge: 'Dewan Juri',
+        title: trust.juror.name,
+        sub: trust.juror.credentials,
+        role: trust.juror.role,
+        hint: 'Ketuk untuk lihat peran',
+        backTitle: 'Peran di Golden Quill 2027',
+        back: `Menilai naskah memakai ${rubric.length} kriteria rubrik resmi. Setiap kriteria berbobot 20 persen.`,
+        link: trust.juror.instagram,
+      }
+    : {
+        id: 'juri',
+        badge: 'Judges Reveal',
+        title: 'Dewan Juri Segera Diumumkan',
+        sub: `Dibuka ${trust.revealLabel}`,
+        countdown: true,
+        hint: 'Ketuk untuk lihat alasannya',
+        backTitle: 'Kenapa baru dibuka nanti',
+        back: `Profil Dewan Juri dibuka setelah pendaftaran dan pengumpulan naskah ditutup, saat naskah masuk tahap penjurian. Penilaian memakai ${rubric.length} kriteria rubrik resmi, masing-masing 20 persen.`,
+      },
   {
     id: 'nib',
     badge: 'Legalitas',
@@ -53,6 +64,11 @@ const cards = [
                   <h3 class="font-display text-[20px] font-bold leading-snug text-ink">{c.title}</h3>
                   <p class="text-sm font-semibold text-deep">{c.sub}</p>
                   {c.role && <p class="text-sm leading-snug text-muted">{c.role}</p>}
+                  {c.countdown && (
+                    <p class="mt-1 rounded-lg bg-deep px-3 py-2 text-center text-sm font-bold text-gold tabular-nums" data-reveal-cd={trust.revealAt}>
+                      Menghitung mundur
+                    </p>
+                  )}
                 </div>
                 <p class="flip-hint">{c.hint}</p>
               </div>

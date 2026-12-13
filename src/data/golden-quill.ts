@@ -223,12 +223,16 @@ export const topicChips: { label: string; nos: string[] }[] = [
 
 // ---------- Kepercayaan: hanya fakta yang sudah dikonfirmasi penyelenggara ----------
 export const trust = {
-  juror: {
-    name: 'Irfan Walhidayah',
-    credentials: 'S.Kom., M.T., CBP',
-    role: 'Business Consultant, Professional Lecturer, dan Competition Judge (Rudaya.id)',
-    instagram: { handle: '@coachhirfann', url: 'https://www.instagram.com/coachhirfann/' },
+  // Profil juri sengaja TIDAK disimpan di kode sebelum tanggal reveal.
+  // Saat reveal, isi objek { name, credentials, role, instagram: { handle, url } }.
+  juror: null as null | {
+    name: string;
+    credentials: string;
+    role: string;
+    instagram: { handle: string; url: string };
   },
+  revealAt: '2027-02-01T00:00:00',
+  revealLabel: '1 Februari 2027',
   nib: {
     number: '0401260002686',
     owner: 'Pusat Bisnis Nasional (Forum Bisnis Cendekia dan NusaPath)',

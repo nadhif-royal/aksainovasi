@@ -1,6 +1,6 @@
 // Fitur keterlibatan Golden Quill: kartu Story, asisten Quill, dan kartu balik kepercayaan.
 // Semua berjalan di peramban tanpa pustaka tambahan dan tanpa mengirim data ke server.
-import { faqs, gq, steps, timeline, waves, eligibility, rules, checklist } from '../data/golden-quill';
+import { at, faqs, gq, steps, timeline, waves, eligibility, rules, checklist } from '../data/golden-quill';
 import { waLink } from '../data/site';
 import { copyText, toast } from './toast';
 
@@ -605,3 +605,24 @@ document.querySelectorAll<HTMLElement>('[data-copy]').forEach((b) =>
   }),
 );
 
+/* ============================================================
+   5. Hitung mundur Judges Reveal
+   ============================================================ */
+document.querySelectorAll<HTMLElement>('[data-reveal-cd]').forEach((el) => {
+  const target = at(el.dataset.revealCd || '');
+  const two = (n: number) => String(n).padStart(2, '0');
+  const tick = () => {
+    const left = Math.floor((target - Date.now()) / 1000);
+    if (left <= 0) {
+      el.textContent = 'Segera diumumkan';
+      return;
+    }
+    el.textContent = `${Math.floor(left / 86400)} hari ${two(Math.floor((left % 86400) / 3600))} jam ${two(Math.floor((left % 3600) / 60))} menit ${two(left % 60)} detik`;
+  };
+  tick();
+  const id = window.setInterval(() => {
+    if (document.hidden) return;
+    tick();
+    if (target - Date.now() <= 0) clearInterval(id);
+  }, 1000);
+});
