@@ -247,7 +247,19 @@
 		dlg.addEventListener("click", (e) => {
 			if (e.target === dlg) dlg.close();
 		});
+		dlg.addEventListener("close", () => root.classList.remove("scroll-lock"));
+		dlg.addEventListener("cancel", () => root.classList.remove("scroll-lock"));
+		document.querySelectorAll("[data-zoom]").forEach((b) => b.addEventListener("click", () => root.classList.add("scroll-lock")));
 	}
+	try {
+		const sp = new URLSearchParams(location.search);
+		const raw = sp.get("ref") || sp.get("utm_source") || "";
+		if (/^[a-z0-9_-]{1,32}$/i.test(raw)) sessionStorage.setItem("aksa-ref", raw.toLowerCase());
+		const ref = sessionStorage.getItem("aksa-ref");
+		if (ref) document.querySelectorAll("a[href=\"/daftar\"]").forEach((a) => {
+			a.href = `/daftar?ref=${encodeURIComponent(ref)}&utm_source=${encodeURIComponent(ref)}`;
+		});
+	} catch {}
 	const sticky = document.getElementById("sticky-cta");
 	const hero = document.querySelector("main > section");
 	if (sticky && hero && "IntersectionObserver" in window) new IntersectionObserver(([e]) => sticky.classList.toggle("show", !e.isIntersecting), { threshold: 0 }).observe(hero);
