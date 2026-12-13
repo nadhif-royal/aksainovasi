@@ -871,6 +871,23 @@
 					}
 				})
 			},
+			kurasi: {
+				label: "Kurasi prestasi",
+				topic: "kurasi prestasi Puspresnas",
+				build: () => ({
+					text: "Golden Quill adalah kompetisi independen nasional. Panitia menyediakan dokumen pendukung untuk pengajuan kurasi prestasi ke Puspresnas (SIMT Kemendikdasmen):",
+					list: [
+						"Dokumen: E-Sertifikat ber-NIB, SK Juara, Evaluation Score, Judges Reveal, Guidebook, dan website resmi",
+						"Siswa aktif: mengajukan lewat Operator Sekolah (PDData)",
+						"Mahasiswa dan lulusan: lewat jalur Peserta Mandiri di kurasi-prestasi.kemendikdasmen.go.id",
+						"Keputusan kurasi sepenuhnya wewenang Puspresnas, panitia tidak dapat menjaminnya"
+					],
+					more: {
+						label: "Buka situs kurasi prestasi",
+						href: "https://kurasi-prestasi.kemendikdasmen.go.id"
+					}
+				})
+			},
 			daftar: {
 				label: "Cara daftar",
 				topic: "cara mendaftar",
@@ -979,9 +996,10 @@
 			el.setAttribute("aria-pressed", String(on));
 			back?.setAttribute("aria-hidden", String(!on));
 			el.querySelector(".flip-front")?.setAttribute("aria-hidden", String(on));
+			el.querySelectorAll("[data-flip-link]").forEach((a) => a.setAttribute("tabindex", on ? "0" : "-1"));
 		};
 		el.addEventListener("click", (e) => {
-			if (e.target.closest("[data-copy]")) return;
+			if (e.target.closest("[data-copy], [data-flip-link]")) return;
 			toggle();
 		});
 		el.addEventListener("keydown", (e) => {

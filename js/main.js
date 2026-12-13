@@ -259,6 +259,14 @@
 		if (ref) document.querySelectorAll("a[href=\"/daftar\"]").forEach((a) => {
 			a.href = `/daftar?ref=${encodeURIComponent(ref)}&utm_source=${encodeURIComponent(ref)}`;
 		});
+		document.querySelectorAll("a[href^=\"/daftar\"]").forEach((a) => a.addEventListener("click", () => {
+			try {
+				window.va?.("event", {
+					name: "daftar_click",
+					data: { ref: ref || "direct" }
+				});
+			} catch {}
+		}));
 	} catch {}
 	const sticky = document.getElementById("sticky-cta");
 	const hero = document.querySelector("main > section");
