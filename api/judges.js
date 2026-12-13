@@ -1,14 +1,21 @@
 // Fungsi Vercel: melayani profil Dewan Juri hanya setelah waktu reveal.
-// Data profil TIDAK ada di repo. Ia disimpan di Environment Variable Vercel `JUDGES_JSON`.
-// Sebelum 1 Februari 2027 00.00 WIB fungsi ini selalu menjawab 404, jadi tidak ada yang bocor
-// walau seseorang membuka kode situs atau mengubah jam perangkatnya.
+// Sebelum 1 Februari 2027 00.00 WIB fungsi ini selalu menjawab 404, jadi halaman situs tidak
+// pernah memuat profil lebih awal, walau pengunjung mengubah jam perangkatnya.
+// Jika suatu hari ingin menyimpan data di luar repo, isi Environment Variable `JUDGES_JSON`
+// di Vercel; nilainya didahulukan dibanding data bawaan di bawah ini.
+const DEFAULT_JUDGE = {
+  name: 'Irfan Walhidayah',
+  credentials: 'S.Kom., M.T., CBP',
+  role: 'Business Consultant, Professional Lecturer, dan Competition Judge (Rudaya.id)',
+  instagram: { handle: '@coachhirfann', url: 'https://www.instagram.com/coachhirfann/' },
+};
 const REVEAL_AT = Date.parse('2027-02-01T00:00:00+07:00');
 
 const clean = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
 function readJudge() {
   try {
-    const raw = JSON.parse(process.env.JUDGES_JSON || '');
+    const raw = process.env.JUDGES_JSON ? JSON.parse(process.env.JUDGES_JSON) : DEFAULT_JUDGE;
     const ig = raw.instagram || {};
     const url = clean(ig.url, 200);
     const judge = {
