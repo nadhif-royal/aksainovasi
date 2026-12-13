@@ -1,13 +1,12 @@
 // Fitur keterlibatan Golden Quill: kartu Story, asisten Quill, dan kartu balik kepercayaan.
 // Semua berjalan di peramban tanpa pustaka tambahan dan tanpa mengirim data ke server.
-import { at, faqs, rubric, gq, steps, timeline, waves, eligibility, rules, checklist } from '../data/golden-quill';
+import { at, faqs, rubric, gq, steps, timeline, eligibility, rules, checklist } from '../data/golden-quill';
 import { waLink } from '../data/site';
 import { copyText, toast } from './toast';
+import { initQuill, rp, waveNow, type AnswerSet } from './quill';
 
 const $ = <T extends HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const rp = (n: number) => 'Rp' + n.toLocaleString('id-ID');
-const phase = () => document.documentElement.getAttribute('data-phase') || 'pre';
 
 /* ============================================================
    1. Konfeti kecil, berhenti sendiri
@@ -399,23 +398,10 @@ if (story) {
 }
 
 /* ============================================================
-   3. Asisten Quill (berbasis aturan, bukan LLM)
+   3. Asisten Quill (berbasis aturan, bukan LLM). Mesinnya ada di quill.ts
    ============================================================ */
-const quill = $('#quill');
-if (quill) {
-  const fab = $<HTMLButtonElement>('#quill-fab')!;
-  const card = $('#quill-card')!;
-  const body = $('#quill-body')!;
-  const chipsEl = $('#quill-chips')!;
-  const wa = $<HTMLAnchorElement>('#quill-wa')!;
-
-  const waveNow = () => {
-    const map: Record<string, string> = { pre: 'early', early: 'early', normal: 'normal', last: 'last' };
-    return waves.find((w) => w.id === map[phase()]);
-  };
-
-  type Answer = { text: string; list?: string[]; more?: { label: string; href: string } };
-  const ANSWERS: Record<string, { label: string; topic: string; build: () => Answer }> = {
+if (document.querySelector('#quill')) {
+  const ANSWERS: AnswerSet = {
     biaya: {
       label: 'Biaya',
       topic: 'biaya pendaftaran',
@@ -423,7 +409,7 @@ if (quill) {
         const w = waveNow();
         if (!w) return { text: 'Pendaftaran sudah ditutup. Pantau pengumuman di Instagram @aksa_inovasi.' };
         return {
-          text: `Sekarang gelombang ${w.name}: individu ${rp(w.individu)}, tim (2 sampai 3 orang) ${rp(w.tim)} per karya. Biaya dihitung per judul karya.${w.id === 'early' ? ' Kuota Early Bird terbatas. Jika penuh lebih awal, harga pindah ke gelombang Normal.' : ''}`,
+          text: `Sekarang gelombang ${w.name}: individu ${rp(w.individu)}, tim (2 sampai 3 orang) ${rp(w.tim)} per karya. Biaya dihitung per judul karya.${w.id === 'early' ? ' Kuota Early Bird terbatas. Jika penuh lebih awal, harga pindah ke gelombang Normal.' : ''} Pembayaran hanya sekali di awal saat mendaftar. Klaim bonus dan E-Sertifikat peserta maupun pemenang 100% gratis tanpa biaya tambahan.`,
           more: { label: 'Lihat semua tarif dan kalkulator', href: '#biaya' },
         };
       },
@@ -445,6 +431,19 @@ if (quill) {
         list: checklist.slice(0, 4),
         more: { label: 'Lihat daftar periksa lengkap', href: '#penilaian' },
       }),
+    },
+    benefit: {
+      label: 'Benefit peserta',
+      topic: 'benefit peserta senilai Rp1.200.000++',
+      build: () => {
+        const f = faqs.find((x) => /isi bonus/i.test(x.q));
+        return {
+          text: f
+            ? f.a
+            : 'Rp1.200.000++ adalah estimasi nilai paket benefit digital untuk seluruh peserta, bukan uang tunai. Klaimnya 100% gratis dan dibagikan setelah pengumuman pemenang pada 6 Februari 2027.',
+          more: { label: 'Lihat semua benefit', href: '#benefit' },
+        };
+      },
     },
     dana: {
       label: 'Dana hadiah',
@@ -491,86 +490,7 @@ if (quill) {
     },
   };
 
-  function say(kind: string) {
-    const a = ANSWERS[kind];
-    const ans = a.build();
-    body.replaceChildren();
-    const me = document.createElement('p');
-    me.className = 'quill-me';
-    me.textContent = a.label;
-    const bubble = document.createElement('div');
-    bubble.className = 'quill-bubble';
-    const p = document.createElement('p');
-    p.textContent = ans.text;
-    bubble.appendChild(p);
-    if (ans.list) {
-      const ul = document.createElement('ul');
-      ans.list.forEach((t) => {
-        const li = document.createElement('li');
-        li.textContent = t;
-        ul.appendChild(li);
-      });
-      bubble.appendChild(ul);
-    }
-    if (ans.more) {
-      const l = document.createElement('a');
-      l.href = ans.more.href;
-      l.textContent = ans.more.label;
-      l.className = 'quill-more';
-      l.addEventListener('click', () => setOpen(false));
-      bubble.appendChild(l);
-    }
-    body.append(me, bubble);
-    body.scrollTop = 0;
-    wa.href = waLink(`Halo panitia Golden Quill 2027, saya ingin bertanya soal ${a.topic}.`);
-    chipsEl.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === kind)));
-  }
-
-  Object.keys(ANSWERS).forEach((k) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'quill-chip';
-    b.dataset.k = k;
-    b.setAttribute('aria-pressed', 'false');
-    b.textContent = ANSWERS[k].label;
-    b.addEventListener('click', () => say(k));
-    chipsEl.appendChild(b);
-  });
-  wa.href = waLink('Halo panitia Golden Quill 2027, saya ingin bertanya.');
-
-  function setOpen(open: boolean) {
-    quill!.dataset.open = String(open);
-    fab.setAttribute('aria-expanded', String(open));
-    (card as HTMLElement).hidden = !open;
-    if (open) $<HTMLButtonElement>('#quill-close')?.focus();
-    else if (document.activeElement && card.contains(document.activeElement)) fab.focus();
-  }
-  fab.addEventListener('click', () => setOpen(quill.dataset.open !== 'true'));
-  $('#quill-close')?.addEventListener('click', () => setOpen(false));
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && quill.dataset.open === 'true') setOpen(false);
-  });
-  document.addEventListener('click', (e) => {
-    if (quill.dataset.open === 'true' && !quill.contains(e.target as Node)) setOpen(false);
-  });
-
-  // Sembunyi saat hero atau footer terlihat, supaya tidak menutupi tombol utama.
-  const hero = document.querySelector<HTMLElement>('main > section');
-  const foot = document.querySelector<HTMLElement>('footer');
-  let heroSeen = true;
-  let footSeen = false;
-  const sync = () => {
-    const away = heroSeen || footSeen;
-    quill.classList.toggle('away', away);
-    if (away && quill.dataset.open === 'true') setOpen(false);
-  };
-  if ('IntersectionObserver' in window) {
-    if (hero) new IntersectionObserver(([e]) => { heroSeen = e.intersectionRatio > 0.35; sync(); }, { threshold: [0, 0.35, 0.36, 1] }).observe(hero);
-    if (foot) new IntersectionObserver(([e]) => { footSeen = e.isIntersecting; sync(); }, { threshold: 0 }).observe(foot);
-  } else {
-    heroSeen = false;
-    sync();
-  }
+  initQuill(ANSWERS);
 }
 
 /* ============================================================

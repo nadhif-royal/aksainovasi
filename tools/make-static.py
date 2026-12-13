@@ -55,7 +55,7 @@ for p in (out / 'assets/fonts').iterdir():
 
 # ---- JS: bundel IIFE yang bisa dibaca
 nm = proj / 'node_modules/.bin/rolldown'
-for src, name in (('src/scripts/ui.ts', 'main.js'), ('src/scripts/golden-quill.ts', 'golden-quill.js')):
+for src, name in (('src/scripts/ui.ts', 'main.js'), ('src/scripts/golden-quill.ts', 'golden-quill.js'), ('src/scripts/home.ts', 'home.js')):
     tmp = out / '_tmp'; shutil.rmtree(tmp, ignore_errors=True)
     subprocess.run([str(nm), str(proj / src), '--format', 'iife', '--no-minify', '-d', str(tmp)], check=True, capture_output=True, cwd=proj)
     js = next(tmp.glob('*.js')).read_text()
@@ -75,6 +75,7 @@ def fix_html(name, absolute=False):
     h = re.sub(r'href="/(daftar|guidebook|template|pembayaran)"', lambda m: f'href="/{m.group(1)}"', h)
     scripts = f'    <script src="{pre}js/main.js" defer></script>\n'
     if name == 'golden-quill.html': scripts += f'    <script src="{pre}js/golden-quill.js" defer></script>\n'
+    if name == 'index.html': scripts += f'    <script src="{pre}js/home.js" defer></script>\n'
     h = h.replace('</body>', scripts + '  </body>')
     (out / name).write_text(h)
 

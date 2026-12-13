@@ -1421,8 +1421,9 @@ dialog.poster-dialog {
   #quill {
     bottom: calc(92px + env(safe-area-inset-bottom));
   }
-  .quill-card {
-    max-height: min(520px, calc(100dvh - 330px));
+  /* Beranda tidak punya bilah CTA bawah, jadi tombol boleh lebih rendah. */
+  #quill[data-mode='home'] {
+    bottom: calc(16px + env(safe-area-inset-bottom));
   }
 }
 .quill-fab {
@@ -1458,15 +1459,21 @@ dialog.poster-dialog {
   color: var(--color-deepest);
 }
 .quill-card {
-  width: min(320px, calc(100vw - 32px));
-  max-height: min(520px, calc(100dvh - 250px));
-  overflow: auto;
-  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  width: min(340px, calc(100vw - 32px));
+  max-height: min(560px, calc(100dvh - 250px));
+  overflow: hidden;
   border-radius: 22px;
   border: 2px solid var(--color-gold);
   background: #fff;
   box-shadow: 0 22px 50px rgb(3 24 26 / 0.28);
   animation: quill-in 260ms var(--ease-out-soft);
+}
+@media (max-width: 767px) {
+  #quill[data-mode='home'] .quill-card {
+    max-height: min(560px, calc(100dvh - 170px));
+  }
 }
 .quill-card[hidden] {
   display: none;
@@ -1482,10 +1489,11 @@ dialog.poster-dialog {
   }
 }
 .quill-head {
+  flex: none;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding-bottom: 12px;
+  padding: 16px 16px 12px;
   border-bottom: 1px solid var(--color-line);
 }
 .quill-x {
@@ -1500,10 +1508,14 @@ dialog.poster-dialog {
   cursor: pointer;
 }
 .quill-body {
+  flex: 1 1 auto;
+  min-height: 96px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 12px 0;
+  padding: 12px 16px;
   font-size: 14px;
   color: var(--color-body);
 }
@@ -1531,23 +1543,46 @@ dialog.poster-dialog {
   font-weight: 600;
   font-size: 13px;
 }
+.quill-action {
+  flex: none;
+  padding: 10px 16px;
+  border-top: 1px solid var(--color-line);
+  background: #fff;
+}
+.quill-action[hidden] {
+  display: none;
+}
 .quill-more {
-  position: sticky;
-  bottom: 0;
   display: block;
-  margin: 10px -2px -2px;
-  padding: 26px 2px 6px;
-  background: linear-gradient(to bottom, #f0fcf600, #f0fcf6 62%);
   font-weight: 700;
   color: var(--color-deep);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 .quill-chips {
+  flex: none;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  padding-bottom: 12px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--color-line);
+  background: #fff;
+}
+@media (max-width: 767px) {
+  /* Di HP chip digeser menyamping supaya area jawaban tetap lega. */
+  .quill-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
+  .quill-chips::-webkit-scrollbar {
+    display: none;
+  }
+  .quill-chip {
+    flex: none;
+  }
 }
 .quill-chip {
   min-height: 40px;
@@ -1569,6 +1604,11 @@ dialog.poster-dialog {
   border-color: var(--color-deep);
   color: #fff;
 }
+.quill-foot {
+  flex: none;
+  padding: 10px 16px 14px;
+  background: #fff;
+}
 .quill-wa {
   width: 100%;
 }
@@ -1577,6 +1617,11 @@ dialog.poster-dialog {
   text-align: center;
   font-size: 12px;
   color: var(--color-muted);
+}
+@media (max-height: 700px) {
+  .quill-note {
+    display: none;
+  }
 }
 @media (hover: hover) and (pointer: fine) {
   .quill-fab:hover {
