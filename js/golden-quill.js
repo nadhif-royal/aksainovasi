@@ -282,8 +282,8 @@
 			a: "Ketidaksesuaian format dapat mengurangi nilai komponen Tata Tulis dan Sistematika (bobot 20%). Pelanggaran berat seperti plagiarisme atau fabrikasi data dapat berujung diskualifikasi. Keputusan juri bersifat mutlak."
 		},
 		{
-			q: "Kapan sertifikat dan bonus digital dibagikan?",
-			a: "Serentak lewat grup WhatsApp resmi dan email peserta setelah pengumuman pemenang pada 6 Februari 2027."
+			q: "Apa saja isi bonus senilai Rp1.200.000++, apakah klaim bonus dan sertifikat gratis, dan kapan dibagikan?",
+			a: "Angka Rp1.200.000++ adalah estimasi nilai total paket benefit untuk seluruh peserta yang mendaftar valid dan mengumpulkan karya (bukan uang tunai; hadiah uang tunai jutaan rupiah diberikan khusus untuk pemenang). Isinya mencakup E-Sertifikat Nasional Resmi ber-NIB, rekap Evaluation Score dan salinan SK Penetapan Pemenang, 70.000+ Prompt ChatGPT, ribuan Template Desain Canva (Instagram Kit, portofolio visual, dan digital planner), serta E-Book pengembangan diri dan contoh naskah Esai Juara 1. Klaim seluruh bonus serta E-Sertifikat peserta maupun pemenang 100% gratis tanpa biaya tambahan apa pun, karena pembayaran hanya dilakukan sekali di awal saat pendaftaran. Seluruh dokumen dan tautan bonus dibagikan serentak lewat grup WhatsApp resmi dan email peserta setelah pengumuman pemenang pada 6 Februari 2027."
 		},
 		{
 			q: "Apakah kompetisi ini bebas dari unsur judi (maisir)?",
@@ -424,11 +424,126 @@
 		}
 	}
 
+// src/scripts/quill.ts
+	const rp$1 = (n) => "Rp" + n.toLocaleString("id-ID");
+	const phase = () => document.documentElement.getAttribute("data-phase") || "pre";
+	const waveNow = () => {
+		const map = {
+			pre: "early",
+			early: "early",
+			normal: "normal",
+			last: "last"
+		};
+		return waves.find((w) => w.id === map[phase()]);
+	};
+	function initQuill(ANSWERS) {
+		const $ = (sel) => document.querySelector(sel);
+		const quill = $("#quill");
+		if (!quill) return;
+		const fab = $("#quill-fab");
+		const card = $("#quill-card");
+		const body = $("#quill-body");
+		const action = $("#quill-action");
+		const chipsEl = $("#quill-chips");
+		const wa = $("#quill-wa");
+		const subject = quill.dataset.subject || "Golden Quill 2027";
+		function say(kind) {
+			const a = ANSWERS[kind];
+			const ans = a.build();
+			body.replaceChildren();
+			const me = document.createElement("p");
+			me.className = "quill-me";
+			me.textContent = a.label;
+			const bubble = document.createElement("div");
+			bubble.className = "quill-bubble";
+			const p = document.createElement("p");
+			p.textContent = ans.text;
+			bubble.appendChild(p);
+			if (ans.list) {
+				const ul = document.createElement("ul");
+				ans.list.forEach((t) => {
+					const li = document.createElement("li");
+					li.textContent = t;
+					ul.appendChild(li);
+				});
+				bubble.appendChild(ul);
+			}
+			body.append(me, bubble);
+			body.scrollTop = 0;
+			action.replaceChildren();
+			if (ans.more) {
+				const l = document.createElement("a");
+				l.href = ans.more.href;
+				l.textContent = ans.more.label;
+				l.className = "quill-more";
+				if (/^https?:/.test(ans.more.href)) {
+					l.target = "_blank";
+					l.rel = "noopener noreferrer";
+				} else l.addEventListener("click", () => setOpen(false));
+				action.appendChild(l);
+			}
+			action.hidden = !ans.more;
+			wa.href = waLink(`Halo panitia ${subject}, saya ingin bertanya soal ${a.topic}.`);
+			chipsEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === kind)));
+		}
+		Object.keys(ANSWERS).forEach((k) => {
+			const b = document.createElement("button");
+			b.type = "button";
+			b.className = "quill-chip";
+			b.dataset.k = k;
+			b.setAttribute("aria-pressed", "false");
+			b.textContent = ANSWERS[k].label;
+			b.addEventListener("click", () => say(k));
+			chipsEl.appendChild(b);
+		});
+		wa.href = waLink(`Halo panitia ${subject}, saya ingin bertanya.`);
+		function setOpen(open) {
+			quill.dataset.open = String(open);
+			fab.setAttribute("aria-expanded", String(open));
+			card.hidden = !open;
+			if (open) $("#quill-close")?.focus();
+			else if (document.activeElement && card.contains(document.activeElement)) fab.focus();
+		}
+		fab.addEventListener("click", () => setOpen(quill.dataset.open !== "true"));
+		$("#quill-close")?.addEventListener("click", () => setOpen(false));
+		document.addEventListener("keydown", (e) => {
+			if (e.key === "Escape" && quill.dataset.open === "true") setOpen(false);
+		});
+		document.addEventListener("click", (e) => {
+			if (quill.dataset.open === "true" && !quill.contains(e.target)) setOpen(false);
+		});
+		const hero = document.querySelector("main > section");
+		const foot = document.querySelector("footer");
+		let heroSeen = true;
+		let footSeen = false;
+		const sync = () => {
+			const away = heroSeen || footSeen;
+			quill.classList.toggle("away", away);
+			if (away && quill.dataset.open === "true") setOpen(false);
+		};
+		if ("IntersectionObserver" in window) {
+			if (hero) new IntersectionObserver(([e]) => {
+				heroSeen = e.intersectionRatio > .35;
+				sync();
+			}, { threshold: [
+				0,
+				.35,
+				.36,
+				1
+			] }).observe(hero);
+			if (foot) new IntersectionObserver(([e]) => {
+				footSeen = e.isIntersecting;
+				sync();
+			}, { threshold: 0 }).observe(foot);
+		} else {
+			heroSeen = false;
+			sync();
+		}
+	}
+
 // src/scripts/engagement.ts
 	const $$1 = (sel, root = document) => root.querySelector(sel);
 	const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-	const rp$1 = (n) => "Rp" + n.toLocaleString("id-ID");
-	const phase = () => document.documentElement.getAttribute("data-phase") || "pre";
 	function confetti() {
 		if (reduce) return;
 		const c = document.createElement("canvas");
@@ -811,206 +926,116 @@
 			});
 		}
 	}
-	const quill = $$1("#quill");
-	if (quill) {
-		const fab = $$1("#quill-fab");
-		const card = $$1("#quill-card");
-		const body = $$1("#quill-body");
-		const chipsEl = $$1("#quill-chips");
-		const wa = $$1("#quill-wa");
-		const waveNow = () => {
-			const map = {
-				pre: "early",
-				early: "early",
-				normal: "normal",
-				last: "last"
-			};
-			return waves.find((w) => w.id === map[phase()]);
-		};
-		const ANSWERS = {
-			biaya: {
-				label: "Biaya",
-				topic: "biaya pendaftaran",
-				build: () => {
-					const w = waveNow();
-					if (!w) return { text: "Pendaftaran sudah ditutup. Pantau pengumuman di Instagram @aksa_inovasi." };
-					return {
-						text: `Sekarang gelombang ${w.name}: individu ${rp$1(w.individu)}, tim (2 sampai 3 orang) ${rp$1(w.tim)} per karya. Biaya dihitung per judul karya.${w.id === "early" ? " Kuota Early Bird terbatas. Jika penuh lebih awal, harga pindah ke gelombang Normal." : ""}`,
-						more: {
-							label: "Lihat semua tarif dan kalkulator",
-							href: "#biaya"
-						}
-					};
+	if (document.querySelector("#quill")) initQuill({
+		biaya: {
+			label: "Biaya",
+			topic: "biaya pendaftaran",
+			build: () => {
+				const w = waveNow();
+				if (!w) return { text: "Pendaftaran sudah ditutup. Pantau pengumuman di Instagram @aksa_inovasi." };
+				return {
+					text: `Sekarang gelombang ${w.name}: individu ${rp$1(w.individu)}, tim (2 sampai 3 orang) ${rp$1(w.tim)} per karya. Biaya dihitung per judul karya.${w.id === "early" ? " Kuota Early Bird terbatas. Jika penuh lebih awal, harga pindah ke gelombang Normal." : ""} Pembayaran hanya sekali di awal saat mendaftar. Klaim bonus dan E-Sertifikat peserta maupun pemenang 100% gratis tanpa biaya tambahan.`,
+					more: {
+						label: "Lihat semua tarif dan kalkulator",
+						href: "#biaya"
+					}
+				};
+			}
+		},
+		jadwal: {
+			label: "Jadwal",
+			topic: "jadwal",
+			build: () => ({
+				text: "Tanggal penting:",
+				list: timeline.map((s) => `${s.name.replace(/^Gelombang \d: /, "")}: ${s.date}`),
+				more: {
+					label: "Buka jadwal lengkap",
+					href: "#ringkasan"
 				}
-			},
-			jadwal: {
-				label: "Jadwal",
-				topic: "jadwal",
-				build: () => ({
-					text: "Tanggal penting:",
-					list: timeline.map((s) => `${s.name.replace(/^Gelombang \d: /, "")}: ${s.date}`),
-					more: {
-						label: "Buka jadwal lengkap",
-						href: "#ringkasan"
-					}
-				})
-			},
-			format: {
-				label: "Format esai",
-				topic: "format esai",
-				build: () => ({
-					text: `Lomba 100% daring, tanpa presentasi, cukup kirim naskah PDF. Pokok formatnya:`,
-					list: checklist.slice(0, 4),
-					more: {
-						label: "Lihat daftar periksa lengkap",
-						href: "#penilaian"
-					}
-				})
-			},
-			dana: {
-				label: "Dana hadiah",
-				topic: "dana hadiah dan transparansi",
-				build: () => {
-					const f = faqs.find((x) => /judi|maisir/i.test(x.q));
-					return {
-						text: f ? f.a : "Biaya pendaftaran sepenuhnya untuk operasional dan fasilitas peserta. Hadiah uang tunai berasal dari sponsor, donatur, dan atau anggaran penyelenggara.",
-						more: {
-							label: "Baca bagian transparansi",
-							href: "#faq"
-						}
-					};
+			})
+		},
+		format: {
+			label: "Format esai",
+			topic: "format esai",
+			build: () => ({
+				text: `Lomba 100% daring, tanpa presentasi, cukup kirim naskah PDF. Pokok formatnya:`,
+				list: checklist.slice(0, 4),
+				more: {
+					label: "Lihat daftar periksa lengkap",
+					href: "#penilaian"
 				}
-			},
-			syarat: {
-				label: "Siapa yang bisa ikut",
-				topic: "syarat peserta",
-				build: () => ({
-					text: "Terbuka untuk tiga kelompok:",
-					list: [...eligibility.map((e) => `${e.title}: ${e.text}`), ...rules.slice(0, 3)],
+			})
+		},
+		benefit: {
+			label: "Benefit peserta",
+			topic: "benefit peserta senilai Rp1.200.000++",
+			build: () => {
+				const f = faqs.find((x) => /isi bonus/i.test(x.q));
+				return {
+					text: f ? f.a : "Rp1.200.000++ adalah estimasi nilai paket benefit digital untuk seluruh peserta, bukan uang tunai. Klaimnya 100% gratis dan dibagikan setelah pengumuman pemenang pada 6 Februari 2027.",
 					more: {
-						label: "Lihat ringkasan syarat",
-						href: "#ringkasan"
+						label: "Lihat semua benefit",
+						href: "#benefit"
 					}
-				})
-			},
-			kurasi: {
-				label: "Kurasi prestasi",
-				topic: "kurasi prestasi Puspresnas",
-				build: () => ({
-					text: "Golden Quill adalah kompetisi independen nasional. Panitia menyediakan dokumen pendukung untuk pengajuan kurasi prestasi ke Puspresnas (SIMT Kemendikdasmen):",
-					list: [
-						"Dokumen: E-Sertifikat ber-NIB, SK Juara, Evaluation Score, Judges Reveal, Guidebook, dan website resmi",
-						"Siswa aktif: mengajukan lewat Operator Sekolah (PDData)",
-						"Mahasiswa dan lulusan: lewat jalur Peserta Mandiri di kurasi-prestasi.kemendikdasmen.go.id",
-						"Keputusan kurasi sepenuhnya wewenang Puspresnas, panitia tidak dapat menjaminnya"
-					],
+				};
+			}
+		},
+		dana: {
+			label: "Dana hadiah",
+			topic: "dana hadiah dan transparansi",
+			build: () => {
+				const f = faqs.find((x) => /judi|maisir/i.test(x.q));
+				return {
+					text: f ? f.a : "Biaya pendaftaran sepenuhnya untuk operasional dan fasilitas peserta. Hadiah uang tunai berasal dari sponsor, donatur, dan atau anggaran penyelenggara.",
 					more: {
-						label: "Buka situs kurasi prestasi",
-						href: "https://kurasi-prestasi.kemendikdasmen.go.id"
+						label: "Baca bagian transparansi",
+						href: "#faq"
 					}
-				})
-			},
-			daftar: {
-				label: "Cara daftar",
-				topic: "cara mendaftar",
-				build: () => ({
-					text: "Langkah mendaftar:",
-					list: steps.map((s, i) => `${i + 1}. ${s.title}`),
-					more: {
-						label: "Buka formulir pendaftaran",
-						href: "/daftar"
-					}
-				})
+				};
 			}
-		};
-		function say(kind) {
-			const a = ANSWERS[kind];
-			const ans = a.build();
-			body.replaceChildren();
-			const me = document.createElement("p");
-			me.className = "quill-me";
-			me.textContent = a.label;
-			const bubble = document.createElement("div");
-			bubble.className = "quill-bubble";
-			const p = document.createElement("p");
-			p.textContent = ans.text;
-			bubble.appendChild(p);
-			if (ans.list) {
-				const ul = document.createElement("ul");
-				ans.list.forEach((t) => {
-					const li = document.createElement("li");
-					li.textContent = t;
-					ul.appendChild(li);
-				});
-				bubble.appendChild(ul);
-			}
-			if (ans.more) {
-				const l = document.createElement("a");
-				l.href = ans.more.href;
-				l.textContent = ans.more.label;
-				l.className = "quill-more";
-				l.addEventListener("click", () => setOpen(false));
-				bubble.appendChild(l);
-			}
-			body.append(me, bubble);
-			body.scrollTop = 0;
-			wa.href = waLink(`Halo panitia Golden Quill 2027, saya ingin bertanya soal ${a.topic}.`);
-			chipsEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === kind)));
+		},
+		syarat: {
+			label: "Siapa yang bisa ikut",
+			topic: "syarat peserta",
+			build: () => ({
+				text: "Terbuka untuk tiga kelompok:",
+				list: [...eligibility.map((e) => `${e.title}: ${e.text}`), ...rules.slice(0, 3)],
+				more: {
+					label: "Lihat ringkasan syarat",
+					href: "#ringkasan"
+				}
+			})
+		},
+		kurasi: {
+			label: "Kurasi prestasi",
+			topic: "kurasi prestasi Puspresnas",
+			build: () => ({
+				text: "Golden Quill adalah kompetisi independen nasional. Panitia menyediakan dokumen pendukung untuk pengajuan kurasi prestasi ke Puspresnas (SIMT Kemendikdasmen):",
+				list: [
+					"Dokumen: E-Sertifikat ber-NIB, SK Juara, Evaluation Score, Judges Reveal, Guidebook, dan website resmi",
+					"Siswa aktif: mengajukan lewat Operator Sekolah (PDData)",
+					"Mahasiswa dan lulusan: lewat jalur Peserta Mandiri di kurasi-prestasi.kemendikdasmen.go.id",
+					"Keputusan kurasi sepenuhnya wewenang Puspresnas, panitia tidak dapat menjaminnya"
+				],
+				more: {
+					label: "Buka situs kurasi prestasi",
+					href: "https://kurasi-prestasi.kemendikdasmen.go.id"
+				}
+			})
+		},
+		daftar: {
+			label: "Cara daftar",
+			topic: "cara mendaftar",
+			build: () => ({
+				text: "Langkah mendaftar:",
+				list: steps.map((s, i) => `${i + 1}. ${s.title}`),
+				more: {
+					label: "Buka formulir pendaftaran",
+					href: "/daftar"
+				}
+			})
 		}
-		Object.keys(ANSWERS).forEach((k) => {
-			const b = document.createElement("button");
-			b.type = "button";
-			b.className = "quill-chip";
-			b.dataset.k = k;
-			b.setAttribute("aria-pressed", "false");
-			b.textContent = ANSWERS[k].label;
-			b.addEventListener("click", () => say(k));
-			chipsEl.appendChild(b);
-		});
-		wa.href = waLink("Halo panitia Golden Quill 2027, saya ingin bertanya.");
-		function setOpen(open) {
-			quill.dataset.open = String(open);
-			fab.setAttribute("aria-expanded", String(open));
-			card.hidden = !open;
-			if (open) $$1("#quill-close")?.focus();
-			else if (document.activeElement && card.contains(document.activeElement)) fab.focus();
-		}
-		fab.addEventListener("click", () => setOpen(quill.dataset.open !== "true"));
-		$$1("#quill-close")?.addEventListener("click", () => setOpen(false));
-		document.addEventListener("keydown", (e) => {
-			if (e.key === "Escape" && quill.dataset.open === "true") setOpen(false);
-		});
-		document.addEventListener("click", (e) => {
-			if (quill.dataset.open === "true" && !quill.contains(e.target)) setOpen(false);
-		});
-		const hero = document.querySelector("main > section");
-		const foot = document.querySelector("footer");
-		let heroSeen = true;
-		let footSeen = false;
-		const sync = () => {
-			const away = heroSeen || footSeen;
-			quill.classList.toggle("away", away);
-			if (away && quill.dataset.open === "true") setOpen(false);
-		};
-		if ("IntersectionObserver" in window) {
-			if (hero) new IntersectionObserver(([e]) => {
-				heroSeen = e.intersectionRatio > .35;
-				sync();
-			}, { threshold: [
-				0,
-				.35,
-				.36,
-				1
-			] }).observe(hero);
-			if (foot) new IntersectionObserver(([e]) => {
-				footSeen = e.isIntersecting;
-				sync();
-			}, { threshold: 0 }).observe(foot);
-		} else {
-			heroSeen = false;
-			sync();
-		}
-	}
+	});
 	document.querySelectorAll(".flip").forEach((el) => {
 		const back = el.querySelector(".flip-back");
 		const toggle = () => {

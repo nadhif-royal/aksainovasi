@@ -474,6 +474,39 @@
     </div>
   </div>
 </footer>
+  <div id="quill" class="away" data-open="false" data-mode="home" data-subject="Aksa Inovasi Indonesia">
+  <section id="quill-card" class="quill-card" role="dialog" aria-label="Asisten Aksa" hidden>
+    <header class="quill-head">
+      <span class="quill-ico" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c-6 0-11 3-13 9l-2 7 7-2c6-2 9-7 8-14z"></path><path d="M5 20 15 10"></path></svg>
+      </span>
+      <div class="min-w-0 flex-1">
+        <p class="font-display text-[17px] font-bold leading-tight text-ink">Aksa</p>
+        <p class="text-xs text-muted">Pemandu Aksa Inovasi Indonesia</p>
+      </div>
+      <button id="quill-close" type="button" class="quill-x" aria-label="Tutup asisten">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+      </button>
+    </header>
+    <div id="quill-body" class="quill-body" aria-live="polite">
+      <p class="quill-bubble">Halo! Saya pemandu Aksa Inovasi Indonesia (#LenteraDampak). Pilih topik di bawah untuk mengenal profil kami, peran Pusbisnas, legalitas, rekam jejak, atau event yang sedang berlangsung.</p>
+    </div>
+    <div id="quill-action" class="quill-action" hidden></div>
+    <div id="quill-chips" class="quill-chips" role="group" aria-label="Pertanyaan cepat"></div>
+    <div class="quill-foot">
+      <a id="quill-wa" class="btn btn-gold btn-sm quill-wa" href="#" rel="noopener" target="_blank">Tanya panitia lewat WhatsApp</a>
+      <p class="quill-note">WhatsApp panitia khusus chat, bukan telepon.</p>
+    </div>
+  </section>
+
+  <button id="quill-fab" type="button" class="quill-fab" aria-expanded="false" aria-controls="quill-card">
+    <span class="quill-ico quill-ico-fab" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c-6 0-11 3-13 9l-2 7 7-2c6-2 9-7 8-14z"></path><path d="M5 20 15 10"></path></svg>
+    </span>
+    <span class="quill-label">Tanya Aksa</span>
+  </button>
+</div>
       <script src="js/main.js" defer></script>
+    <script src="js/home.js" defer></script>
   </body>
 </html>
