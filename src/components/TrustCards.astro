@@ -6,10 +6,12 @@ const cards = [
     id: 'juri',
     badge: 'Dewan Juri',
     title: trust.juror.name,
-    sub: trust.juror.credentials,
+    sub: `${trust.juror.credentials}`,
+    role: trust.juror.role,
     hint: 'Ketuk untuk lihat peran',
     backTitle: 'Peran di Golden Quill 2027',
     back: `Menilai naskah memakai ${rubric.length} kriteria rubrik resmi. Setiap kriteria berbobot 20 persen.`,
+    link: trust.juror.instagram,
   },
   {
     id: 'nib',
@@ -50,6 +52,7 @@ const cards = [
                   <span class="flip-badge">{c.badge}</span>
                   <h3 class="font-display text-[20px] font-bold leading-snug text-ink">{c.title}</h3>
                   <p class="text-sm font-semibold text-deep">{c.sub}</p>
+                  {c.role && <p class="text-sm leading-snug text-muted">{c.role}</p>}
                 </div>
                 <p class="flip-hint">{c.hint}</p>
               </div>
@@ -58,6 +61,11 @@ const cards = [
                   <p class="text-xs font-bold tracking-[0.12em] text-gold">{c.backTitle.toUpperCase()}</p>
                   <p class="text-sm leading-relaxed text-cream">{c.back}</p>
                 </div>
+                {c.link && (
+                  <a href={c.link.url} target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm w-full" tabindex="-1" data-flip-link>
+                    Instagram {c.link.handle}
+                  </a>
+                )}
                 {c.copy ? (
                   <button type="button" class="btn btn-gold btn-sm w-full" data-copy={c.copy} data-copy-label="Nomor NIB">Salin nomor NIB</button>
                 ) : (

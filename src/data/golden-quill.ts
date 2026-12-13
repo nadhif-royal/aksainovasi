@@ -223,7 +223,12 @@ export const topicChips: { label: string; nos: string[] }[] = [
 
 // ---------- Kepercayaan: hanya fakta yang sudah dikonfirmasi penyelenggara ----------
 export const trust = {
-  juror: { name: 'Coach Irfan Walhidayah', credentials: 'S.Kom., M.T., CBP' },
+  juror: {
+    name: 'Irfan Walhidayah',
+    credentials: 'S.Kom., M.T., CBP',
+    role: 'Business Consultant, Professional Lecturer, dan Competition Judge (Rudaya.id)',
+    instagram: { handle: '@coachhirfann', url: 'https://www.instagram.com/coachhirfann/' },
+  },
   nib: {
     number: '0401260002686',
     owner: 'Pusat Bisnis Nasional (Forum Bisnis Cendekia dan NusaPath)',

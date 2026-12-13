@@ -292,6 +292,16 @@ try {
       a.href = `/daftar?ref=${encodeURIComponent(ref)}&utm_source=${encodeURIComponent(ref)}`;
     });
   }
+  // Catat klik Daftar (diabaikan diam-diam bila Web Analytics belum aktif)
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="/daftar"]').forEach((a) =>
+    a.addEventListener('click', () => {
+      try {
+        (window as unknown as { va?: (...x: unknown[]) => void }).va?.('event', { name: 'daftar_click', data: { ref: ref || 'direct' } });
+      } catch {
+        /* analitik tidak boleh mengganggu navigasi */
+      }
+    }),
+  );
 } catch {
   /* penyimpanan sesi bisa dinonaktifkan; situs tetap berfungsi */
 }
