@@ -209,3 +209,27 @@ export const rules = [
   'Maksimal 3 karya berbeda per individu atau tim',
   'Boleh bergabung di lebih dari 1 tim',
 ];
+
+// ---------- Chip pintasan di pencari sub-tema (nomor mengacu ke daftar topics) ----------
+export const topicChips: { label: string; nos: string[] }[] = [
+  { label: 'Teknologi dan Sains', nos: ['1', '2'] },
+  { label: 'Bisnis dan Ekonomi', nos: ['3', '11'] },
+  { label: 'Pendidikan', nos: ['4'] },
+  { label: 'Kesehatan', nos: ['5'] },
+  { label: 'Lingkungan dan Pangan', nos: ['6', '7', '12'] },
+  { label: 'Hukum dan Kebijakan', nos: ['8', '9'] },
+  { label: 'Sosial dan Kreatif', nos: ['10', '11'] },
+];
+
+// ---------- Kepercayaan: hanya fakta yang sudah dikonfirmasi penyelenggara ----------
+export const trust = {
+  juror: { name: 'Coach Irfan Walhidayah', credentials: 'S.Kom., M.T., CBP' },
+  nib: {
+    number: '0401260002686',
+    owner: 'Pusat Bisnis Nasional (Forum Bisnis Cendekia dan NusaPath)',
+    issued: 'Februari 2026, melalui OSS',
+  },
+};
+
+// ---------- Kartu Story peserta ----------
+export const storyCategories = ['SMA/SMK/MA', 'Mahasiswa', 'Umum'] as const;

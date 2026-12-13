@@ -1,0 +1,73 @@
+---
+// Kartu kepercayaan yang bisa dibalik: juri, legalitas, dan cara penilaian.
+import { trust, rubric } from '../data/golden-quill';
+const cards = [
+  {
+    id: 'juri',
+    badge: 'Dewan Juri',
+    title: trust.juror.name,
+    sub: trust.juror.credentials,
+    hint: 'Ketuk untuk lihat peran',
+    backTitle: 'Peran di Golden Quill 2027',
+    back: `Menilai naskah memakai ${rubric.length} kriteria rubrik resmi. Setiap kriteria berbobot 20 persen.`,
+  },
+  {
+    id: 'nib',
+    badge: 'Legalitas',
+    title: `NIB ${trust.nib.number}`,
+    sub: 'Mitra penyelenggara terdaftar resmi',
+    hint: 'Ketuk untuk lihat detail',
+    backTitle: 'Terdaftar melalui OSS',
+    back: `Nomor ini milik ${trust.nib.owner}, mitra penyelenggara Golden Quill 2027. Terbit ${trust.nib.issued}.`,
+    copy: trust.nib.number,
+  },
+  {
+    id: 'nilai',
+    badge: 'Penilaian',
+    title: 'Rubrik Jelas, Nilai Dibagikan',
+    sub: 'Lima kriteria, masing-masing 20 persen',
+    hint: 'Ketuk untuk lihat detail',
+    backTitle: 'Transparan sampai akhir',
+    back: 'Nilai evaluasi dibagikan kepada peserta setelah pengumuman pemenang, jadi kamu tahu apa yang sudah kuat dan apa yang bisa ditingkatkan.',
+  },
+];
+---
+
+<section class="bg-canvas py-14 sm:py-20" aria-labelledby="trust-title">
+  <div class="mx-auto flex w-full max-w-[1120px] flex-col gap-8 px-4 sm:px-6">
+    <div class="reveal flex max-w-[620px] flex-col gap-3">
+      <h2 id="trust-title" class="font-display text-[28px] font-bold leading-tight text-ink sm:text-[34px]">Penyelenggara dan Penilai yang Bisa Dicek</h2>
+      <span class="gold-rule reveal-rule" aria-hidden="true"></span>
+      <p class="text-muted">Ketuk kartu untuk membaliknya.</p>
+    </div>
+    <div class="grid gap-4 md:grid-cols-3">
+      {
+        cards.map((c, n) => (
+          <div class="flip reveal" role="button" tabindex="0" aria-pressed="false" data-flip={c.id} style={`--d:${n * 80}ms`}>
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <div class="flex flex-col gap-2">
+                  <span class="flip-badge">{c.badge}</span>
+                  <h3 class="font-display text-[20px] font-bold leading-snug text-ink">{c.title}</h3>
+                  <p class="text-sm font-semibold text-deep">{c.sub}</p>
+                </div>
+                <p class="flip-hint">{c.hint}</p>
+              </div>
+              <div class="flip-face flip-back" aria-hidden="true">
+                <div class="flex flex-col gap-2">
+                  <p class="text-xs font-bold tracking-[0.12em] text-gold">{c.backTitle.toUpperCase()}</p>
+                  <p class="text-sm leading-relaxed text-cream">{c.back}</p>
+                </div>
+                {c.copy ? (
+                  <button type="button" class="btn btn-gold btn-sm w-full" data-copy={c.copy} data-copy-label="Nomor NIB">Salin nomor NIB</button>
+                ) : (
+                  <p class="flip-hint !text-gold">Ketuk untuk kembali</p>
+                )}
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

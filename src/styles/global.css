@@ -1256,3 +1256,400 @@ html.splash-out .sp-center {
     min-height: 44px;
   }
 }
+
+/* ---------- Kunci gulir saat dialog terbuka ---------- */
+html.scroll-lock {
+  overflow: hidden;
+}
+dialog.poster-dialog {
+  overscroll-behavior: contain;
+}
+
+/* ---------- Notifikasi ---------- */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  z-index: 100;
+  max-width: min(90vw, 420px);
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--color-deepest);
+  color: #fff;
+  border: 2px solid var(--color-gold);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 12px 30px rgb(3 24 26 / 0.3);
+  opacity: 0;
+  translate: -50% 16px;
+  pointer-events: none;
+  transition:
+    opacity 200ms,
+    translate 260ms var(--ease-out-soft);
+}
+#toast.show {
+  opacity: 1;
+  translate: -50% 0;
+}
+@media (max-width: 767px) {
+  #toast {
+    bottom: calc(100px + env(safe-area-inset-bottom));
+  }
+}
+
+/* ---------- Formulir dan chip ---------- */
+.field {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--color-line);
+  background: var(--color-canvas);
+  color: var(--color-body);
+  font-size: 15px;
+  transition:
+    border-color 160ms,
+    box-shadow 160ms;
+}
+.field:focus {
+  outline: none;
+  border-color: var(--color-mint);
+  box-shadow: 0 0 0 3px rgb(16 185 129 / 0.22);
+}
+.chip-btn,
+.chip-radio span,
+.swatch span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 2px solid var(--color-line);
+  background: #fff;
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 160ms,
+    border-color 160ms,
+    color 160ms,
+    translate 180ms var(--ease-out-soft);
+}
+.chip-btn[aria-pressed='true'],
+.chip-radio input:checked + span,
+.swatch input:checked + span {
+  background: var(--color-deep);
+  border-color: var(--color-deep);
+  color: #fff;
+}
+.chip-radio input,
+.swatch input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.chip-radio,
+.swatch {
+  position: relative;
+}
+.chip-radio input:focus-visible + span,
+.swatch input:focus-visible + span {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 2px;
+}
+.swatch span::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid rgb(0 0 0 / 0.15);
+  background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%);
+}
+@media (hover: hover) and (pointer: fine) {
+  .chip-btn:hover,
+  .chip-radio:hover span,
+  .swatch:hover span {
+    border-color: var(--color-mint);
+    translate: 0 -2px;
+  }
+}
+
+/* ---------- Pratinjau kartu Story ---------- */
+.story-frame {
+  width: 100%;
+  overflow: hidden;
+  border: 6px solid #06231b;
+  border-radius: 32px;
+  background: #06231b;
+  box-shadow: 0 24px 56px rgb(6 95 70 / 0.22);
+}
+.story-frame canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Asisten Quill ---------- */
+#quill {
+  position: fixed;
+  right: 16px;
+  bottom: 20px;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  transition:
+    opacity 220ms,
+    translate 260ms var(--ease-out-soft),
+    visibility 0s;
+}
+#quill.away {
+  opacity: 0;
+  translate: 0 14px;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 220ms,
+    translate 260ms var(--ease-out-soft),
+    visibility 0s 260ms;
+}
+@media (max-width: 767px) {
+  #quill {
+    bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+  .quill-card {
+    max-height: min(520px, calc(100dvh - 330px));
+  }
+}
+.quill-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 18px 0 8px;
+  border-radius: 999px;
+  border: 2px solid var(--color-gold);
+  background: var(--color-deepest);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgb(3 24 26 / 0.3);
+  transition:
+    translate 180ms var(--ease-out-soft),
+    box-shadow 180ms;
+}
+.quill-ico {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-champagne);
+  color: var(--color-deep);
+}
+.quill-ico-fab {
+  background: var(--color-gold);
+  color: var(--color-deepest);
+}
+.quill-card {
+  width: min(320px, calc(100vw - 32px));
+  max-height: min(520px, calc(100dvh - 250px));
+  overflow: auto;
+  padding: 16px;
+  border-radius: 22px;
+  border: 2px solid var(--color-gold);
+  background: #fff;
+  box-shadow: 0 22px 50px rgb(3 24 26 / 0.28);
+  animation: quill-in 260ms var(--ease-out-soft);
+}
+.quill-card[hidden] {
+  display: none;
+}
+@keyframes quill-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.quill-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-line);
+}
+.quill-x {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -6px -8px -6px 0;
+  border-radius: 50%;
+  color: var(--color-muted);
+  background: transparent;
+  cursor: pointer;
+}
+.quill-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 0;
+  font-size: 14px;
+  color: var(--color-body);
+}
+.quill-bubble {
+  padding: 12px 14px;
+  border-radius: 14px 14px 14px 4px;
+  background: var(--color-canvas);
+  border: 1px solid var(--color-line);
+  line-height: 1.5;
+}
+.quill-bubble ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  list-style: disc;
+}
+.quill-me {
+  align-self: flex-end;
+  padding: 6px 12px;
+  border-radius: 14px 14px 4px 14px;
+  background: var(--color-deep);
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+}
+.quill-more {
+  display: inline-block;
+  margin-top: 10px;
+  font-weight: 700;
+  color: var(--color-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.quill-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 12px;
+}
+.quill-chip {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-line);
+  background: #fff;
+  color: var(--color-ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 160ms,
+    color 160ms,
+    border-color 160ms;
+}
+.quill-chip[aria-pressed='true'] {
+  background: var(--color-deep);
+  border-color: var(--color-deep);
+  color: #fff;
+}
+.quill-wa {
+  width: 100%;
+}
+.quill-note {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-muted);
+}
+@media (hover: hover) and (pointer: fine) {
+  .quill-fab:hover {
+    translate: 0 -3px;
+    box-shadow: 0 16px 34px rgb(3 24 26 / 0.34);
+  }
+  .quill-chip:hover {
+    border-color: var(--color-mint);
+  }
+}
+
+/* ---------- Kartu balik kepercayaan ---------- */
+.flip {
+  perspective: 1200px;
+  min-height: 250px;
+  border-radius: 18px;
+  cursor: pointer;
+}
+.flip:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 4px;
+}
+.flip-inner {
+  position: relative;
+  height: 100%;
+  min-height: 250px;
+  transform-style: preserve-3d;
+  transition: transform 640ms var(--ease-out-soft);
+}
+.flip[aria-pressed='true'] .flip-inner {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 22px;
+  border-radius: 18px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-front {
+  background: #fff;
+  border: 2px solid var(--color-line);
+}
+.flip-back {
+  background: linear-gradient(150deg, var(--color-deep), var(--color-deepest));
+  border: 2px solid var(--color-gold);
+  transform: rotateY(180deg);
+}
+.flip-badge {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--color-mint-soft);
+  color: var(--color-deep);
+  font-size: 12px;
+  font-weight: 700;
+}
+.flip-hint {
+  padding-top: 10px;
+  border-top: 1px solid var(--color-line);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-muted);
+}
+@media (hover: hover) and (pointer: fine) {
+  .flip:hover .flip-front {
+    border-color: var(--color-mint);
+    box-shadow: 0 14px 30px rgb(6 95 70 / 0.14);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner {
+    transition: none;
+  }
+}

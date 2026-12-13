@@ -14,6 +14,8 @@ export const site = {
   instagram: {
     aksa: { handle: '@aksa_inovasi', url: 'https://www.instagram.com/aksa_inovasi/' },
     pusbisnas: { handle: '@pusbisnas', url: 'https://www.instagram.com/pusbisnas/' },
+    // Postingan poster utama Golden Quill 2027 di Instagram @aksa_inovasi.
+    poster: 'https://www.instagram.com/p/DgpoCElkzCs/?img_index=1',
   },
   linkedin: {
     aksa: 'https://www.linkedin.com/company/aksa-inovasi/',

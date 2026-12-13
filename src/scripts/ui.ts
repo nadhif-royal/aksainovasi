@@ -275,6 +275,25 @@ if (dlg && dlgImg) {
   dlg.addEventListener('click', (e) => {
     if (e.target === dlg) dlg.close();
   });
+  // Kunci gulir halaman di belakang dialog (iOS Safari sering membiarkan latar ikut bergulir).
+  dlg.addEventListener('close', () => root.classList.remove('scroll-lock'));
+  dlg.addEventListener('cancel', () => root.classList.remove('scroll-lock'));
+  document.querySelectorAll<HTMLElement>('[data-zoom]').forEach((b) => b.addEventListener('click', () => root.classList.add('scroll-lock')));
+}
+
+// 9. Sumber kunjungan: simpan ?ref= atau ?utm_source= dan teruskan ke tautan pendaftaran.
+try {
+  const sp = new URLSearchParams(location.search);
+  const raw = sp.get('ref') || sp.get('utm_source') || '';
+  if (/^[a-z0-9_-]{1,32}$/i.test(raw)) sessionStorage.setItem('aksa-ref', raw.toLowerCase());
+  const ref = sessionStorage.getItem('aksa-ref');
+  if (ref) {
+    document.querySelectorAll<HTMLAnchorElement>('a[href="/daftar"]').forEach((a) => {
+      a.href = `/daftar?ref=${encodeURIComponent(ref)}&utm_source=${encodeURIComponent(ref)}`;
+    });
+  }
+} catch {
+  /* penyimpanan sesi bisa dinonaktifkan; situs tetap berfungsi */
 }
 
 // 8. CTA lengket di HP: muncul setelah hero lewat

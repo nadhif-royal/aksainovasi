@@ -1,0 +1,592 @@
+// Fitur keterlibatan Golden Quill: kartu Story, asisten Quill, dan kartu balik kepercayaan.
+// Semua berjalan di peramban tanpa pustaka tambahan dan tanpa mengirim data ke server.
+import { faqs, gq, steps, timeline, waves, eligibility, rules, checklist } from '../data/golden-quill';
+import { waLink } from '../data/site';
+import { copyText, toast } from './toast';
+
+const $ = <T extends HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rp = (n: number) => 'Rp' + n.toLocaleString('id-ID');
+const phase = () => document.documentElement.getAttribute('data-phase') || 'pre';
+
+/* ============================================================
+   1. Konfeti kecil, berhenti sendiri
+   ============================================================ */
+function confetti(): void {
+  if (reduce) return;
+  const c = document.createElement('canvas');
+  c.setAttribute('aria-hidden', 'true');
+  c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90';
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  c.width = innerWidth * dpr;
+  c.height = innerHeight * dpr;
+  document.body.appendChild(c);
+  const ctx = c.getContext('2d');
+  if (!ctx) return c.remove();
+  ctx.scale(dpr, dpr);
+  const colors = ['#facc15', '#10b981', '#6ee7b7', '#ffffff', '#065f46'];
+  const parts = Array.from({ length: 70 }, () => ({
+    x: innerWidth / 2 + (Math.random() - 0.5) * 120,
+    y: innerHeight * 0.62,
+    vx: (Math.random() - 0.5) * 11,
+    vy: -Math.random() * 13 - 4,
+    r: Math.random() * 5 + 3,
+    rot: Math.random() * 6,
+    vr: (Math.random() - 0.5) * 0.4,
+    color: colors[(Math.random() * colors.length) | 0],
+  }));
+  const t0 = performance.now();
+  (function frame(now: number) {
+    const age = now - t0;
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    ctx.globalAlpha = Math.max(0, 1 - Math.max(0, age - 900) / 700);
+    for (const p of parts) {
+      p.vy += 0.38;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vr;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
+      ctx.restore();
+    }
+    if (age < 1600) requestAnimationFrame(frame);
+    else c.remove();
+  })(t0);
+}
+
+/* ============================================================
+   2. Generator kartu Instagram Story
+   ============================================================ */
+const story = $('#story');
+if (story) {
+  const canvas = $<HTMLCanvasElement>('#story-canvas')!;
+  const ctx = canvas.getContext('2d')!;
+  const W = 1080;
+  const H = 1920;
+  const FONT = '"Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+  const field = (id: string) => $<HTMLInputElement>(id)!;
+  const nameEl = field('#story-name');
+  const orgEl = field('#story-org');
+  const tagEl = field('#story-tag');
+  const topicEl = $<HTMLSelectElement>('#story-topic')!;
+  const photoEl = field('#story-photo');
+  const clearBtn = $('#story-photo-clear')!;
+  const radio = (name: string) => document.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value || '';
+
+  type Theme = { bg: [string, string]; text: string; sub: string; accent: string; card: string; border: string; cta: string; ctaText: string; arc: string; glow: string; topicBox: string };
+  const THEMES: Record<string, Theme> = {
+    emerald: { bg: ['#065f46', '#053d2e'], text: '#ffffff', sub: '#d1fae5', accent: '#facc15', card: 'rgba(255,255,255,0.09)', border: 'rgba(250,204,21,0.6)', cta: '#facc15', ctaText: '#053d2e', arc: 'rgba(255,255,255,0.11)', glow: 'rgba(52,211,153,0.35)', topicBox: 'rgba(5,61,46,0.55)' },
+    mint: { bg: ['#d1fae5', '#f0fcf6'], text: '#053d2e', sub: '#047857', accent: '#065f46', card: 'rgba(255,255,255,0.88)', border: '#10b981', cta: '#065f46', ctaText: '#ffffff', arc: 'rgba(255,255,255,0.9)', glow: 'rgba(255,255,255,0.9)', topicBox: '#fff9d6' },
+    noir: { bg: ['#0b1f19', '#021510'], text: '#ffffff', sub: '#a7f3d0', accent: '#facc15', card: 'rgba(255,255,255,0.06)', border: 'rgba(255,255,255,0.3)', cta: '#facc15', ctaText: '#021510', arc: 'rgba(255,255,255,0.06)', glow: 'rgba(250,204,21,0.14)', topicBox: 'rgba(255,255,255,0.07)' },
+  };
+
+  const load = (src: string) =>
+    new Promise<HTMLImageElement | null>((res) => {
+      const i = new Image();
+      i.onload = () => res(i);
+      i.onerror = () => res(null);
+      i.src = src;
+    });
+  let logo: HTMLImageElement | null = null;
+  let photo: HTMLImageElement | null = null;
+  let fontsReady = false;
+
+  const rr = (x: number, y: number, w: number, h: number, r: number) => {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  };
+  const wrap = (text: string, maxW: number, maxLines: number): string[] => {
+    const words = text.split(/\s+/).filter(Boolean);
+    const lines: string[] = [];
+    let cur = '';
+    for (const w of words) {
+      const t = cur ? `${cur} ${w}` : w;
+      if (ctx.measureText(t).width <= maxW || !cur) cur = t;
+      else {
+        lines.push(cur);
+        cur = w;
+      }
+    }
+    if (cur) lines.push(cur);
+    if (lines.length > maxLines) {
+      const keep = lines.slice(0, maxLines);
+      let last = keep[maxLines - 1];
+      while (last.length > 1 && ctx.measureText(`${last}...`).width > maxW) last = last.slice(0, -1);
+      keep[maxLines - 1] = `${last.trimEnd()}...`;
+      return keep;
+    }
+    return lines;
+  };
+  const initials = (s: string) =>
+    s
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((w) => w[0]?.toUpperCase() || '')
+      .join('') || 'GQ';
+
+  function draw() {
+    const th = THEMES[radio('story-theme')] || THEMES.emerald;
+    const name = nameEl.value.trim() || 'Namamu di sini';
+    const org = orgEl.value.trim() || 'Asal sekolah atau kampusmu';
+    const cat = radio('story-cat') || 'Mahasiswa';
+    const topic = topicEl.value;
+    const tag = tagEl.value.trim() || gq.slogan;
+    ctx.clearRect(0, 0, W, H);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+
+    // Latar: gradasi, cahaya lembut, dan lingkaran melengkung khas poster.
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, th.bg[0]);
+    g.addColorStop(1, th.bg[1]);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+    const glow = ctx.createRadialGradient(W, 0, 0, W, 0, 900);
+    glow.addColorStop(0, th.glow);
+    glow.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = th.arc;
+    [[560, 44], [430, 3], [300, 26]].forEach(([r, w]) => {
+      ctx.lineWidth = w;
+      ctx.beginPath();
+      ctx.arc(W - 40, 60, r, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+    ctx.beginPath();
+    ctx.arc(60, H - 80, 360, 0, Math.PI * 2);
+    ctx.lineWidth = 36;
+    ctx.stroke();
+
+    // Logo dan penyelenggara (area aman: 250 sampai 1670).
+    if (logo) {
+      ctx.save();
+      rr(W / 2 - 62, 250, 124, 124, 30);
+      ctx.clip();
+      ctx.drawImage(logo, W / 2 - 62, 250, 124, 124);
+      ctx.restore();
+    }
+    ctx.fillStyle = th.sub;
+    ctx.font = `700 26px ${FONT}`;
+    ctx.fillText('AKSA INOVASI INDONESIA  x  PUSAT BISNIS NASIONAL', W / 2, 424);
+
+    // Judul.
+    ctx.fillStyle = th.text;
+    ctx.font = `800 78px ${FONT}`;
+    ctx.fillText('AKU IKUT', W / 2, 520);
+    ctx.fillStyle = th.accent;
+    ctx.font = `800 124px ${FONT}`;
+    ctx.fillText('GOLDEN QUILL', W / 2, 640);
+    ctx.fillStyle = th.sub;
+    ctx.font = `700 32px ${FONT}`;
+    ctx.fillText('NATIONAL ESSAY COMPETITION 2027', W / 2, 696);
+
+    // Kartu peserta.
+    const cx = 90;
+    const cy = 740;
+    const cw = 900;
+    const ch = 600;
+    ctx.fillStyle = th.card;
+    rr(cx, cy, cw, ch, 44);
+    ctx.fill();
+    ctx.strokeStyle = th.border;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Foto atau inisial.
+    const ax = W / 2;
+    const ay = cy + 100;
+    const ar = 70;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(ax, ay, ar, 0, Math.PI * 2);
+    ctx.clip();
+    if (photo) {
+      const s = Math.max((ar * 2) / photo.width, (ar * 2) / photo.height);
+      ctx.drawImage(photo, ax - (photo.width * s) / 2, ay - (photo.height * s) / 2, photo.width * s, photo.height * s);
+    } else {
+      ctx.fillStyle = th.accent;
+      ctx.fillRect(ax - ar, ay - ar, ar * 2, ar * 2);
+    }
+    ctx.restore();
+    if (!photo) {
+      ctx.fillStyle = th.ctaText === '#ffffff' ? '#ffffff' : th.ctaText;
+      ctx.font = `800 54px ${FONT}`;
+      ctx.fillText(initials(nameEl.value.trim()), ax, ay + 19);
+    }
+    ctx.strokeStyle = th.accent;
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.arc(ax, ay, ar + 8, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Kategori.
+    ctx.font = `700 26px ${FONT}`;
+    const pillW = ctx.measureText(cat.toUpperCase()).width + 56;
+    ctx.fillStyle = th.accent;
+    rr(W / 2 - pillW / 2, cy + 196, pillW, 46, 23);
+    ctx.fill();
+    ctx.fillStyle = th.ctaText;
+    ctx.fillText(cat.toUpperCase(), W / 2, cy + 229);
+
+    // Nama (otomatis mengecil bila panjang) dan asal.
+    ctx.fillStyle = th.text;
+    let size = 58;
+    let lines: string[] = [];
+    do {
+      ctx.font = `800 ${size}px ${FONT}`;
+      lines = wrap(name, 800, 2);
+      size -= 4;
+    } while (lines.some((l) => ctx.measureText(l).width > 800) && size > 34);
+    size += 4;
+    let y = cy + 296;
+    lines.forEach((l) => {
+      ctx.fillText(l, W / 2, y);
+      y += size + 10;
+    });
+    ctx.fillStyle = th.sub;
+    ctx.font = `500 32px ${FONT}`;
+    wrap(org, 800, 1).forEach((l) => ctx.fillText(l, W / 2, y + 6));
+
+    // Sub-tema.
+    const bx = cx + 40;
+    const bw = cw - 80;
+    const bh = 128;
+    const by = cy + ch - bh - 34;
+    ctx.fillStyle = th.topicBox;
+    rr(bx, by, bw, bh, 26);
+    ctx.fill();
+    ctx.strokeStyle = th.border;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = th.accent;
+    ctx.font = `800 22px ${FONT}`;
+    ctx.fillText('SUB-TEMA PILIHAN', W / 2, by + 38);
+    ctx.fillStyle = th.text;
+    ctx.font = `700 34px ${FONT}`;
+    const tl = wrap(topic, bw - 40, 2);
+    tl.forEach((l, i) => ctx.fillText(l, W / 2, by + 82 + i * 40 - (tl.length === 1 ? -8 : 0)));
+
+    // Kalimat semangat.
+    ctx.fillStyle = th.sub;
+    ctx.font = `italic 500 32px ${FONT}`;
+    wrap(`"${tag}"`, 820, 2).forEach((l, i) => ctx.fillText(l, W / 2, cy + ch + 70 + i * 42));
+
+    // Ajakan daftar.
+    ctx.fillStyle = th.cta;
+    rr(cx, 1480, cw, 100, 50);
+    ctx.fill();
+    ctx.fillStyle = th.ctaText;
+    ctx.font = `800 38px ${FONT}`;
+    ctx.fillText('Daftar: aksainovasi.com/golden-quill', W / 2, 1544);
+    ctx.fillStyle = th.sub;
+    ctx.font = `600 27px ${FONT}`;
+    ctx.fillText('Naskah paling lambat 31 Januari 2027  |  @aksa_inovasi x @pusbisnas', W / 2, 1626);
+  }
+
+  let queued = false;
+  const redraw = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      draw();
+    });
+  };
+
+  // Siapkan huruf dan logo dulu, baru gambar pertama.
+  Promise.all([
+    document.fonts ? Promise.all([document.fonts.load(`800 40px ${FONT}`), document.fonts.load(`500 32px ${FONT}`)]).catch(() => null) : null,
+    load(story.dataset.logo || ''),
+  ]).then(([, l]) => {
+    logo = l as HTMLImageElement | null;
+    fontsReady = true;
+    draw();
+  });
+  draw();
+
+  story.addEventListener('input', redraw);
+  story.addEventListener('change', redraw);
+
+  photoEl.addEventListener('change', () => {
+    const f = photoEl.files?.[0];
+    if (!f) return;
+    if (!f.type.startsWith('image/') || f.size > 12 * 1024 * 1024) {
+      toast('Pilih file gambar di bawah 12 MB ya.');
+      photoEl.value = '';
+      return;
+    }
+    const url = URL.createObjectURL(f);
+    load(url).then((img) => {
+      URL.revokeObjectURL(url);
+      if (!img) return toast('Foto tidak bisa dibaca. Coba foto lain.');
+      photo = img;
+      clearBtn.classList.remove('hidden');
+      redraw();
+    });
+  });
+  clearBtn.addEventListener('click', () => {
+    photo = null;
+    photoEl.value = '';
+    clearBtn.classList.add('hidden');
+    redraw();
+  });
+
+  const toBlob = () => new Promise<Blob | null>((res) => canvas.toBlob(res, 'image/png'));
+  const needName = () => {
+    if (nameEl.value.trim()) return false;
+    toast('Isi nama dulu ya, biar kartunya jadi punyamu.');
+    nameEl.focus();
+    return true;
+  };
+  const fileName = () => `golden-quill-2027-${(nameEl.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'story').slice(0, 30)}.png`;
+
+  $('#story-download')?.addEventListener('click', async () => {
+    if (needName()) return;
+    if (!fontsReady) draw();
+    const blob = await toBlob();
+    if (!blob) return toast('Gagal membuat gambar. Coba lagi.');
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName();
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    toast('Kartu terunduh. Tinggal unggah ke Story-mu!');
+    confetti();
+  });
+
+  const captionText = () =>
+    [
+      `Aku ikut GOLDEN QUILL 2027, National Essay Competition dari @aksa_inovasi x @pusbisnas!`,
+      `Sub-tema: ${topicEl.value}.`,
+      `Lomba esai nasional 100% daring, tanpa presentasi. Pendaftaran sampai 30 Januari, naskah paling lambat 31 Januari 2027.`,
+      `Yuk ikut bareng: aksainovasi.com/golden-quill`,
+      `#GoldenQuill2027 #LenteraDampak #LombaEsai`,
+    ].join('\n\n');
+  $('#story-caption')?.addEventListener('click', async () => {
+    toast((await copyText(captionText())) ? 'Caption tersalin.' : 'Caption belum bisa disalin. Coba lagi.');
+  });
+
+  // Bagikan langsung lewat lembar bagikan perangkat (tersedia di sebagian besar HP).
+  const shareBtn = $('#story-share');
+  const probe = new File([''], 'x.png', { type: 'image/png' });
+  if (shareBtn && typeof navigator.canShare === 'function' && navigator.canShare({ files: [probe] })) {
+    shareBtn.classList.remove('hidden');
+    shareBtn.addEventListener('click', async () => {
+      if (needName()) return;
+      const blob = await toBlob();
+      if (!blob) return;
+      try {
+        await navigator.share({ files: [new File([blob], fileName(), { type: 'image/png' })], text: captionText() });
+        confetti();
+      } catch {
+        /* pengguna membatalkan lembar bagikan */
+      }
+    });
+  }
+}
+
+/* ============================================================
+   3. Asisten Quill (berbasis aturan, bukan LLM)
+   ============================================================ */
+const quill = $('#quill');
+if (quill) {
+  const fab = $<HTMLButtonElement>('#quill-fab')!;
+  const card = $('#quill-card')!;
+  const body = $('#quill-body')!;
+  const chipsEl = $('#quill-chips')!;
+  const wa = $<HTMLAnchorElement>('#quill-wa')!;
+
+  const waveNow = () => {
+    const map: Record<string, string> = { pre: 'early', early: 'early', normal: 'normal', last: 'last' };
+    return waves.find((w) => w.id === map[phase()]);
+  };
+
+  type Answer = { text: string; list?: string[]; more?: { label: string; href: string } };
+  const ANSWERS: Record<string, { label: string; topic: string; build: () => Answer }> = {
+    biaya: {
+      label: 'Biaya',
+      topic: 'biaya pendaftaran',
+      build: () => {
+        const w = waveNow();
+        if (!w) return { text: 'Pendaftaran sudah ditutup. Pantau pengumuman di Instagram @aksa_inovasi.' };
+        return {
+          text: `Sekarang gelombang ${w.name}: individu ${rp(w.individu)}, tim (2 sampai 3 orang) ${rp(w.tim)} per karya. Biaya dihitung per judul karya.${w.id === 'early' ? ' Kuota Early Bird terbatas. Jika penuh lebih awal, harga pindah ke gelombang Normal.' : ''}`,
+          more: { label: 'Lihat semua tarif dan kalkulator', href: '#biaya' },
+        };
+      },
+    },
+    jadwal: {
+      label: 'Jadwal',
+      topic: 'jadwal',
+      build: () => ({
+        text: 'Tanggal penting:',
+        list: timeline.map((s) => `${s.name.replace(/^Gelombang \d: /, '')}: ${s.date}`),
+        more: { label: 'Buka jadwal lengkap', href: '#ringkasan' },
+      }),
+    },
+    format: {
+      label: 'Format esai',
+      topic: 'format esai',
+      build: () => ({
+        text: `Lomba 100% daring, tanpa presentasi, cukup kirim naskah PDF. Pokok formatnya:`,
+        list: checklist.slice(0, 4),
+        more: { label: 'Lihat daftar periksa lengkap', href: '#penilaian' },
+      }),
+    },
+    dana: {
+      label: 'Dana hadiah',
+      topic: 'dana hadiah dan transparansi',
+      build: () => {
+        const f = faqs.find((x) => /judi|maisir/i.test(x.q));
+        return {
+          text: f ? f.a : 'Biaya pendaftaran sepenuhnya untuk operasional dan fasilitas peserta. Hadiah uang tunai berasal dari sponsor, donatur, dan atau anggaran penyelenggara.',
+          more: { label: 'Baca bagian transparansi', href: '#faq' },
+        };
+      },
+    },
+    syarat: {
+      label: 'Siapa yang bisa ikut',
+      topic: 'syarat peserta',
+      build: () => ({
+        text: 'Terbuka untuk tiga kelompok:',
+        list: [...eligibility.map((e) => `${e.title}: ${e.text}`), ...rules.slice(0, 3)],
+        more: { label: 'Lihat ringkasan syarat', href: '#ringkasan' },
+      }),
+    },
+    daftar: {
+      label: 'Cara daftar',
+      topic: 'cara mendaftar',
+      build: () => ({
+        text: 'Langkah mendaftar:',
+        list: steps.map((s, i) => `${i + 1}. ${s.title}`),
+        more: { label: 'Buka formulir pendaftaran', href: '/daftar' },
+      }),
+    },
+  };
+
+  function say(kind: string) {
+    const a = ANSWERS[kind];
+    const ans = a.build();
+    body.replaceChildren();
+    const me = document.createElement('p');
+    me.className = 'quill-me';
+    me.textContent = a.label;
+    const bubble = document.createElement('div');
+    bubble.className = 'quill-bubble';
+    const p = document.createElement('p');
+    p.textContent = ans.text;
+    bubble.appendChild(p);
+    if (ans.list) {
+      const ul = document.createElement('ul');
+      ans.list.forEach((t) => {
+        const li = document.createElement('li');
+        li.textContent = t;
+        ul.appendChild(li);
+      });
+      bubble.appendChild(ul);
+    }
+    if (ans.more) {
+      const l = document.createElement('a');
+      l.href = ans.more.href;
+      l.textContent = ans.more.label;
+      l.className = 'quill-more';
+      l.addEventListener('click', () => setOpen(false));
+      bubble.appendChild(l);
+    }
+    body.append(me, bubble);
+    body.scrollTop = 0;
+    wa.href = waLink(`Halo panitia Golden Quill 2027, saya ingin bertanya soal ${a.topic}.`);
+    chipsEl.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === kind)));
+  }
+
+  Object.keys(ANSWERS).forEach((k) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'quill-chip';
+    b.dataset.k = k;
+    b.setAttribute('aria-pressed', 'false');
+    b.textContent = ANSWERS[k].label;
+    b.addEventListener('click', () => say(k));
+    chipsEl.appendChild(b);
+  });
+  wa.href = waLink('Halo panitia Golden Quill 2027, saya ingin bertanya.');
+
+  function setOpen(open: boolean) {
+    quill!.dataset.open = String(open);
+    fab.setAttribute('aria-expanded', String(open));
+    (card as HTMLElement).hidden = !open;
+    if (open) $<HTMLButtonElement>('#quill-close')?.focus();
+    else if (document.activeElement && card.contains(document.activeElement)) fab.focus();
+  }
+  fab.addEventListener('click', () => setOpen(quill.dataset.open !== 'true'));
+  $('#quill-close')?.addEventListener('click', () => setOpen(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && quill.dataset.open === 'true') setOpen(false);
+  });
+  document.addEventListener('click', (e) => {
+    if (quill.dataset.open === 'true' && !quill.contains(e.target as Node)) setOpen(false);
+  });
+
+  // Sembunyi saat hero atau footer terlihat, supaya tidak menutupi tombol utama.
+  const hero = document.querySelector<HTMLElement>('main > section');
+  const foot = document.querySelector<HTMLElement>('footer');
+  let heroSeen = true;
+  let footSeen = false;
+  const sync = () => {
+    const away = heroSeen || footSeen;
+    quill.classList.toggle('away', away);
+    if (away && quill.dataset.open === 'true') setOpen(false);
+  };
+  if ('IntersectionObserver' in window) {
+    if (hero) new IntersectionObserver(([e]) => { heroSeen = e.intersectionRatio > 0.35; sync(); }, { threshold: [0, 0.35, 0.36, 1] }).observe(hero);
+    if (foot) new IntersectionObserver(([e]) => { footSeen = e.isIntersecting; sync(); }, { threshold: 0 }).observe(foot);
+  } else {
+    heroSeen = false;
+    sync();
+  }
+}
+
+/* ============================================================
+   4. Kartu balik kepercayaan dan tombol salin
+   ============================================================ */
+document.querySelectorAll<HTMLElement>('.flip').forEach((el) => {
+  const back = el.querySelector('.flip-back');
+  const toggle = () => {
+    const on = el.getAttribute('aria-pressed') !== 'true';
+    el.setAttribute('aria-pressed', String(on));
+    back?.setAttribute('aria-hidden', String(!on));
+    el.querySelector('.flip-front')?.setAttribute('aria-hidden', String(on));
+  };
+  el.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('[data-copy]')) return;
+    toggle();
+  });
+  el.addEventListener('keydown', (e) => {
+    if (e.target !== el) return;
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      toggle();
+    }
+  });
+});
+document.querySelectorAll<HTMLElement>('[data-copy]').forEach((b) =>
+  b.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    const ok = await copyText(b.dataset.copy || '');
+    toast(ok ? `${b.dataset.copyLabel || 'Teks'} berhasil disalin.` : 'Belum bisa menyalin. Salin manual ya.');
+  }),
+);
+

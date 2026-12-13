@@ -1,6 +1,7 @@
 // Interaksi khusus halaman Golden Quill: hitung mundur, jadwal hidup, kalkulator biaya,
 // pencari sub-tema, daftar periksa format, dan file kalender (.ics).
-import { at, calendarEvents, checklist, phaseTable, waves } from '../data/golden-quill';
+import { at, calendarEvents, checklist, phaseTable, topicChips, waves } from '../data/golden-quill';
+import './engagement';
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel);
 const $$ = <T extends HTMLElement>(sel: string) => Array.from(document.querySelectorAll<T>(sel));
@@ -82,21 +83,36 @@ $$('#calc input').forEach((i) => i.addEventListener('change', updateCalc));
 // ---------- Pencari sub-tema ----------
 const search = $<HTMLInputElement>('#topic-search');
 const items = $$('[data-topic]');
+let chipNos: string[] | null = null;
 function filterTopics() {
   const q = (search?.value || '').trim().toLowerCase();
+  const narrowed = !!q || !!chipNos;
   let shown = 0;
   items.forEach((el) => {
-    const match = !q || (el.dataset.text || '').includes(q);
+    const match = (!q || (el.dataset.text || '').includes(q)) && (!chipNos || chipNos.includes(el.dataset.no || ''));
     el.classList.toggle('hidden', !match);
     if (match) shown++;
-    if (q && match && shown === 1) (el as HTMLDetailsElement).open = true;
-    if (!q) (el as HTMLDetailsElement).open = false;
+    if (narrowed && match && shown === 1) (el as HTMLDetailsElement).open = true;
+    if (!narrowed) (el as HTMLDetailsElement).open = false;
   });
   const count = $('#topic-count');
-  if (count) count.textContent = q ? `${shown} kategori cocok` : `${items.length} kategori`;
+  if (count) count.textContent = narrowed ? `${shown} kategori cocok` : `${items.length} kategori`;
   $('#topic-empty')?.classList.toggle('hidden', shown !== 0);
 }
 search?.addEventListener('input', filterTopics);
+
+// Chip pintasan jurusan: satu ketukan langsung menyaring sub-tema.
+$$<HTMLButtonElement>('[data-chip]').forEach((b) =>
+  b.addEventListener('click', () => {
+    const idx = Number(b.dataset.chip);
+    const already = b.getAttribute('aria-pressed') === 'true';
+    $$<HTMLButtonElement>('[data-chip]').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+    chipNos = already || idx < 0 ? null : topicChips[idx].nos;
+    if (!chipNos) $$<HTMLButtonElement>('[data-chip="-1"]').forEach((x) => x.setAttribute('aria-pressed', 'true'));
+    else b.setAttribute('aria-pressed', 'true');
+    filterTopics();
+  }),
+);
 
 // ---------- Daftar periksa format ----------
 const KEY = 'gq27-checklist';

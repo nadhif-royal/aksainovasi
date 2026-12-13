@@ -1,0 +1,94 @@
+---
+// Generator kartu Instagram Story 1080x1920. Semua diproses di peramban, tidak ada yang diunggah.
+import mark from '../assets/brand/gq-mark.webp';
+import { topics, storyCategories } from '../data/golden-quill';
+import { site } from '../data/site';
+---
+
+<div id="story" class="reveal flex flex-col gap-8 border-t-2 border-line pt-12" data-logo={mark.src}>
+  <div class="flex max-w-[640px] flex-col gap-3">
+    <p class="text-xs font-bold tracking-[0.16em] text-gold-deep">BAGIKAN KE STORY</p>
+    <h3 class="font-display text-[26px] font-bold leading-tight text-ink sm:text-[32px]">Buat Kartu "Aku Ikut Golden Quill 2027"</h3>
+    <p class="text-muted">Isi datamu, unduh kartunya, lalu unggah ke Instagram Story dan tag <a class="font-semibold text-deep underline" href={site.instagram.aksa.url} rel="noopener">@aksa_inovasi</a> dan <a class="font-semibold text-deep underline" href={site.instagram.pusbisnas.url} rel="noopener">@pusbisnas</a>. Cocok juga untuk bukti repost saat mendaftar.</p>
+    <a class="btn btn-outline btn-sm w-fit" href={site.instagram.poster} rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17.3 6.7h.01"></path></svg>
+      Lihat dan repost poster di Instagram
+    </a>
+  </div>
+
+  <div class="grid items-start gap-8 lg:grid-cols-[1fr_340px] lg:gap-12">
+    <form id="story-form" class="card flex flex-col gap-5 p-5 sm:p-6" autocomplete="off" onsubmit="return false">
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="flex flex-col gap-1.5">
+          <label for="story-name" class="text-[13px] font-semibold text-ink">Nama peserta atau tim</label>
+          <input id="story-name" class="field" type="text" maxlength="40" placeholder="Contoh: Nadhif Rif'at" />
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="story-org" class="text-[13px] font-semibold text-ink">Asal sekolah atau kampus</label>
+          <input id="story-org" class="field" type="text" maxlength="50" placeholder="Contoh: Universitas Brawijaya" />
+        </div>
+      </div>
+
+      <fieldset class="flex flex-col gap-2">
+        <legend class="mb-1 text-[13px] font-semibold text-ink">Kategori</legend>
+        <div class="flex flex-wrap gap-2">
+          {
+            storyCategories.map((c, n) => (
+              <label class="chip-radio">
+                <input type="radio" name="story-cat" value={c} checked={n === 1} />
+                <span>{c}</span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+
+      <div class="flex flex-col gap-1.5">
+        <label for="story-topic" class="text-[13px] font-semibold text-ink">Sub-tema pilihan</label>
+        <select id="story-topic" class="field">
+          {topics.map((t) => <option value={t.name}>{t.no}. {t.name}</option>)}
+        </select>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label for="story-tag" class="text-[13px] font-semibold text-ink">Kalimat semangat <span class="font-normal text-muted">(opsional)</span></label>
+        <input id="story-tag" class="field" type="text" maxlength="70" placeholder="Contoh: Menulis hari ini untuk Indonesia esok" />
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2">
+        <fieldset class="flex flex-col gap-2">
+          <legend class="mb-1 text-[13px] font-semibold text-ink">Warna kartu</legend>
+          <div class="flex flex-wrap gap-2">
+            <label class="swatch" style="--a:#065f46;--b:#facc15"><input type="radio" name="story-theme" value="emerald" checked /><span>Emerald Gold</span></label>
+            <label class="swatch" style="--a:#d1fae5;--b:#10b981"><input type="radio" name="story-theme" value="mint" /><span>Mint</span></label>
+            <label class="swatch" style="--a:#06231b;--b:#facc15"><input type="radio" name="story-theme" value="noir" /><span>Forest Noir</span></label>
+          </div>
+        </fieldset>
+        <div class="flex flex-col gap-1.5">
+          <span class="text-[13px] font-semibold text-ink">Foto <span class="font-normal text-muted">(opsional)</span></span>
+          <div class="flex items-center gap-2">
+            <label class="btn btn-outline btn-sm cursor-pointer">
+              <input id="story-photo" type="file" accept="image/*" class="sr-only" />
+              <span>Pilih foto</span>
+            </label>
+            <button id="story-photo-clear" type="button" class="link-quiet hidden">Hapus foto</button>
+          </div>
+          <p class="text-xs text-muted">Foto hanya diproses di perangkatmu dan tidak diunggah ke mana pun.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-3 border-t border-line pt-5">
+        <button id="story-download" type="button" class="btn btn-primary">Unduh PNG HD (1080x1920)</button>
+        <button id="story-share" type="button" class="btn btn-outline hidden">Bagikan langsung</button>
+        <button id="story-caption" type="button" class="btn btn-outline">Salin caption</button>
+      </div>
+    </form>
+
+    <div class="mx-auto flex w-full max-w-[300px] flex-col items-center gap-3 lg:sticky lg:top-[170px] lg:max-w-none">
+      <div class="story-frame">
+        <canvas id="story-canvas" width="1080" height="1920" aria-label="Pratinjau kartu Instagram Story" role="img"></canvas>
+      </div>
+      <p class="text-center text-xs text-muted">Pratinjau 9:16. Area penting sudah di luar tombol atas dan bawah Instagram Story.</p>
+    </div>
+  </div>
+</div>

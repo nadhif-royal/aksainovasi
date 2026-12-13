@@ -6,6 +6,9 @@ import Footer from '../components/Footer.astro';
 import SectionHead from '../components/SectionHead.astro';
 import PhaseCta from '../components/PhaseCta.astro';
 import TabBar from '../components/TabBar.astro';
+import StoryGenerator from '../components/StoryGenerator.astro';
+import QuillAssistant from '../components/QuillAssistant.astro';
+import TrustCards from '../components/TrustCards.astro';
 import poster1 from '../assets/poster-goldenquill2027.webp';
 import poster2 from '../assets/poster-goldenquill2027-slide2.webp';
 import poster3 from '../assets/poster-goldenquill2027-slide3.webp';
@@ -18,7 +21,7 @@ import sdgsCanvas from '../assets/brand/sdgs-canvas.webp';
 import sdgsEssay from '../assets/brand/sdgs-essay.webp';
 import qrGuidebook from '../assets/qrcode-guidebook.png';
 import qrDaftar from '../assets/qrcode-pendaftaran.png';
-import { gq, phases, timeline, waves, topics, rubric, checklist, awards, benefits, steps, faqs, posters, eligibility, rules } from '../data/golden-quill';
+import { gq, phases, timeline, waves, topics, rubric, checklist, awards, benefits, steps, faqs, posters, eligibility, rules, topicChips } from '../data/golden-quill';
 import { impact, programs } from '../data/aksa';
 import { links, site } from '../data/site';
 
@@ -69,7 +72,7 @@ const tabs = [
   { key: 'biaya', label: 'Biaya & Daftar' },
   { key: 'hadiah', label: 'Hadiah & Benefit' },
   { key: 'penilaian', label: 'Penilaian & Format' },
-  { key: 'poster', label: 'Poster' },
+  { key: 'poster', label: 'Poster dan Story' },
   { key: 'faq', label: 'FAQ & Transparansi' },
 ];
 
@@ -300,10 +303,15 @@ const pad = 'py-14 sm:py-20';
           </div>
         </div>
 
+        <div class="reveal flex flex-wrap gap-2" role="group" aria-label="Pintasan jurusan">
+          <button type="button" class="chip-btn" data-chip="-1" aria-pressed="true">Semua</button>
+          {topicChips.map((c, i) => <button type="button" class="chip-btn" data-chip={i} aria-pressed="false">{c.label}</button>)}
+        </div>
+
         <div id="topic-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {
             topics.map((t, n) => (
-              <details class="topic reveal rounded-2xl border-2 border-line bg-canvas open:border-mint open:bg-white open:shadow-[0_14px_32px_rgb(6_95_70/0.12)]" style={`--d:${(n % 3) * 60}ms`} data-topic data-text={`${t.name} ${t.majors} ${t.focus}`.toLowerCase()}>
+              <details class="topic reveal rounded-2xl border-2 border-line bg-canvas open:border-mint open:bg-white open:shadow-[0_14px_32px_rgb(6_95_70/0.12)]" style={`--d:${(n % 3) * 60}ms`} data-topic data-no={t.no} data-text={`${t.name} ${t.majors} ${t.focus}`.toLowerCase()}>
                 <summary class="flex cursor-pointer flex-col gap-3 px-5 py-[18px]">
                   <span class="flex items-start gap-3.5">
                     <span class="hex-clip grid h-11 w-10 flex-none place-items-center bg-deep text-sm font-bold text-gold">{t.no}</span>
@@ -639,9 +647,14 @@ const pad = 'py-14 sm:py-20';
                 ))
               }
             </div>
+            <a href={site.instagram.poster} rel="noopener" class="btn btn-outline btn-sm w-fit">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17.3 6.7h.01"></path></svg>
+              Lihat poster di Instagram
+            </a>
             <p class="pt-2 text-[13px] text-muted">Nomor kontak panitia di poster: WhatsApp {site.whatsapp.display}. Poster dapat dibagikan bebas untuk membantu teman mendaftar.</p>
           </div>
         </div>
+        <StoryGenerator />
       </div>
     </section>
 
@@ -655,6 +668,7 @@ const pad = 'py-14 sm:py-20';
 
     <!-- ============ TAB 7: FAQ & TRANSPARANSI ============ -->
     <div role="tabpanel" id="faq" aria-labelledby="tab-faq">
+    <TrustCards />
     <section class={`bg-white ${pad}`}>
       <div class="mx-auto flex w-full max-w-[720px] flex-col gap-3 px-4 sm:px-6">
         <div class="pb-6"><SectionHead title="Jelas Sebelum Mendaftar" /></div>
@@ -735,6 +749,8 @@ const pad = 'py-14 sm:py-20';
 
   <Footer />
   <div class="h-20 md:hidden" aria-hidden="true"></div>
+
+  <QuillAssistant />
 
   <div id="sticky-cta" class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 p-3 shadow-[0_-8px_24px_rgb(6_95_70/0.08)] backdrop-blur md:hidden">
     <PhaseCta part="primary" class="w-full" />
