@@ -178,6 +178,28 @@
 			tim: 39e3
 		}
 	];
+	const rubric = [
+		{
+			title: "Ketajaman Analisis dan Urgensi Masalah",
+			text: "Akar masalah nyata, data kuantitatif atau kualitatif yang akurat dan terkini, solusi yang sesuai dengan masalah."
+		},
+		{
+			title: "Orisinalitas dan Inovasi Solusi",
+			text: "Kebaruan dan keunikan gagasan serta relevansinya dengan kluster sub-tema yang dipilih."
+		},
+		{
+			title: "Kelayakan Implementasi dan Dampak",
+			text: "Realistis diterapkan, pemangku kepentingan jelas, berpotensi diperluas dan berdampak berkelanjutan."
+		},
+		{
+			title: "Struktur Argumentasi dan Kedalaman Riset",
+			text: "Alur logis dari Pendahuluan sampai Penutup, literatur bermutu, sitasi Harvard-Anglia tepat."
+		},
+		{
+			title: "Tata Tulis dan Sistematika Penyajian",
+			text: "Patuh pada format Bab 4, ejaan Indonesia tertib, dokumen rapi."
+		}
+	];
 	const checklist = [
 		"Kertas A4, margin kiri 4 cm, atas 3 cm, kanan 3 cm, bawah 3 cm",
 		"Times New Roman 12 pt, judul 14 pt tebal rata tengah, spasi 1,5, rata kiri-kanan",
@@ -1015,23 +1037,69 @@
 		const ok = await copyText(b.dataset.copy || "");
 		toast(ok ? `${b.dataset.copyLabel || "Teks"} berhasil disalin.` : "Belum bisa menyalin. Salin manual ya.");
 	}));
+	function showJudge(card, j) {
+		const set = (sel, text) => {
+			const n = card.querySelector(sel);
+			if (n) n.textContent = text;
+		};
+		set(".flip-front .flip-badge", "Dewan Juri");
+		set(".flip-front h3", j.name);
+		set("[data-judge-sub]", j.credentials);
+		set("[data-judge-role]", j.role);
+		card.querySelector("[data-reveal-cd]")?.remove();
+		set(".flip-front .flip-hint", "Ketuk untuk lihat peran");
+		set(".flip-back p:first-child", "PERAN DI GOLDEN QUILL 2027");
+		const back = card.querySelector(".flip-back [data-judge-back]");
+		if (back) back.textContent = `Menilai naskah memakai ${rubric.length} kriteria rubrik resmi. Setiap kriteria berbobot 20 persen.`;
+		const a = card.querySelector("[data-flip-link]");
+		if (a && j.instagram.url) {
+			a.href = j.instagram.url;
+			a.textContent = `Instagram ${j.instagram.handle}`;
+			a.hidden = false;
+			a.setAttribute("tabindex", card.getAttribute("aria-pressed") === "true" ? "0" : "-1");
+		}
+	}
 	document.querySelectorAll("[data-reveal-cd]").forEach((el) => {
+		const card = el.closest(".flip");
 		const target = at(el.dataset.revealCd || "");
 		const two = (n) => String(n).padStart(2, "0");
+		let loaded = false;
+		let tries = 0;
+		const load = async () => {
+			if (loaded || tries++ > 40) return;
+			try {
+				const r = await fetch("/api/judges", { cache: "no-store" });
+				if (!r.ok) return;
+				const d = await r.json();
+				if (d.ok && d.judge && card) {
+					loaded = true;
+					showJudge(card, d.judge);
+				}
+			} catch {}
+		};
 		const tick = () => {
 			const left = Math.floor((target - Date.now()) / 1e3);
 			if (left <= 0) {
-				el.textContent = "Segera diumumkan";
-				return;
+				if (!loaded) el.textContent = "Segera diumumkan";
+				return false;
 			}
 			el.textContent = `${Math.floor(left / 86400)} hari ${two(Math.floor(left % 86400 / 3600))} jam ${two(Math.floor(left % 3600 / 60))} menit ${two(left % 60)} detik`;
+			return true;
 		};
-		tick();
-		const id = window.setInterval(() => {
-			if (document.hidden) return;
+		if (tick()) {
+			const id = window.setInterval(() => {
+				if (document.hidden) return;
+				if (!tick()) {
+					clearInterval(id);
+					load();
+					const retry = window.setInterval(() => loaded || tries > 40 ? clearInterval(retry) : void load(), 15e3);
+				}
+			}, 1e3);
+		} else {
 			tick();
-			if (target - Date.now() <= 0) clearInterval(id);
-		}, 1e3);
+			load();
+			const retry = window.setInterval(() => loaded || tries > 40 ? clearInterval(retry) : void load(), 15e3);
+		}
 	});
 
 // src/scripts/golden-quill.ts
