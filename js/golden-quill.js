@@ -1015,6 +1015,24 @@
 		const ok = await copyText(b.dataset.copy || "");
 		toast(ok ? `${b.dataset.copyLabel || "Teks"} berhasil disalin.` : "Belum bisa menyalin. Salin manual ya.");
 	}));
+	document.querySelectorAll("[data-reveal-cd]").forEach((el) => {
+		const target = at(el.dataset.revealCd || "");
+		const two = (n) => String(n).padStart(2, "0");
+		const tick = () => {
+			const left = Math.floor((target - Date.now()) / 1e3);
+			if (left <= 0) {
+				el.textContent = "Segera diumumkan";
+				return;
+			}
+			el.textContent = `${Math.floor(left / 86400)} hari ${two(Math.floor(left % 86400 / 3600))} jam ${two(Math.floor(left % 3600 / 60))} menit ${two(left % 60)} detik`;
+		};
+		tick();
+		const id = window.setInterval(() => {
+			if (document.hidden) return;
+			tick();
+			if (target - Date.now() <= 0) clearInterval(id);
+		}, 1e3);
+	});
 
 // src/scripts/golden-quill.ts
 	const $ = (sel) => document.querySelector(sel);
