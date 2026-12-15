@@ -56,8 +56,9 @@ const ANSWERS: AnswerSet = {
     build: () => ({
       text: `Program kami didukung legalitas resmi NIB ${trust.nib.number} yang tercantum pada E-Sertifikat peserta dan pemenang.`,
       list: [
-        'Dokumen pendukung: E-Sertifikat ber-NIB, SK Juara, Evaluation Score, Guidebook, dan publikasi resmi penyelenggara',
-        'Dapat dipakai untuk mengajukan kurasi prestasi ke Puspresnas (SIMT Kemendikdasmen)',
+        'Dokumen pendukung: E-Sertifikat ber-NIB, SK Juara, Evaluation Score, publikasi Dewan Juri dan pemenang, serta guidebook',
+        'Golden Quill adalah kompetisi independen, bukan ajang di bawah kurasi langsung Puspresnas',
+        'Peserta dan sekolah dapat mengajukan kurasi prestasi sendiri ke Puspresnas (SIMT Kemendikdasmen)',
         'Keputusan kurasi sepenuhnya wewenang Puspresnas, panitia tidak dapat menjaminnya',
       ],
       more: { label: 'Lihat detail di halaman Golden Quill', href: '/golden-quill#faq' },

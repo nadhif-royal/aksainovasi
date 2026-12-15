@@ -1462,7 +1462,7 @@ dialog.poster-dialog {
   display: flex;
   flex-direction: column;
   width: min(340px, calc(100vw - 32px));
-  max-height: min(560px, calc(100dvh - 250px));
+  max-height: min(640px, calc(100dvh - 200px));
   overflow: hidden;
   border-radius: 22px;
   border: 2px solid var(--color-gold);
@@ -1471,6 +1471,9 @@ dialog.poster-dialog {
   animation: quill-in 260ms var(--ease-out-soft);
 }
 @media (max-width: 767px) {
+  .quill-card {
+    max-height: min(560px, calc(100dvh - 250px));
+  }
   #quill[data-mode='home'] .quill-card {
     max-height: min(560px, calc(100dvh - 170px));
   }

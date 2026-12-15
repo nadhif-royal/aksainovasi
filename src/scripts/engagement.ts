@@ -469,12 +469,13 @@ if (document.querySelector('#quill')) {
       label: 'Kurasi prestasi',
       topic: 'kurasi prestasi Puspresnas',
       build: () => ({
-        text: 'Golden Quill adalah kompetisi independen nasional. Panitia menyediakan dokumen pendukung untuk pengajuan kurasi prestasi ke Puspresnas (SIMT Kemendikdasmen):',
+        text: 'Golden Quill adalah kompetisi independen nasional, bukan ajang di bawah kurasi langsung Puspresnas. Peserta dan sekolah dapat mengajukan kurasi prestasi sendiri ke Puspresnas Kemendikdasmen agar prestasi berpeluang tercatat di SIMT. Panitia menyediakan dokumen pendukungnya:',
         list: [
-          'Dokumen: E-Sertifikat ber-NIB, SK Juara, Evaluation Score, Judges Reveal, Guidebook, dan website resmi',
-          'Siswa aktif: mengajukan lewat Operator Sekolah (PDData)',
-          'Mahasiswa dan lulusan: lewat jalur Peserta Mandiri di kurasi-prestasi.kemendikdasmen.go.id',
-          'Keputusan kurasi sepenuhnya wewenang Puspresnas, panitia tidak dapat menjaminnya',
+          'E-Sertifikat ber-NIB, SK Penetapan Juara, dan rekap Evaluation Score',
+          'Publikasi profil Dewan Juri (Judges Reveal) dan pengumuman pemenang, serta guidebook dan laman resmi kompetisi',
+          'Siswa aktif: berkoordinasi dengan Operator Sekolah atau Guru BK, yang mengajukan lewat akun PDData',
+          'Mahasiswa dan lulusan: mengajukan sendiri lewat menu Peserta di kurasi-prestasi.kemendikdasmen.go.id',
+          'Siklus kurasi sekitar 1 bulan. Keputusan sepenuhnya wewenang kurator Puspresnas, dan untuk SNBP sebaiknya cek juga ketentuan PTN tujuan',
         ],
         more: { label: 'Buka situs kurasi prestasi', href: 'https://kurasi-prestasi.kemendikdasmen.go.id' },
       }),

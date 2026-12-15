@@ -128,7 +128,7 @@ export const awards = [
   { title: 'Juara 2 dan Juara 3', text: 'Uang tunai, E-Sertifikat Nasional Resmi, SK Pemenang Resmi, serta publikasi eksklusif di LinkedIn dan Instagram.' },
   { title: 'Juara Harapan 1 sampai 3', text: 'E-Sertifikat Nasional Resmi, SK Pemenang Resmi, serta publikasi eksklusif di LinkedIn dan Instagram.' },
   { title: '12 Golden Quill Best Paper Award', text: 'Satu karya terbaik di tiap kluster utama: E-Sertifikat eksklusif, Surat Pengakuan Karya Terpilih, dan publikasi. Tidak dirangkap oleh peraih Juara dan Harapan.' },
-  { title: '3 Special Distinction Awards', text: 'Best High School Essay, Best Innovation, dan Best Research and Data: E-Sertifikat khusus dan publikasi.' },
+  { title: '12 Special Distinction Awards', text: '10 Best High School Essay Award (khusus pelajar SMA/SMK/MA/sederajat), 1 Best Innovation Award, dan 1 Best Research and Data Award: E-Sertifikat Nasional Resmi Spesial dan publikasi di LinkedIn dan Instagram.' },
   { title: 'Finalis Top 10, Top 25, dan Top 50', text: 'E-Sertifikat Nasional Resmi sesuai peringkat finalis serta publikasi di LinkedIn dan Instagram.' },
 ];
 
