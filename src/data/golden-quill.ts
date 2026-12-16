@@ -148,14 +148,15 @@ export const steps = [
   { title: 'Baca guidebook', text: 'Pahami tema, format, dan jadwal sebelum menulis.', link: { label: 'Buka guidebook', href: '/guidebook' } },
   { title: 'Follow, like, dan repost', text: 'Follow @aksa_inovasi dan @pusbisnas, like poster, unggah ulang ke Story. Simpan tangkapan layarnya.' },
   { title: 'Bayar lewat QRIS', text: 'Kode QRIS resmi ada di guidebook Bab 8 dan di formulir pendaftaran. Tidak sempat memindai? Unduh gambarnya lewat tautan alternatif.', link: { label: 'Tautan alternatif QRIS', href: '/pembayaran' } },
-  { title: 'Isi formulir pendaftaran', text: 'Unggah bukti bayar dan bukti media sosial. Satu formulir untuk satu judul karya.' },
+  { title: 'Isi formulir pendaftaran', text: 'Unggah bukti bayar dan bukti media sosial. Satu formulir untuk satu judul karya.', link: { label: 's.id/GoldenQuill-Pendaftaran', href: '/daftar' } },
   { title: 'Masuk grup WhatsApp', text: 'Tautan undangan ada di akhir formulir. Tautan pengumpulan karya dibagikan di deskripsi grup.' },
   { title: 'Unggah naskah PDF', text: 'Paling lambat 31 Januari 2027 pukul 23.59 WIB.' },
 ];
 
 // ---------- FAQ ----------
-export const faqs: { q: string; a: string }[] = [
+export const faqs: { q: string; a: string; link?: { label: string; href: string } }[] = [
   { q: 'Siapa penyelenggara kompetisi Golden Quill 2027?', a: 'Golden Quill 2027 diselenggarakan oleh Aksa Inovasi Indonesia, organisasi non-pemerintah yang terdaftar dengan legalitas resmi nasional pemerintah Indonesia (NIB), bersama Pusat Bisnis Nasional (Pusbisnas). Program sebelumnya, SDGs Competition 2026, diikuti 1.100+ peserta dari 150+ instansi.' },
+  { q: 'Bagaimana cara mendaftar Golden Quill 2027?', a: 'Baca guidebook, follow akun Instagram penyelenggara, bayar biaya pendaftaran lewat QRIS, lalu isi formulir pendaftaran dan unggah bukti bayar serta bukti media sosial. Setelah itu masuk ke grup WhatsApp resmi untuk mendapatkan tautan pengumpulan naskah. Formulir pendaftaran bisa dibuka di:', link: { label: 's.id/GoldenQuill-Pendaftaran', href: '/daftar' } },
   { q: 'Apakah ada babak presentasi atau final pitching?', a: 'Tidak ada. Kompetisi ini berbasis full submission dan 100% daring, sehingga penilaian sepenuhnya berasal dari naskah PDF yang kamu kumpulkan sebelum tenggat.' },
   { q: 'Berapa judul esai yang boleh dikirim?', a: 'Setiap individu atau tim boleh mengirim maksimal 3 judul berbeda, dan tim yang sama tidak perlu mengganti ketuanya. Tiap judul didaftarkan dan dibayar terpisah, dengan formulir yang terpisah pula.' },
   { q: 'Apakah anggota tim boleh berasal dari jurusan, sekolah, atau kampus yang berbeda?', a: 'Boleh, termasuk kolaborasi antara pelajar, mahasiswa, dan pemuda umum berusia 15 sampai 27 tahun. Untuk tim lintas instansi, cantumkan seluruh nama dan logo instansi secara sejajar horizontal di halaman sampul.' },
@@ -235,7 +236,7 @@ export const trust = {
   revealLabel: '1 Februari 2027',
   nib: {
     number: '0401260002686',
-    owner: 'Pusat Bisnis Nasional (Forum Bisnis Cendekia dan NusaPath)',
+    owner: 'Pusat Bisnis Nasional (Forum Bisnis Cendekia)',
     issued: 'Februari 2026, melalui OSS',
   },
 };

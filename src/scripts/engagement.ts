@@ -501,10 +501,10 @@ if (document.querySelector('#quill')) {
       question: 'Bagaimana cara mendaftar Golden Quill 2027, langkah demi langkah?',
       topic: 'cara mendaftar',
       build: () => ({
-        text: `Ada ${steps.length} langkah, dari membaca guidebook sampai mengunggah naskah PDF:`,
+        text: `Ada ${steps.length} langkah, dari membaca guidebook sampai mengunggah naskah PDF. Formulir pendaftaran ada di s.id/GoldenQuill-Pendaftaran.`,
         list: steps.map((s) => (s.text ? `${s.title}. ${s.text}` : s.title)),
         ordered: true,
-        more: { label: 'Buka formulir pendaftaran', href: '/daftar' },
+        more: { label: 'Buka s.id/GoldenQuill-Pendaftaran', href: '/daftar' },
       }),
     },
   };
