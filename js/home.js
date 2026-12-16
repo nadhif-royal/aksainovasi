@@ -152,7 +152,7 @@
 		revealLabel: "1 Februari 2027",
 		nib: {
 			number: "0401260002686",
-			owner: "Pusat Bisnis Nasional (Forum Bisnis Cendekia)",
+			owner: "Pusat Bisnis Nasional (Pusbisnas)",
 			issued: "Februari 2026, melalui OSS"
 		}
 	};
@@ -411,7 +411,7 @@
 					"Berperan sebagai mitra penyelenggara dan supervisi nasional untuk program Aksa Inovasi Indonesia"
 				],
 				more: {
-					label: "Kunjungi pusbisnas.com",
+					label: "Kunjungi www.pusbisnas.com",
 					href: site.pusbisnasUrl
 				}
 			})
@@ -527,7 +527,7 @@
 					"LinkedIn: Aksa Inovasi Indonesia dan Pusat Bisnis Nasional",
 					"Website: www.aksainovasi.com dan www.pusbisnas.com",
 					`Email: ${site.email}`,
-					`WhatsApp resmi (chat saja): ${site.whatsapp.display}`
+					`WhatsApp resmi: ${site.whatsapp.display}`
 				],
 				more: {
 					label: `Buka Instagram ${site.instagram.aksa.handle}`,

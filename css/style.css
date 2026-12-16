@@ -767,9 +767,15 @@ to{opacity:1;transform:none}
 .quill-bubble ul{list-style:outside}
 .quill-bubble ol{list-style:decimal}
 .quill-me{background:var(--color-deep);color:#fff;border-radius:14px 14px 4px;flex:none;align-self:flex-end;max-width:92%;padding:8px 12px;font-size:13px;font-weight:600;line-height:1.45}
-.quill-action{border-top:1px solid var(--color-line);background:#fff;flex:none;padding:10px 16px}
+.quill-action{border-top:1px solid var(--color-line);background:#fff;flex:none;padding:9px 16px 10px}
 .quill-action[hidden]{display:none}
-.quill-more{color:var(--color-deep);text-underline-offset:3px;font-weight:700;text-decoration:underline;display:block}
+.quill-more{border:1.5px solid var(--color-mint);background:var(--color-canvas);min-height:36px;color:var(--color-deep);border-radius:999px;align-items:center;gap:8px;padding:0 14px;font-size:13px;font-weight:700;line-height:1.2;text-decoration:none;transition:background-color .18s,color .18s,border-color .18s,box-shadow .18s;display:inline-flex}
+.quill-more:after{content:"→";transition:translate .18s var(--ease-out-soft)}
+.quill-more:focus-visible{outline:3px solid var(--color-gold);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.quill-more:hover{background:var(--color-deep);border-color:var(--color-deep);color:#fff;box-shadow:0 6px 14px #03181a2e}
+.quill-more:hover:after{translate:3px}
+}
+.quill-more:active{scale:.97}
 .quill-chips{scrollbar-width:thin;scrollbar-color:var(--color-mint) transparent;border-top:1px solid var(--color-line);background:#fff;flex-wrap:wrap;flex:none;gap:6px;max-height:106px;padding:10px 16px;display:flex;overflow-y:auto}
 @media (width<=767px){.quill-chips{scrollbar-width:none;-webkit-overflow-scrolling:touch;flex-wrap:nowrap;max-height:none;overflow:auto hidden;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),#0000);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),#0000)}
 .quill-chips::-webkit-scrollbar{display:none}
