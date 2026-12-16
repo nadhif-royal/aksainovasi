@@ -152,7 +152,7 @@
 		revealLabel: "1 Februari 2027",
 		nib: {
 			number: "0401260002686",
-			owner: "Pusat Bisnis Nasional (Forum Bisnis Cendekia dan NusaPath)",
+			owner: "Pusat Bisnis Nasional (Forum Bisnis Cendekia)",
 			issued: "Februari 2026, melalui OSS"
 		}
 	};
