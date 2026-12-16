@@ -72,7 +72,7 @@ const tabs = [
   { key: 'biaya', label: 'Biaya & Daftar' },
   { key: 'hadiah', label: 'Hadiah & Benefit' },
   { key: 'penilaian', label: 'Penilaian & Format' },
-  { key: 'poster', label: 'Poster dan Story' },
+  { key: 'poster', label: 'Poster & Story' },
   { key: 'faq', label: 'FAQ & Transparansi' },
 ];
 
@@ -671,7 +671,7 @@ const pad = 'py-14 sm:py-20';
     <TrustCards />
     <section class={`bg-white ${pad}`}>
       <div class="mx-auto flex w-full max-w-[720px] flex-col gap-3 px-4 sm:px-6">
-        <div class="pb-6"><SectionHead title="Jelas Sebelum Mendaftar" /></div>
+        <div class="pb-6"><SectionHead title="Pertanyaan yang Sering Diajukan" /></div>
         {
           faqs.map((f, n) => (
             <details class="faq reveal rounded-xl border border-line bg-canvas" style={`--d:${(n % 4) * 40}ms`}>

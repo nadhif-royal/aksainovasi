@@ -20,15 +20,15 @@ const cards = [
         title: 'Dewan Juri Segera Diumumkan',
         sub: `Dibuka ${trust.revealLabel}`,
         countdown: true,
-        hint: 'Ketuk untuk lihat alasannya',
-        backTitle: 'Kenapa baru dibuka nanti',
+        hint: 'Ketuk untuk lihat detail',
+        backTitle: 'Jadwal pengumuman Dewan Juri',
         back: `Profil Dewan Juri dibuka setelah pendaftaran dan pengumpulan naskah ditutup, saat naskah masuk tahap penjurian. Penilaian memakai ${rubric.length} kriteria rubrik resmi, masing-masing 20 persen.`,
       },
   {
     id: 'nib',
-    badge: 'Legalitas',
+    badge: 'Legalitas Resmi',
     title: `NIB ${trust.nib.number}`,
-    sub: 'Mitra penyelenggara terdaftar resmi',
+    sub: 'Nomor Induk Berusaha (NIB), legalitas resmi pemerintah nasional untuk mitra penyelenggara',
     hint: 'Ketuk untuk lihat detail',
     backTitle: 'Terdaftar melalui OSS',
     back: `Nomor ini milik ${trust.nib.owner}, mitra penyelenggara Golden Quill 2027. Terbit ${trust.nib.issued}.`,
@@ -37,11 +37,11 @@ const cards = [
   {
     id: 'nilai',
     badge: 'Penilaian',
-    title: 'Rubrik Jelas, Nilai Dibagikan',
-    sub: 'Lima kriteria, masing-masing 20 persen',
+    title: 'Penilaian Transparan',
+    sub: '5 kriteria berbobot setara, skor dibagikan',
     hint: 'Ketuk untuk lihat detail',
-    backTitle: 'Transparan sampai akhir',
-    back: 'Nilai evaluasi dibagikan kepada peserta setelah pengumuman pemenang, jadi kamu tahu apa yang sudah kuat dan apa yang bisa ditingkatkan.',
+    backTitle: 'Skor dibagikan ke peserta',
+    back: 'Rekap skor evaluasi dibagikan kepada seluruh peserta setelah pengumuman pemenang, sehingga kamu bisa melihat keunggulan naskahmu sekaligus aspek yang perlu ditingkatkan.',
   },
 ];
 ---
@@ -49,9 +49,9 @@ const cards = [
 <section class="bg-canvas py-14 sm:py-20" aria-labelledby="trust-title">
   <div class="mx-auto flex w-full max-w-[1120px] flex-col gap-8 px-4 sm:px-6">
     <div class="reveal flex max-w-[620px] flex-col gap-3">
-      <h2 id="trust-title" class="font-display text-[28px] font-bold leading-tight text-ink sm:text-[34px]">Penyelenggara dan Penilai yang Bisa Dicek</h2>
+      <h2 id="trust-title" class="font-display text-[28px] font-bold leading-tight text-ink sm:text-[34px]">Resmi, Legal, dan Transparan</h2>
       <span class="gold-rule reveal-rule" aria-hidden="true"></span>
-      <p class="text-muted">Ketuk kartu untuk membaliknya.</p>
+      <p class="text-muted">Ketuk kartu untuk melihat detailnya.</p>
     </div>
     <div class="grid gap-4 md:grid-cols-3">
       {

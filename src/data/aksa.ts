@@ -45,22 +45,22 @@ export const reasons = [
 export const homeFaqs = [
   {
     q: 'Apa itu Aksa Inovasi Indonesia?',
-    a: 'Organisasi non-pemerintah yang berfokus pada pemberdayaan pemuda, inovasi sosial, dan pembangunan berkelanjutan. Kami menyelenggarakan kompetisi bersama Pusat Bisnis Nasional (Pusbisnas).',
+    a: 'Aksa Inovasi Indonesia adalah organisasi non-pemerintah yang berfokus pada pemberdayaan pemuda, inovasi sosial, dan pembangunan berkelanjutan. Kami menyelenggarakan kompetisi bersama Pusat Bisnis Nasional (Pusbisnas).',
   },
   {
-    q: 'Siapa yang boleh mengikuti program Aksa Inovasi?',
-    a: 'Pelajar, mahasiswa, dan pemuda umum. Syarat rinci berbeda untuk setiap program, jadi baca guidebook program yang sedang dibuka. Untuk Golden Quill 2027: siswa SMA/SMK/MA, mahasiswa aktif D3/D4/S1, dan pemuda umum usia 15 sampai 27 tahun.',
+    q: 'Siapa saja yang boleh mengikuti program Aksa Inovasi?',
+    a: 'Pelajar, mahasiswa, dan pemuda umum. Syarat rincinya berbeda di tiap program, jadi baca guidebook program yang sedang dibuka. Untuk Golden Quill 2027, pesertanya adalah siswa SMA/SMK/MA, mahasiswa aktif D3/D4/S1, dan pemuda umum berusia 15 sampai 27 tahun.',
   },
   {
-    q: 'Apakah mengikuti program berbayar?',
-    a: 'Kompetisi kami memiliki biaya pendaftaran per karya yang dipakai untuk operasional penyelenggaraan. Golden Quill 2027 mulai Rp15.000 untuk individu. Rinciannya ada di halaman lomba.',
+    q: 'Apakah program kompetisi Aksa Inovasi berbayar?',
+    a: 'Ya, ada biaya pendaftaran per karya yang dipakai untuk operasional penyelenggaraan. Untuk Golden Quill 2027, biayanya mulai Rp15.000 untuk individu. Rincian lengkapnya ada di halaman lomba.',
   },
   {
-    q: 'Di mana pemenang diumumkan?',
-    a: 'Pemenang dipublikasikan lewat Instagram dan LinkedIn penyelenggara. Pantau @aksa_inovasi dan @pusbisnas.',
+    q: 'Di mana pengumuman pemenang dipublikasikan?',
+    a: 'Pemenang diumumkan lewat Instagram dan LinkedIn penyelenggara. Pantau terus akun @aksa_inovasi dan @pusbisnas.',
   },
   {
     q: 'Bagaimana cara berkolaborasi sebagai media partner, sponsor, atau komunitas?',
-    a: 'Hubungi kami lewat WhatsApp atau email. Sertakan nama organisasi dan bentuk kolaborasi yang kamu bayangkan, lalu panitia akan membalas.',
+    a: 'Hubungi kami lewat WhatsApp atau email. Sertakan nama organisasi dan bentuk kolaborasi yang direncanakan, lalu panitia akan membalas.',
   },
 ];

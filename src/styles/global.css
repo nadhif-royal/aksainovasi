@@ -1461,14 +1461,24 @@ dialog.poster-dialog {
 .quill-card {
   display: flex;
   flex-direction: column;
-  width: min(340px, calc(100vw - 32px));
-  max-height: min(640px, calc(100dvh - 200px));
+  width: min(380px, calc(100vw - 32px));
+  /* Sisakan ruang untuk header situs (72px) di atas dan tombol Tanya di bawah. */
+  max-height: min(660px, calc(100dvh - 176px));
   overflow: hidden;
   border-radius: 22px;
   border: 2px solid var(--color-gold);
   background: #fff;
   box-shadow: 0 22px 50px rgb(3 24 26 / 0.28);
   animation: quill-in 260ms var(--ease-out-soft);
+}
+/* Laptop berlayar pendek: tombol Tanya disembunyikan saat kartu terbuka (ada tombol X), kartu dapat tinggi penuh. */
+@media (min-width: 768px) and (max-height: 780px) {
+  .quill-card {
+    max-height: calc(100dvh - 112px);
+  }
+  #quill[data-open='true'] .quill-fab {
+    display: none;
+  }
 }
 @media (max-width: 767px) {
   .quill-card {
@@ -1496,7 +1506,7 @@ dialog.poster-dialog {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 16px 16px 12px;
+  padding: 14px 16px 12px;
   border-bottom: 1px solid var(--color-line);
 }
 .quill-x {
@@ -1510,41 +1520,72 @@ dialog.poster-dialog {
   background: transparent;
   cursor: pointer;
 }
+/* Area percakapan: satu-satunya bagian yang menyusut dan bergulir. Bayangan tepi menandai masih ada isi di atas atau bawah. */
 .quill-body {
   flex: 1 1 auto;
-  min-height: 96px;
+  min-height: 170px;
   overflow-y: auto;
   overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-mint) transparent;
   display: flex;
   flex-direction: column;
   gap: 8px;
   padding: 12px 16px;
   font-size: 14px;
   color: var(--color-body);
+  background:
+    linear-gradient(#fff 30%, rgb(255 255 255 / 0)) top / 100% 36px no-repeat local,
+    linear-gradient(rgb(255 255 255 / 0), #fff 70%) bottom / 100% 36px no-repeat local,
+    radial-gradient(farthest-side at 50% 0, rgb(3 24 26 / 0.2), rgb(3 24 26 / 0)) top / 100% 10px no-repeat scroll,
+    radial-gradient(farthest-side at 50% 100%, rgb(3 24 26 / 0.2), rgb(3 24 26 / 0)) bottom / 100% 10px no-repeat scroll,
+    #fff;
+}
+@media (max-width: 767px) {
+  .quill-body {
+    min-height: 120px;
+  }
+}
+.quill-body::-webkit-scrollbar {
+  width: 8px;
+}
+.quill-body::-webkit-scrollbar-thumb {
+  background: var(--color-mint);
+  border-radius: 8px;
 }
 .quill-bubble {
+  flex: none;
   padding: 12px 14px;
   border-radius: 14px 14px 14px 4px;
   background: var(--color-canvas);
   border: 1px solid var(--color-line);
-  line-height: 1.5;
+  line-height: 1.55;
 }
-.quill-bubble ul {
+.quill-bubble ul,
+.quill-bubble ol {
   margin: 8px 0 0;
-  padding-left: 18px;
+  padding-left: 20px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
+}
+.quill-bubble ul {
   list-style: disc;
 }
+.quill-bubble ol {
+  list-style: decimal;
+}
 .quill-me {
+  flex: none;
   align-self: flex-end;
-  padding: 6px 12px;
+  max-width: 92%;
+  padding: 8px 12px;
   border-radius: 14px 14px 4px 14px;
   background: var(--color-deep);
   color: #fff;
   font-weight: 600;
   font-size: 13px;
+  line-height: 1.45;
 }
 .quill-action {
   flex: none;
@@ -1562,11 +1603,16 @@ dialog.poster-dialog {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+/* Chip ringkas. Di desktop maksimal tiga baris lalu bergulir di dalam kotaknya, jadi tidak pernah mendesak area jawaban. */
 .quill-chips {
   flex: none;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  max-height: 106px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-mint) transparent;
   padding: 10px 16px;
   border-top: 1px solid var(--color-line);
   background: #fff;
@@ -1575,6 +1621,8 @@ dialog.poster-dialog {
   /* Di HP chip digeser menyamping supaya area jawaban tetap lega. */
   .quill-chips {
     flex-wrap: nowrap;
+    max-height: none;
+    overflow-y: hidden;
     overflow-x: auto;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
@@ -1585,16 +1633,18 @@ dialog.poster-dialog {
   }
   .quill-chip {
     flex: none;
+    min-height: 40px;
+    padding: 0 12px;
   }
 }
 .quill-chip {
-  min-height: 40px;
-  padding: 0 12px;
+  min-height: 32px;
+  padding: 0 11px;
   border-radius: 999px;
   border: 1.5px solid var(--color-line);
   background: #fff;
   color: var(--color-ink);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
   transition:
@@ -1611,6 +1661,7 @@ dialog.poster-dialog {
   flex: none;
   padding: 10px 16px 14px;
   background: #fff;
+  border-top: 1px solid var(--color-line);
 }
 .quill-wa {
   width: 100%;
@@ -1621,7 +1672,7 @@ dialog.poster-dialog {
   font-size: 12px;
   color: var(--color-muted);
 }
-@media (max-height: 700px) {
+@media (max-height: 760px) {
   .quill-note {
     display: none;
   }
@@ -1669,6 +1720,9 @@ dialog.poster-dialog {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
+.flip-face {
+  transition: box-shadow 260ms var(--ease-out-soft), border-color 260ms;
+}
 .flip-front {
   background: #fff;
   border: 2px solid var(--color-line);
@@ -1695,9 +1749,16 @@ dialog.poster-dialog {
   color: var(--color-muted);
 }
 @media (hover: hover) and (pointer: fine) {
+  /* .reveal memakai transform untuk animasi masuk, jadi hover memakai properti translate dan scale terpisah. */
+  .flip:hover {
+    translate: 0 -6px;
+    scale: 1.025;
+  }
+  .flip:hover .flip-face {
+    box-shadow: 0 18px 38px rgb(6 95 70 / 0.2);
+  }
   .flip:hover .flip-front {
     border-color: var(--color-mint);
-    box-shadow: 0 14px 30px rgb(6 95 70 / 0.14);
   }
 }
 @media (prefers-reduced-motion: reduce) {

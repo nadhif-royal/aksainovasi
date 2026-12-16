@@ -12,35 +12,38 @@ const timelineLine = (re: RegExp) => timeline.find((s) => re.test(s.name))?.date
 const ANSWERS: AnswerSet = {
   tentang: {
     label: 'Tentang Aksa',
+    question: 'Apa itu Aksa Inovasi Indonesia, dan apa yang dilakukan organisasi ini?',
     topic: 'profil Aksa Inovasi Indonesia',
     build: () => ({
-      text: `${site.name} (${site.hashtag}) adalah organisasi non-pemerintah yang berfokus pada pemberdayaan pemuda, inovasi sosial, dan pembangunan berkelanjutan.`,
+      text: `${site.name} (${site.hashtag}) adalah organisasi non-pemerintah yang berfokus pada pemberdayaan pemuda, inovasi sosial, dan pembangunan berkelanjutan. Kami ingin menjadi ruang bagi pemuda untuk menguji gagasan dan menawarkan solusi nyata bagi negeri.`,
       list: [
         'Ruang produktif bagi pelajar (SMA/SMK/MA/sederajat), mahasiswa (D3/D4/S1), dan pemuda umum dari seluruh Indonesia',
-        'Tempat menguji gagasan, mengasah nalar kritis, dan menawarkan solusi nyata bagi negeri',
-        'Bentuknya kompetisi akademik dan inovasi berskala nasional, 100% daring',
+        'Tempat menguji gagasan dan mengasah nalar kritis',
+        'Bentuk kegiatannya kompetisi akademik dan inovasi berskala nasional, 100% daring',
       ],
       more: { label: 'Lihat Tentang Kami', href: '#tentang' },
     }),
   },
   pusbisnas: {
     label: 'Apa itu Pusbisnas',
+    question: 'Apa itu Pusat Bisnis Nasional (Pusbisnas)?',
     topic: 'Pusat Bisnis Nasional (Pusbisnas)',
     build: () => ({
-      text: 'Pusat Bisnis Nasional (Pusbisnas) adalah penyelenggara kompetisi bisnis dan inovasi untuk pelajar dan mahasiswa Indonesia, antara lain Business Model Canvas dan lomba esai.',
+      text: 'Pusat Bisnis Nasional (Pusbisnas) adalah penyelenggara kompetisi bisnis dan inovasi untuk pelajar dan mahasiswa Indonesia, antara lain Business Model Canvas dan lomba esai. Bagi Aksa Inovasi, Pusbisnas adalah mitra penyelenggara.',
       list: [
         `Terdaftar resmi lewat OSS dengan NIB ${trust.nib.number}, atas nama ${trust.nib.owner}`,
         `Kanal resmi: ${site.instagram.pusbisnas.handle} di Instagram dan pusbisnas.com`,
-        'Mitra penyelenggara dan supervisi nasional untuk program Aksa Inovasi Indonesia',
+        'Berperan sebagai mitra penyelenggara dan supervisi nasional untuk program Aksa Inovasi Indonesia',
       ],
       more: { label: 'Kunjungi pusbisnas.com', href: site.pusbisnasUrl },
     }),
   },
   hubungan: {
     label: 'Pusbisnas dan Aksa',
+    question: 'Apa hubungan Pusbisnas dengan Aksa Inovasi Indonesia?',
     topic: 'hubungan Pusbisnas dan Aksa Inovasi',
     build: () => ({
-      text: 'Aksa Inovasi Indonesia dan Pusbisnas menyelenggarakan program bersama. Pusbisnas berperan sebagai mitra penyelenggara dan supervisi nasional bagi program Aksa Inovasi.',
+      text: 'Keduanya menyelenggarakan program bersama. Aksa Inovasi Indonesia menjalankan program kompetisinya, sementara Pusbisnas berperan sebagai mitra penyelenggara dan supervisi nasional agar penyelenggaraan berjalan rapi dan bisa dipertanggungjawabkan.',
       list: [
         'Program bersama: SDGs Competition 2026 dan GOLDEN QUILL 2027',
         'Penyelenggaraan dijaga agar penilaiannya terbuka dan bisa dipertanggungjawabkan',
@@ -52,9 +55,10 @@ const ANSWERS: AnswerSet = {
   },
   legalitas: {
     label: 'Legalitas dan kurasi',
+    question: 'Apakah penyelenggara ini resmi dan legal? Lalu bagaimana soal kurasi prestasi?',
     topic: 'legalitas dan kurasi prestasi',
     build: () => ({
-      text: `Program kami didukung legalitas resmi NIB ${trust.nib.number} yang tercantum pada E-Sertifikat peserta dan pemenang.`,
+      text: `Ya. Program kami didukung legalitas resmi pemerintah berupa NIB ${trust.nib.number}, diterbitkan melalui OSS atas nama ${trust.nib.owner} selaku mitra penyelenggara. Nomor NIB ini tercantum pada E-Sertifikat peserta dan pemenang. Soal kurasi prestasi:`,
       list: [
         'Dokumen pendukung: E-Sertifikat ber-NIB, SK Juara, Evaluation Score, publikasi Dewan Juri dan pemenang, serta guidebook',
         'Golden Quill adalah kompetisi independen, bukan ajang di bawah kurasi langsung Puspresnas',
@@ -66,27 +70,30 @@ const ANSWERS: AnswerSet = {
   },
   visi: {
     label: 'Visi dan nilai',
+    question: 'Apa visi dan nilai yang dipegang Aksa Inovasi Indonesia?',
     topic: 'visi dan nilai',
     build: () => ({
-      text: `Berangkat dari semangat "Satu Gagasan Bisa Menyalakan Dampak" (${site.hashtag}), kami percaya gagasan yang baik perlu ruang untuk diuji, dihargai, dan diteruskan. Tiga komitmen kami:`,
+      text: `Kami berangkat dari semangat "Satu Gagasan Bisa Menyalakan Dampak" (${site.hashtag}): gagasan yang baik perlu ruang untuk diuji, dihargai, dan diteruskan. Ada tiga komitmen yang kami pegang:`,
       list: reasons.map((r) => `${r.title}: ${r.text}`),
       more: { label: 'Lihat alasan bergabung', href: '#mengapa' },
     }),
   },
   rekam: {
     label: 'Rekam jejak',
+    question: 'Seperti apa rekam jejak dan capaian program Aksa Inovasi sebelumnya?',
     topic: 'rekam jejak SDGs Competition 2026',
     build: () => ({
-      text: `${impact.note} Capaian gabungannya: ${money(impact.stats[0].value)} peserta terdaftar, ${money(impact.stats[1].value)} tim berpartisipasi, dan ${money(impact.stats[2].value)} instansi terlibat.`,
+      text: `${impact.note} Capaian gabungannya: ${money(impact.stats[0].value)} peserta terdaftar, ${money(impact.stats[1].value)} tim berpartisipasi, dan ${money(impact.stats[2].value)} instansi terlibat. Rinciannya per program:`,
       list: programs.map((p) => `${p.name}: ${p.stats.map((s) => `${money(s.value)} ${s.label}`).join(', ')}`),
       more: { label: 'Lihat dampak kami', href: '#dampak' },
     }),
   },
   jenis: {
     label: 'Jenis event',
+    question: 'Event apa saja yang diselenggarakan Aksa Inovasi Indonesia, dan siapa yang boleh ikut?',
     topic: 'jenis event Aksa Inovasi',
     build: () => ({
-      text: 'Kami menyelenggarakan kompetisi akademik dan inovasi berskala nasional secara 100% daring, untuk siswa SMA/SMK/MA/sederajat, mahasiswa D3/D4/S1, dan pemuda umum.',
+      text: 'Kami menyelenggarakan kompetisi akademik dan inovasi berskala nasional secara 100% daring, terbuka untuk siswa SMA/SMK/MA/sederajat, mahasiswa D3/D4/S1, dan pemuda umum. Jenis programnya:',
       list: [
         'National Essay Competition: esai berbasis riset, analisis, dan solusi strategis',
         'Business Model Canvas dan inovasi bisnis berkelanjutan',
@@ -97,11 +104,12 @@ const ANSWERS: AnswerSet = {
   },
   aktif: {
     label: 'Event aktif',
+    question: 'Event apa yang sedang dibuka saat ini, dan berapa biayanya?',
     topic: 'GOLDEN QUILL 2027',
     build: () => {
       const w = waveNow();
       return {
-        text: `Program yang sedang dibuka: ${gq.name} National Essay Competition (100% daring, full submission tanpa babak presentasi).`,
+        text: `Yang sedang dibuka adalah ${gq.name} National Essay Competition, 100% daring dengan sistem full submission (tanpa babak presentasi).`,
         list: [
           'Peserta: siswa SMA/SMK/MA, mahasiswa D3/D4/S1, dan pemuda umum usia 15 sampai 27 tahun, individu atau tim 2 sampai 3 orang',
           w
@@ -116,9 +124,10 @@ const ANSWERS: AnswerSet = {
   },
   kontak: {
     label: 'Sosmed dan kontak',
+    question: 'Di mana saya bisa mengikuti kanal resmi dan menghubungi Aksa Inovasi?',
     topic: 'kontak resmi',
     build: () => ({
-      text: 'Pengumuman resmi dan publikasi pemenang hanya lewat kanal berikut:',
+      text: 'Pengumuman resmi dan publikasi pemenang hanya lewat kanal berikut, jadi pastikan kamu mengikuti akun yang benar:',
       list: [
         `Instagram: ${site.instagram.aksa.handle} dan ${site.instagram.pusbisnas.handle}`,
         'LinkedIn: Aksa Inovasi Indonesia dan Pusat Bisnis Nasional',
@@ -131,12 +140,14 @@ const ANSWERS: AnswerSet = {
   },
   kolaborasi: {
     label: 'Kolaborasi',
+    question: 'Bagaimana cara berkolaborasi sebagai media partner, sponsor, atau komunitas?',
     topic: 'kolaborasi media partner, sponsor, atau komunitas',
     build: () => ({
-      text: 'Kami terbuka untuk media partner, sponsor, dan kolaborasi komunitas, baik organisasi kampus maupun sekolah.',
+      text: 'Kami terbuka untuk media partner, sponsor, dan kolaborasi komunitas, baik organisasi kampus maupun sekolah. Caranya mudah:',
       list: [
         `Hubungi WhatsApp ${site.whatsapp.display} atau email ${site.email}`,
         'Sertakan nama organisasi, profil singkat atau akun Instagram, dan bentuk kerja sama yang direncanakan',
+        'Panitia akan membalas dan membahas langkah berikutnya bersama kamu',
       ],
       more: { label: 'Ajukan via WhatsApp', href: waLink('Halo Aksa Inovasi, saya ingin mengajukan kolaborasi media partner, sponsor, atau komunitas.') },
     }),

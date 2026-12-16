@@ -11,8 +11,9 @@ export const waveNow = () => {
   return waves.find((w) => w.id === map[phase()]);
 };
 
-export type Answer = { text: string; list?: string[]; more?: { label: string; href: string } };
-export type AnswerSet = Record<string, { label: string; topic: string; build: () => Answer }>;
+export type Answer = { text: string; list?: string[]; ordered?: boolean; more?: { label: string; href: string } };
+// label = teks chip, question = kalimat pertanyaan lengkap yang tampil sebagai gelembung pengguna.
+export type AnswerSet = Record<string, { label: string; question: string; topic: string; build: () => Answer }>;
 
 export function initQuill(ANSWERS: AnswerSet): void {
   const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel);
@@ -32,14 +33,14 @@ export function initQuill(ANSWERS: AnswerSet): void {
     body.replaceChildren();
     const me = document.createElement('p');
     me.className = 'quill-me';
-    me.textContent = a.label;
+    me.textContent = a.question;
     const bubble = document.createElement('div');
     bubble.className = 'quill-bubble';
     const p = document.createElement('p');
     p.textContent = ans.text;
     bubble.appendChild(p);
     if (ans.list) {
-      const ul = document.createElement('ul');
+      const ul = document.createElement(ans.ordered ? 'ol' : 'ul');
       ans.list.forEach((t) => {
         const li = document.createElement('li');
         li.textContent = t;

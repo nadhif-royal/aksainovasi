@@ -1,6 +1,6 @@
 // Fitur keterlibatan Golden Quill: kartu Story, asisten Quill, dan kartu balik kepercayaan.
 // Semua berjalan di peramban tanpa pustaka tambahan dan tanpa mengirim data ke server.
-import { at, faqs, rubric, gq, steps, timeline, eligibility, rules, checklist } from '../data/golden-quill';
+import { at, rubric, gq, steps, timeline, eligibility, rules, checklist, waves } from '../data/golden-quill';
 import { waLink } from '../data/site';
 import { copyText, toast } from './toast';
 import { initQuill, rp, waveNow, type AnswerSet } from './quill';
@@ -404,88 +404,106 @@ if (document.querySelector('#quill')) {
   const ANSWERS: AnswerSet = {
     biaya: {
       label: 'Biaya',
+      question: 'Berapa biaya pendaftaran Golden Quill 2027, dan apakah ada biaya tambahan?',
       topic: 'biaya pendaftaran',
       build: () => {
         const w = waveNow();
-        if (!w) return { text: 'Pendaftaran sudah ditutup. Pantau pengumuman di Instagram @aksa_inovasi.' };
+        if (!w) return { text: 'Pendaftaran Golden Quill 2027 sudah ditutup. Pantau pengumuman berikutnya di Instagram @aksa_inovasi.' };
         return {
-          text: `Sekarang gelombang ${w.name}: individu ${rp(w.individu)}, tim (2 sampai 3 orang) ${rp(w.tim)} per karya. Biaya dihitung per judul karya.${w.id === 'early' ? ' Kuota Early Bird terbatas. Jika penuh lebih awal, harga pindah ke gelombang Normal.' : ''} Pembayaran hanya sekali di awal saat mendaftar. Klaim bonus dan E-Sertifikat peserta maupun pemenang 100% gratis tanpa biaya tambahan.`,
+          text: `Saat ini kamu berada di gelombang ${w.name}: ${rp(w.individu)} per karya untuk individu dan ${rp(w.tim)} per karya untuk tim (2 sampai 3 orang). Biaya dihitung per judul karya.${w.id === 'early' ? ' Kuota Early Bird terbatas, jadi jika penuh lebih awal, harga langsung pindah ke gelombang Normal.' : ''} Tidak ada biaya tambahan: pembayaran hanya dilakukan sekali di awal saat mendaftar, dan klaim bonus serta E-Sertifikat (untuk peserta maupun pemenang) 100% gratis.`,
+          list: waves.map((x) => `${x.name} (${x.period}): ${rp(x.individu)} individu, ${rp(x.tim)} tim`),
           more: { label: 'Lihat semua tarif dan kalkulator', href: '#biaya' },
         };
       },
     },
     jadwal: {
       label: 'Jadwal',
+      question: 'Kapan saja tanggal penting Golden Quill 2027, dari pendaftaran sampai pengumuman pemenang?',
       topic: 'jadwal',
       build: () => ({
-        text: 'Tanggal penting:',
+        text: 'Dua tanggal yang paling perlu kamu catat: naskah dikumpulkan paling lambat 31 Januari 2027 pukul 23.59 WIB, dan pemenang diumumkan pada 6 Februari 2027. Jadwal lengkapnya:',
         list: timeline.map((s) => `${s.name.replace(/^Gelombang \d: /, '')}: ${s.date}`),
         more: { label: 'Buka jadwal lengkap', href: '#ringkasan' },
       }),
     },
     format: {
       label: 'Format esai',
+      question: 'Bagaimana format naskah esai yang harus saya ikuti?',
       topic: 'format esai',
       build: () => ({
-        text: `Lomba 100% daring, tanpa presentasi, cukup kirim naskah PDF. Pokok formatnya:`,
-        list: checklist.slice(0, 4),
-        more: { label: 'Lihat daftar periksa lengkap', href: '#penilaian' },
+        text: 'Lomba ini 100% daring dan tanpa presentasi, jadi kamu cukup mengirim naskah dalam bentuk PDF. Template resmi hanya acuan fleksibel (tidak wajib dipakai), tetapi naskahmu tetap perlu mengikuti format dasar berikut:',
+        list: checklist.slice(0, 5),
+        more: { label: 'Lihat panduan format lengkap', href: '#penilaian' },
       }),
     },
     benefit: {
       label: 'Benefit peserta',
+      question: 'Apa saja isi bonus senilai Rp1.200.000++, apakah klaimnya gratis, dan kapan dibagikan?',
       topic: 'benefit peserta senilai Rp1.200.000++',
-      build: () => {
-        const f = faqs.find((x) => /isi bonus/i.test(x.q));
-        return {
-          text: f
-            ? f.a
-            : 'Rp1.200.000++ adalah estimasi nilai paket benefit digital untuk seluruh peserta, bukan uang tunai. Klaimnya 100% gratis dan dibagikan setelah pengumuman pemenang pada 6 Februari 2027.',
-          more: { label: 'Lihat semua benefit', href: '#benefit' },
-        };
-      },
+      build: () => ({
+        text: `Rp1.200.000++ adalah estimasi nilai total paket benefit digital untuk setiap peserta yang mendaftar secara valid dan mengumpulkan karya. Ini bukan uang tunai, karena hadiah uang tunai jutaan rupiah diberikan khusus untuk pemenang. Isi paketnya:`,
+        list: [
+          'E-Sertifikat Nasional Resmi ber-NIB',
+          'Rekap Evaluation Score dan salinan SK Penetapan Pemenang',
+          '70.000+ Prompt ChatGPT',
+          'Ribuan Template Desain Canva (Instagram Kit, portofolio visual, dan digital planner)',
+          'E-Book pengembangan diri dan contoh naskah Esai Juara 1',
+          'Klaim seluruh bonus dan E-Sertifikat 100% gratis, karena pembayaran hanya sekali di awal saat pendaftaran',
+          'Dokumen dan tautan bonus dibagikan serentak lewat grup WhatsApp resmi dan email peserta setelah pengumuman pemenang pada 6 Februari 2027',
+        ],
+        more: { label: 'Lihat semua benefit', href: '#benefit' },
+      }),
     },
     dana: {
       label: 'Dana hadiah',
+      question: 'Dari mana sumber dana hadiah pemenang dalam kompetisi ini? Apakah aman dari unsur perjudian (maisir)?',
       topic: 'dana hadiah dan transparansi',
-      build: () => {
-        const f = faqs.find((x) => /judi|maisir/i.test(x.q));
-        return {
-          text: f ? f.a : 'Biaya pendaftaran sepenuhnya untuk operasional dan fasilitas peserta. Hadiah uang tunai berasal dari sponsor, donatur, dan atau anggaran penyelenggara.',
-          more: { label: 'Baca bagian transparansi', href: '#faq' },
-        };
-      },
+      build: () => ({
+        text: 'Ya, betul sekali! Dana hadiah untuk pemenang Golden Quill 2027 sepenuhnya terpisah dari uang pendaftaran, sehingga kompetisi ini bebas dari unsur maisir (perjudian). Penjelasannya:',
+        list: [
+          'Sumber hadiah uang tunai: dukungan sponsorship, donatur, dan/atau anggaran internal tetap penyelenggara',
+          'Biaya pendaftaran 100% dipakai untuk operasional dan fasilitas peserta, yaitu platform digital, publikasi media partner, operasional panitia, honorarium dewan juri independen, dan penerbitan E-Sertifikat ber-NIB. Biaya pendaftaran bukan sumber dana hadiah',
+          'Nilai hadiah tidak bergantung pada jumlah pendaftar, jadi tidak ada unsur spekulasi atau untung-untungan',
+          'Pencairan hadiah lewat transfer bank atau dompet digital resmi, paling lama 7 sampai 14 hari kerja setelah pengumuman pemenang dan verifikasi data ketua tim',
+          'Jika ada sisa dana operasional, pengelolaannya diarahkan untuk mendukung program pemberdayaan pemuda, pendidikan, dan inovasi sosial Aksa Inovasi Indonesia x Pusbisnas',
+        ],
+        more: { label: 'Baca bagian transparansi', href: '#faq' },
+      }),
     },
     syarat: {
       label: 'Siapa yang bisa ikut',
+      question: 'Siapa saja yang boleh mengikuti Golden Quill 2027?',
       topic: 'syarat peserta',
       build: () => ({
-        text: 'Terbuka untuk tiga kelompok:',
-        list: [...eligibility.map((e) => `${e.title}: ${e.text}`), ...rules.slice(0, 3)],
+        text: 'Golden Quill 2027 terbuka untuk tiga kelompok, baik secara individu (1 orang) maupun tim (2 sampai 3 orang), dan tim boleh lintas jurusan maupun lintas kampus.',
+        list: [...eligibility.map((e) => `${e.title}: ${e.text}`), ...rules.slice(1, 4)],
         more: { label: 'Lihat ringkasan syarat', href: '#ringkasan' },
       }),
     },
     kurasi: {
       label: 'Kurasi prestasi',
+      question: 'Apakah prestasi Golden Quill bisa dikurasi Puspresnas, dan bagaimana caranya?',
       topic: 'kurasi prestasi Puspresnas',
       build: () => ({
-        text: 'Golden Quill adalah kompetisi independen nasional, bukan ajang di bawah kurasi langsung Puspresnas. Peserta dan sekolah dapat mengajukan kurasi prestasi sendiri ke Puspresnas Kemendikdasmen agar prestasi berpeluang tercatat di SIMT. Panitia menyediakan dokumen pendukungnya:',
+        text: 'Golden Quill adalah kompetisi independen nasional, jadi bukan ajang di bawah kurasi langsung Puspresnas. Meski begitu, peserta dan sekolah tetap bisa mengajukan kurasi prestasi sendiri ke Puspresnas Kemendikdasmen agar prestasinya berpeluang tercatat di SIMT. Panitia menyiapkan dokumen pendukungnya:',
         list: [
           'E-Sertifikat ber-NIB, SK Penetapan Juara, dan rekap Evaluation Score',
           'Publikasi profil Dewan Juri (Judges Reveal) dan pengumuman pemenang, serta guidebook dan laman resmi kompetisi',
           'Siswa aktif: berkoordinasi dengan Operator Sekolah atau Guru BK, yang mengajukan lewat akun PDData',
           'Mahasiswa dan lulusan: mengajukan sendiri lewat menu Peserta di kurasi-prestasi.kemendikdasmen.go.id',
-          'Siklus kurasi sekitar 1 bulan. Keputusan sepenuhnya wewenang kurator Puspresnas, dan untuk SNBP sebaiknya cek juga ketentuan PTN tujuan',
+          'Siklus kurasi sekitar 1 bulan. Keputusan sepenuhnya wewenang kurator Puspresnas, dan untuk jalur SNBP sebaiknya cek juga ketentuan PTN tujuan',
         ],
         more: { label: 'Buka situs kurasi prestasi', href: 'https://kurasi-prestasi.kemendikdasmen.go.id' },
       }),
     },
     daftar: {
       label: 'Cara daftar',
+      question: 'Bagaimana cara mendaftar Golden Quill 2027, langkah demi langkah?',
       topic: 'cara mendaftar',
       build: () => ({
-        text: 'Langkah mendaftar:',
-        list: steps.map((s, i) => `${i + 1}. ${s.title}`),
+        text: `Ada ${steps.length} langkah, dari membaca guidebook sampai mengunggah naskah PDF:`,
+        list: steps.map((s) => (s.text ? `${s.title}. ${s.text}` : s.title)),
+        ordered: true,
         more: { label: 'Buka formulir pendaftaran', href: '/daftar' },
       }),
     },
@@ -522,7 +540,7 @@ document.querySelectorAll<HTMLElement>('[data-copy]').forEach((b) =>
   b.addEventListener('click', async (e) => {
     e.stopPropagation();
     const ok = await copyText(b.dataset.copy || '');
-    toast(ok ? `${b.dataset.copyLabel || 'Teks'} berhasil disalin.` : 'Belum bisa menyalin. Salin manual ya.');
+    toast(ok ? `${b.dataset.copyLabel || 'Teks'} berhasil disalin.` : `Gagal menyalin otomatis. Silakan salin ${(b.dataset.copyLabel || 'teks').toLowerCase()} secara manual.`);
   }),
 );
 
