@@ -1589,7 +1589,7 @@ dialog.poster-dialog {
 }
 .quill-action {
   flex: none;
-  padding: 10px 16px;
+  padding: 9px 16px 10px;
   border-top: 1px solid var(--color-line);
   background: #fff;
 }
@@ -1597,11 +1597,46 @@ dialog.poster-dialog {
   display: none;
 }
 .quill-more {
-  display: block;
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-mint);
+  background: var(--color-canvas);
   color: var(--color-deep);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    background-color 180ms,
+    color 180ms,
+    border-color 180ms,
+    box-shadow 180ms;
+}
+.quill-more::after {
+  content: '\2192';
+  transition: translate 180ms var(--ease-out-soft);
+}
+.quill-more:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .quill-more:hover {
+    background: var(--color-deep);
+    border-color: var(--color-deep);
+    color: #fff;
+    box-shadow: 0 6px 14px rgb(3 24 26 / 0.18);
+  }
+  .quill-more:hover::after {
+    translate: 3px 0;
+  }
+}
+.quill-more:active {
+  scale: 0.97;
 }
 /* Chip ringkas. Di desktop maksimal tiga baris lalu bergulir di dalam kotaknya, jadi tidak pernah mendesak area jawaban. */
 .quill-chips {

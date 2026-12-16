@@ -236,7 +236,7 @@ export const trust = {
   revealLabel: '1 Februari 2027',
   nib: {
     number: '0401260002686',
-    owner: 'Pusat Bisnis Nasional (Forum Bisnis Cendekia)',
+    owner: 'Pusat Bisnis Nasional (Pusbisnas)',
     issued: 'Februari 2026, melalui OSS',
   },
 };

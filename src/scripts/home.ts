@@ -35,7 +35,7 @@ const ANSWERS: AnswerSet = {
         `Kanal resmi: ${site.instagram.pusbisnas.handle} di Instagram dan pusbisnas.com`,
         'Berperan sebagai mitra penyelenggara dan supervisi nasional untuk program Aksa Inovasi Indonesia',
       ],
-      more: { label: 'Kunjungi pusbisnas.com', href: site.pusbisnasUrl },
+      more: { label: 'Kunjungi www.pusbisnas.com', href: site.pusbisnasUrl },
     }),
   },
   hubungan: {
@@ -133,7 +133,7 @@ const ANSWERS: AnswerSet = {
         'LinkedIn: Aksa Inovasi Indonesia dan Pusat Bisnis Nasional',
         'Website: www.aksainovasi.com dan www.pusbisnas.com',
         `Email: ${site.email}`,
-        `WhatsApp resmi (chat saja): ${site.whatsapp.display}`,
+        `WhatsApp resmi: ${site.whatsapp.display}`,
       ],
       more: { label: `Buka Instagram ${site.instagram.aksa.handle}`, href: site.instagram.aksa.url },
     }),
