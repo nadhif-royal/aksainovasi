@@ -1712,6 +1712,27 @@ dialog.poster-dialog {
     display: none;
   }
 }
+/* Layar pendek (HP kecil, laptop rendah): kepala, chip, dan kaki dipadatkan agar area jawaban dapat ruang paling besar. */
+@media (max-height: 700px) {
+  .quill-sub {
+    display: none;
+  }
+  .quill-head {
+    padding: 8px 16px 6px;
+  }
+  .quill-chips {
+    padding: 8px 16px;
+  }
+  .quill-foot {
+    padding: 8px 16px 10px;
+  }
+}
+/* Saat menu hamburger terbuka, tombol Tanya disembunyikan sementara supaya fokus ada di menu. */
+html[data-menu='open'] #quill {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
 @media (hover: hover) and (pointer: fine) {
   .quill-fab:hover {
     translate: 0 -3px;

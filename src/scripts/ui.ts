@@ -77,6 +77,7 @@ const setMenu = (open: boolean) => {
   toggle.setAttribute('aria-expanded', String(open));
   toggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
   menu.classList.toggle('hidden', !open);
+  document.documentElement.dataset.menu = open ? 'open' : 'closed';
   iconOpen?.classList.toggle('hidden', open);
   iconClose?.classList.toggle('hidden', !open);
 };
