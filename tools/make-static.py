@@ -80,7 +80,7 @@ def fix_html(name, absolute=False):
     (out / name).write_text(h)
 
 fix_html('index.html'); fix_html('golden-quill.html'); fix_html('404.html', absolute=True)
-for n in ('daftar.html', 'guidebook.html', 'template.html', 'pembayaran.html', 'robots.txt', 'sitemap-index.xml', 'sitemap-0.xml', 'og.jpg', 'favicon.ico', 'favicon.png', 'apple-touch-icon.png'):
+for n in ('daftar.html', 'guidebook.html', 'template.html', 'pembayaran.html', 'robots.txt', 'sitemap-index.xml', 'sitemap-0.xml', 'og.jpg', 'og-aksa.jpg', 'favicon.ico', 'favicon.png', 'apple-touch-icon.png'):
     shutil.copy(dist / n, out / n)
 
 # fungsi Vercel (profil juri yang dibuka otomatis saat waktu reveal)
