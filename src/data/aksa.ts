@@ -37,9 +37,10 @@ export const programs = [
 ];
 
 export const reasons = [
-  { title: 'Ruang yang terbuka', text: 'Pelajar, mahasiswa, dan pemuda berkompetisi secara daring dari mana saja.' },
-  { title: 'Penilaian yang bisa dipelajari', text: 'Rubrik diumumkan sejak awal dan skor penilaian dibagikan setelah pengumuman.' },
-  { title: 'Karya yang diapresiasi', text: 'Pemenang dipublikasikan di Instagram dan LinkedIn penyelenggara.' },
+  { title: 'Akses terbuka dan tanpa hambatan', text: 'Pelajar SMA/SMK/MA, mahasiswa, dan pemuda dari seluruh Indonesia berkompetisi 100% daring, tanpa biaya transportasi dan tanpa prosedur administrasi yang berbelit.' },
+  { title: 'Penguat portofolio akademik dan karier', text: 'Dirancang untuk kebutuhan nyata generasi muda: bukti karya untuk portofolio, SKPI (mengikuti ketentuan kampus), seleksi beasiswa, hingga profil profesional di LinkedIn dan organisasi kampus.' },
+  { title: 'Penilaian transparan, apresiasi berjenjang', text: 'Rubrik diumumkan sejak awal, skor evaluasi dibagikan kepada setiap peserta, dan penghargaan disusun berjenjang: Juara, Best Paper, Special Distinction, hingga Finalis Top 10, 25, dan 50.' },
+  { title: 'Kredensial resmi, publikasi terbuka', text: 'Peserta memperoleh E-Sertifikat resmi ber-NIB, dan para peraih penghargaan dipublikasikan lewat Instagram dan LinkedIn penyelenggara.' },
 ];
 
 export const homeFaqs = [

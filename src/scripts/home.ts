@@ -73,7 +73,7 @@ const ANSWERS: AnswerSet = {
     question: 'Apa visi dan nilai yang dipegang Aksa Inovasi Indonesia?',
     topic: 'visi dan nilai',
     build: () => ({
-      text: `Kami berangkat dari semangat "Satu Gagasan Bisa Menyalakan Dampak" (${site.hashtag}): gagasan yang baik perlu ruang untuk diuji, dihargai, dan diteruskan. Ada tiga komitmen yang kami pegang:`,
+      text: `Kami berangkat dari semangat "Satu Gagasan Bisa Menyalakan Dampak" (${site.hashtag}): gagasan yang baik perlu ruang untuk diuji, dihargai, dan diteruskan. Ada ${reasons.length} komitmen yang kami pegang:`,
       list: reasons.map((r) => `${r.title}: ${r.text}`),
       more: { label: 'Lihat alasan bergabung', href: '#mengapa' },
     }),
@@ -143,7 +143,7 @@ const ANSWERS: AnswerSet = {
     question: 'Bagaimana cara berkolaborasi sebagai media partner, sponsor, atau komunitas?',
     topic: 'kolaborasi media partner, sponsor, atau komunitas',
     build: () => ({
-      text: 'Kami terbuka untuk media partner, sponsor, dan kolaborasi komunitas, baik organisasi kampus maupun sekolah. Caranya mudah:',
+      text: 'Kami terbuka untuk kampus, sekolah, BEM dan himpunan mahasiswa, media partner, sponsor, dan komunitas yang ingin memperluas dampak bersama. Caranya mudah:',
       list: [
         `Hubungi WhatsApp ${site.whatsapp.display} atau email ${site.email}`,
         'Sertakan nama organisasi, profil singkat atau akun Instagram, dan bentuk kerja sama yang direncanakan',
