@@ -748,8 +748,9 @@ dialog.poster-dialog{overscroll-behavior:contain}
 @media (width>=768px) and (height<=780px){.quill-card{max-height:calc(100dvh - 112px)}
 #quill[data-open=true] .quill-fab{display:none}
 }
-@media (width<=767px){.quill-card{max-height:min(560px,100dvh - 250px)}
-#quill[data-mode=home] .quill-card{max-height:min(560px,100dvh - 170px)}
+@media (width<=767px){#quill[data-open=true] .quill-fab{display:none}
+.quill-card{max-height:min(600px,100dvh - 190px)}
+#quill[data-mode=home] .quill-card{max-height:min(600px,100dvh - 112px)}
 }
 .quill-card[hidden]{display:none}
 @keyframes quill-in{0%{opacity:0;transform:translateY(10px)scale(.97)}
