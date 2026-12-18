@@ -1481,11 +1481,15 @@ dialog.poster-dialog {
   }
 }
 @media (max-width: 767px) {
+  /* Saat kartu terbuka, tombol Tanya disembunyikan (ada tombol X), sehingga kartu mendapat ~64px tambahan. */
+  #quill[data-open='true'] .quill-fab {
+    display: none;
+  }
   .quill-card {
-    max-height: min(560px, calc(100dvh - 250px));
+    max-height: min(600px, calc(100dvh - 190px));
   }
   #quill[data-mode='home'] .quill-card {
-    max-height: min(560px, calc(100dvh - 170px));
+    max-height: min(600px, calc(100dvh - 112px));
   }
 }
 .quill-card[hidden] {

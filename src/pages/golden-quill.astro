@@ -679,15 +679,19 @@ const pad = 'py-14 sm:py-20';
                 <span>{f.q}</span>
                 <svg class="faq-plus flex-none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
               </summary>
-              <p class="px-5 pb-5 text-[15px] text-body">
-                {f.a}
-                {f.link && (
-                  <>
-                    {' '}
-                    <a href={f.link.href} target="_blank" rel="noopener noreferrer" class="font-bold text-deep underline underline-offset-4">{f.link.label}</a>
-                  </>
-                )}
-              </p>
+              <div class="flex flex-col gap-3 px-5 pb-5 text-[15px] text-body">
+                {f.a.split('\n\n').map((para, i, all) => (
+                  <p>
+                    {para}
+                    {f.link && i === all.length - 1 && (
+                      <>
+                        {' '}
+                        <a href={f.link.href} target="_blank" rel="noopener noreferrer" class="font-bold text-deep underline underline-offset-4">{f.link.label}</a>
+                      </>
+                    )}
+                  </p>
+                ))}
+              </div>
             </details>
           ))
         }
