@@ -1,5 +1,45 @@
 (function() {
 
+// src/scripts/toast.ts
+	let el = null;
+	let timer = 0;
+	function toast(message) {
+		if (!el) {
+			el = document.createElement("div");
+			el.id = "toast";
+			el.setAttribute("role", "status");
+			el.setAttribute("aria-live", "polite");
+			document.body.appendChild(el);
+		}
+		el.textContent = message;
+		el.classList.remove("show");
+		el.offsetWidth;
+		el.classList.add("show");
+		window.clearTimeout(timer);
+		timer = window.setTimeout(() => el?.classList.remove("show"), 2600);
+	}
+	async function copyText(text) {
+		try {
+			await navigator.clipboard.writeText(text);
+			return true;
+		} catch {
+			const ta = document.createElement("textarea");
+			ta.value = text;
+			ta.setAttribute("readonly", "");
+			ta.style.cssText = "position:fixed;top:-100px;opacity:0";
+			document.body.appendChild(ta);
+			ta.select();
+			let ok = false;
+			try {
+				ok = document.execCommand("copy");
+			} catch {
+				ok = false;
+			}
+			ta.remove();
+			return ok;
+		}
+	}
+
 // src/scripts/ui.ts
 	const root = document.documentElement;
 	const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -269,6 +309,27 @@
 			} catch {}
 		}));
 	} catch {}
+	{
+		const refNow = () => {
+			try {
+				return sessionStorage.getItem("aksa-ref") || "direct";
+			} catch {
+				return "direct";
+			}
+		};
+		document.querySelectorAll("[data-track]").forEach((el) => el.addEventListener("click", () => {
+			try {
+				window.va?.("event", {
+					name: el.dataset.track,
+					data: { ref: refNow() }
+				});
+			} catch {}
+		}));
+		document.querySelectorAll("[data-copy-link]").forEach((el) => el.addEventListener("click", async () => {
+			const ok = await copyText(el.dataset.copyLink || location.href);
+			toast(ok ? "Tautan disalin. Silakan bagikan ke temanmu." : "Gagal menyalin otomatis. Silakan salin tautan dari bilah alamat.");
+		}));
+	}
 	const sticky = document.getElementById("sticky-cta");
 	const hero = document.querySelector("main > section");
 	if (sticky && hero && "IntersectionObserver" in window) new IntersectionObserver(([e]) => sticky.classList.toggle("show", !e.isIntersecting), { threshold: 0 }).observe(hero);

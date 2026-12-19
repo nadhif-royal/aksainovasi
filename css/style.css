@@ -200,6 +200,7 @@ summary::-webkit-details-marker{display:none}
 .gap-y-3{row-gap:calc(var(--spacing) * 3)}
 .gap-y-6{row-gap:calc(var(--spacing) * 6)}
 .self-center{align-self:center}
+.self-start{align-self:flex-start}
 .overflow-hidden{overflow:hidden}
 .overflow-x-auto{overflow-x:auto}
 .rounded{border-radius:.25rem}
