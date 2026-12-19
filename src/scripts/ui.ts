@@ -2,6 +2,8 @@
 // menu seluler, tab (dengan tautan hash), hitung naik angka, kemiringan emblem,
 // penampil poster, dan CTA lengket di HP.
 
+import { copyText, toast } from './toast';
+
 const root = document.documentElement;
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -305,6 +307,32 @@ try {
   );
 } catch {
   /* penyimpanan sesi bisa dinonaktifkan; situs tetap berfungsi */
+}
+
+// 10. Pelacakan klik bertanda data-track dan tombol salin tautan (bagikan ke teman).
+{
+  const refNow = (): string => {
+    try {
+      return sessionStorage.getItem('aksa-ref') || 'direct';
+    } catch {
+      return 'direct';
+    }
+  };
+  document.querySelectorAll<HTMLElement>('[data-track]').forEach((el) =>
+    el.addEventListener('click', () => {
+      try {
+        (window as unknown as { va?: (...x: unknown[]) => void }).va?.('event', { name: el.dataset.track, data: { ref: refNow() } });
+      } catch {
+        /* analitik tidak boleh mengganggu navigasi */
+      }
+    }),
+  );
+  document.querySelectorAll<HTMLElement>('[data-copy-link]').forEach((el) =>
+    el.addEventListener('click', async () => {
+      const ok = await copyText(el.dataset.copyLink || location.href);
+      toast(ok ? 'Tautan disalin. Silakan bagikan ke temanmu.' : 'Gagal menyalin otomatis. Silakan salin tautan dari bilah alamat.');
+    }),
+  );
 }
 
 // 8. CTA lengket di HP: muncul setelah hero lewat

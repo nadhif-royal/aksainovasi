@@ -1,0 +1,16 @@
+---
+// Ajakan membagikan halaman lomba ke teman. Tautan memakai ?ref=teman agar kunjungan dari berbagi bisa diukur.
+import { site } from '../data/site';
+
+const url = `${site.url}/golden-quill?ref=teman`;
+const text = `Ada lomba esai nasional Golden Quill 2027: 100% daring, tanpa presentasi, mulai Rp15.000 per karya. Detail dan pendaftaran ada di ${url}`;
+const wa = `https://wa.me/?text=${encodeURIComponent(text)}`;
+---
+
+<div class="flex flex-col items-center gap-3">
+  <p class="text-sm font-semibold text-gold">Kenal teman yang suka menulis? Ajak mereka ikut.</p>
+  <div class="flex flex-wrap items-center justify-center gap-3">
+    <a href={wa} rel="noopener" target="_blank" data-track="share_wa" class="btn btn-ghost-light btn-sm">Bagikan lewat WhatsApp</a>
+    <button type="button" data-copy-link={url} data-track="share_copy" class="btn btn-ghost-light btn-sm">Salin tautan</button>
+  </div>
+</div>

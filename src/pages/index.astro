@@ -12,7 +12,7 @@ import sdgsCanvas from '../assets/brand/sdgs-canvas.webp';
 import sdgsEssay from '../assets/brand/sdgs-essay.webp';
 import emblem from '../assets/brand/gq-emblem.webp';
 import { gq, phases } from '../data/golden-quill';
-import { impact, programs, reasons, homeFaqs } from '../data/aksa';
+import { impact, programs, reasons, audiences, homeFaqs } from '../data/aksa';
 import { links, site, waLink } from '../data/site';
 
 const title = 'Aksa Inovasi Indonesia';
@@ -201,6 +201,25 @@ const collab = waLink('Halo Aksa Inovasi Indonesia, kami ingin mengajukan kolabo
             ))
           }
         </div>
+        <div class="flex flex-col gap-8 pt-6">
+          <SectionHead title="Untuk Siapa Program Ini" lead="Tiga cara untuk ikut menyalakan dampak bersama kami." />
+          <div class="grid gap-5 md:grid-cols-3">
+            {
+              audiences.map((a, n) => (
+                <article class="card card-lift reveal flex flex-col gap-3 p-7" style={`--d:${n * 80}ms`}>
+                  <h3 class="text-lg font-bold text-ink">{a.title}</h3>
+                  <p class="flex-1 text-sm text-muted">{a.text}</p>
+                  <a
+                    href={a.wa ? waLink(a.wa) : links.goldenQuill}
+                    rel={a.wa ? 'noopener' : undefined}
+                    data-track={`audience_${a.id}`}
+                    class="btn btn-outline btn-sm mt-2 self-start"
+                  >{a.cta}</a>
+                </article>
+              ))
+            }
+          </div>
+        </div>
       </div>
     </section>
 
@@ -230,7 +249,7 @@ const collab = waLink('Halo Aksa Inovasi Indonesia, kami ingin mengajukan kolabo
         <h2 class="reveal font-display text-[30px] font-bold leading-tight sm:text-[42px]">Mari Menyalakan Lebih Banyak Dampak.</h2>
         <p class="reveal text-cream">Terbuka untuk kampus, sekolah, BEM dan himpunan mahasiswa, media partner, sponsor, dan komunitas yang ingin memperluas dampak bersama.</p>
         <div class="reveal flex flex-wrap justify-center gap-4">
-          <a href={collab} rel="noopener" class="btn btn-gold">Ajukan Kolaborasi</a>
+          <a href={collab} rel="noopener" data-track="kolaborasi_click" class="btn btn-gold">Ajukan Kolaborasi</a>
           <a href={`mailto:${site.email}`} class="btn btn-ghost-light">Kirim Email</a>
         </div>
         <p class="reveal text-sm text-cream">WhatsApp {site.whatsapp.display}</p>

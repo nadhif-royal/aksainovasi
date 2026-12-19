@@ -43,6 +43,29 @@ export const reasons = [
   { title: 'Kredensial resmi, publikasi terbuka', text: 'Peserta memperoleh E-Sertifikat resmi ber-NIB, dan para peraih penghargaan dipublikasikan lewat Instagram dan LinkedIn penyelenggara.' },
 ];
 
+export const audiences = [
+  {
+    id: 'pelajar',
+    title: 'Pelajar dan mahasiswa',
+    text: 'Jadikan karyamu bukti nyata untuk portofolio, laporan kegiatan kampus (SKPI mengikuti ketentuan kampus), dan seleksi beasiswa.',
+    cta: 'Ikuti Golden Quill 2027',
+  },
+  {
+    id: 'institusi',
+    title: 'BEM, himpunan, dan sekolah',
+    text: 'Ajak anggota atau siswa berpartisipasi, lalu diskusikan bentuk kerja sama yang cocok untuk kampus atau sekolahmu.',
+    cta: 'Diskusikan Kerja Sama',
+    wa: 'Halo Aksa Inovasi Indonesia, kami dari BEM/himpunan/sekolah ingin berdiskusi tentang kerja sama.',
+  },
+  {
+    id: 'sponsor',
+    title: 'Sponsor dan media partner',
+    text: 'Jangkau pelajar dan mahasiswa lewat acara dengan rubrik terbuka dan tata kelola bersama Pusbisnas. Detail paket dibahas langsung dengan panitia.',
+    cta: 'Bahas Kemitraan',
+    wa: 'Halo Aksa Inovasi Indonesia, kami tertarik menjadi sponsor atau media partner.',
+  },
+];
+
 export const homeFaqs = [
   {
     q: 'Apa itu Aksa Inovasi Indonesia?',

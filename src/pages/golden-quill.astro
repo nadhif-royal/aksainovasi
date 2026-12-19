@@ -8,6 +8,7 @@ import PhaseCta from '../components/PhaseCta.astro';
 import TabBar from '../components/TabBar.astro';
 import StoryGenerator from '../components/StoryGenerator.astro';
 import QuillAssistant from '../components/QuillAssistant.astro';
+import ShareRow from '../components/ShareRow.astro';
 import TrustCards from '../components/TrustCards.astro';
 import poster1 from '../assets/poster-goldenquill2027.webp';
 import poster2 from '../assets/poster-goldenquill2027-slide2.webp';
@@ -754,6 +755,7 @@ const pad = 'py-14 sm:py-20';
           <PhaseCta part="primary" tone="dark" />
           <PhaseCta part="secondary" tone="dark" />
         </div>
+        <div class="reveal pt-2"><ShareRow /></div>
         <p class="reveal pt-4 font-display italic text-gold">{gq.slogan}</p>
       </div>
     </section>
