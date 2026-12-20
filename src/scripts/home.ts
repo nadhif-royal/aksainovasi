@@ -75,7 +75,22 @@ const ANSWERS: AnswerSet = {
     build: () => ({
       text: `Kami berangkat dari semangat "Satu Gagasan Bisa Menyalakan Dampak" (${site.hashtag}): gagasan yang baik perlu ruang untuk diuji, dihargai, dan diteruskan. Ada ${reasons.length} komitmen yang kami pegang:`,
       list: reasons.map((r) => `${r.title}: ${r.text}`),
-      more: { label: 'Lihat alasan bergabung', href: '#mengapa' },
+      more: { label: 'Lihat visi dan misi', href: '#visi' },
+    }),
+  },
+  sdgs: {
+    label: 'SDGs dan 3P',
+    question: 'Apa kaitan Aksa Inovasi dengan SDGs, 3P, dan Triple Bottom Line?',
+    topic: 'SDGs dan kerangka 3P',
+    build: () => ({
+      text: 'Kami merintis SDGs Competition Indonesia lewat SDGs Canvas dan SDGs Essay Indonesia 2026, bersama Pusbisnas. Kerangka 3P (Triple Bottom Line) menjadi pegangan kami:',
+      list: [
+        'People: gagasan harus bermanfaat bagi orang banyak dan membuka kesempatan yang setara',
+        'Planet: solusi tidak boleh mengorbankan lingkungan, dari sekitar kampus sampai iklim global',
+        'Profit: gagasan perlu layak secara ekonomi agar bertahan dan tumbuh',
+        'Fokus tujuan SDGs: 4, 8, 9, 12, 13, dan 17, ditambah tujuan pendukung seperti 2, 3, 7, 10, 11, dan 16',
+      ],
+      more: { label: 'Jelajahi target SDGs', href: '#sdgs' },
     }),
   },
   rekam: {

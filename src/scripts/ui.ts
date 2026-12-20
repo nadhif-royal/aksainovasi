@@ -321,7 +321,9 @@ try {
   document.querySelectorAll<HTMLElement>('[data-track]').forEach((el) =>
     el.addEventListener('click', () => {
       try {
-        (window as unknown as { va?: (...x: unknown[]) => void }).va?.('event', { name: el.dataset.track, data: { ref: refNow() } });
+        const data: Record<string, string> = { ref: refNow() };
+        if (el.dataset.trackGoal) data.goal = el.dataset.trackGoal;
+        (window as unknown as { va?: (...x: unknown[]) => void }).va?.('event', { name: el.dataset.track, data });
       } catch {
         /* analitik tidak boleh mengganggu navigasi */
       }
@@ -333,6 +335,31 @@ try {
       toast(ok ? 'Tautan disalin. Silakan bagikan ke temanmu.' : 'Gagal menyalin otomatis. Silakan salin tautan dari bilah alamat.');
     }),
   );
+}
+
+// 11. Tujuan SDGs interaktif: satu panel aktif, sisanya disembunyikan lewat atribut hidden.
+{
+  const tiles = Array.from(document.querySelectorAll<HTMLElement>('[data-sdg-tile]'));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-sdg-panel]'));
+  if (tiles.length && panels.length) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const select = (id: string) => {
+      for (const t of tiles) t.setAttribute('aria-pressed', String(t.dataset.sdgTile === id));
+      let active: HTMLElement | undefined;
+      for (const p of panels) {
+        const on = p.dataset.sdgPanel === id;
+        p.hidden = !on;
+        if (on) active = p;
+      }
+      // Bila panel berada jauh di bawah layar, bawa ke tampilan agar jelas ada isi baru.
+      const box = document.getElementById('sdg-panel');
+      if (box && active) {
+        const top = box.getBoundingClientRect().top;
+        if (top > window.innerHeight * 0.6 || top < 0) box.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+      }
+    };
+    for (const t of tiles) t.addEventListener('click', () => select(t.dataset.sdgTile || ''));
+  }
 }
 
 // 8. CTA lengket di HP: muncul setelah hero lewat

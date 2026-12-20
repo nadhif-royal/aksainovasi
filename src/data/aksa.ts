@@ -43,6 +43,40 @@ export const reasons = [
   { title: 'Kredensial resmi, publikasi terbuka', text: 'Peserta memperoleh E-Sertifikat resmi ber-NIB, dan para peraih penghargaan dipublikasikan lewat Instagram dan LinkedIn penyelenggara.' },
 ];
 
+export const vision = {
+  eyebrow: 'VISI, MISI, DAN NILAI',
+  title: 'Ke Mana Lentera Ini Menuju.',
+  visi: 'Menjadi ruang tumbuh generasi muda Indonesia untuk menyalakan dampak nyata lewat gagasan, karya, dan kolaborasi.',
+  misi: [
+    'Membuka akses kompetisi yang adil, terjangkau, dan 100% daring bagi pelajar, mahasiswa, dan pemuda dari seluruh Indonesia.',
+    'Menilai karya dengan rubrik terbuka dan menyampaikan skor evaluasi kepada peserta, supaya setiap karya memberi bahan belajar.',
+    'Membantu peserta membangun bukti karya, portofolio, dan kredensial resmi yang berguna bagi akademik dan karier.',
+    'Menghubungkan gagasan pemuda dengan kampus, sekolah, komunitas, dan mitra agar dampaknya meluas.',
+  ],
+  nilai: ['Adil', 'Transparan', 'Bermanfaat', 'Berkolaborasi'],
+};
+
+export const valueSection = {
+  eyebrow: 'NILAI YANG KAMI CIPTAKAN',
+  title: 'Dari Satu Gagasan, Banyak Manfaat.',
+  lead: 'Anak muda tidak perlu menunggu lulus untuk berdampak. Lewat kompetisi, kamu belajar memecahkan masalah nyata, mendapat umpan balik yang jujur, dan membawa pulang bukti karya yang berguna untuk kuliah, karier, dan lingkungan di sekitarmu.',
+  note: 'Penerimaan sertifikat sebagai poin SKPI, syarat akademik, atau beasiswa mengikuti kebijakan masing-masing institusi.',
+};
+
+export const journey = [
+  { title: 'Daftar', text: 'Pilih jalur individu atau tim, bayar biaya pendaftaran, lalu isi formulir.' },
+  { title: 'Tulis dan kirim karya', text: 'Susun naskah sesuai guidebook dan unggah sebelum batas waktu.' },
+  { title: 'Dinilai juri independen', text: 'Naskah dinilai dengan rubrik lima aspek berbobot setara.' },
+  { title: 'Terima skor evaluasi', text: 'Rekap Evaluation Score dibagikan kepada setiap peserta setelah pengumuman.' },
+  { title: 'Bangun portofolio', text: 'E-Sertifikat resmi ber-NIB, dan peraih penghargaan dipublikasikan lewat Instagram dan LinkedIn.' },
+];
+
+export const ikuBox = {
+  title: 'Untuk Kampus dan Sekolah Mitra',
+  text: 'Kegiatan dan prestasi mahasiswa di luar program studi menjadi salah satu indikator kinerja perguruan tinggi (IKU 3 dalam Kepmendiktisaintek No. 358/M/KEP/2025), dan program bertema SDGs dapat membantu pelaporan keterlibatan kampus pada SDGs (IKU 7). Bentuk pengakuannya mengikuti kebijakan tiap institusi, jadi mari dibicarakan bersama.',
+  cta: 'Ajak Kampus Berkolaborasi',
+};
+
 export const audiences = [
   {
     id: 'pelajar',

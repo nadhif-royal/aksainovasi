@@ -6,13 +6,14 @@ import Footer from '../components/Footer.astro';
 import SectionHead from '../components/SectionHead.astro';
 import TabBar from '../components/TabBar.astro';
 import QuillAssistant from '../components/QuillAssistant.astro';
+import SdgSection from '../components/SdgSection.astro';
 import aksaLogo from '../assets/brand/aksa.webp';
 import pusbisnasLogo from '../assets/brand/pusbisnas.webp';
 import sdgsCanvas from '../assets/brand/sdgs-canvas.webp';
 import sdgsEssay from '../assets/brand/sdgs-essay.webp';
 import emblem from '../assets/brand/gq-emblem.webp';
 import { gq, phases } from '../data/golden-quill';
-import { impact, programs, reasons, audiences, homeFaqs } from '../data/aksa';
+import { impact, programs, reasons, audiences, vision, valueSection, journey, ikuBox, homeFaqs } from '../data/aksa';
 import { links, site, waLink } from '../data/site';
 
 const title = 'Aksa Inovasi Indonesia';
@@ -33,7 +34,7 @@ const jsonLd = {
 const tabs = [
   { key: 'program', label: 'Program' },
   { key: 'tentang', label: 'Tentang Kami' },
-  { key: 'mengapa', label: 'Mengapa Bergabung' },
+  { key: 'mengapa', label: 'Untuk Siapa' },
   { key: 'faq', label: 'FAQ' },
 ];
 
@@ -72,6 +73,9 @@ const collab = waLink('Halo Aksa Inovasi Indonesia, kami ingin mengajukan kolabo
               <Image densities={[1, 2]} src={pusbisnasLogo} alt="" width={40} height={30} class="h-6 w-auto" />
               Pusat Bisnis Nasional (Pusbisnas)
             </span>
+            <a href="#sdgs" class="inline-flex items-center gap-2 rounded-full border-2 border-gold bg-champagne px-4 py-1.5 font-semibold text-ink no-underline">
+              Perintis SDGs Competition Indonesia
+            </a>
           </div>
         </div>
 
@@ -115,13 +119,50 @@ const collab = waLink('Halo Aksa Inovasi Indonesia, kami ingin mengajukan kolabo
       </div>
     </section>
 
+    <!-- ============ SDGs ============ -->
+    <SdgSection />
+
+    <!-- ============ NILAI YANG KAMI CIPTAKAN ============ -->
+    <section id="value" class={`bg-white ${pad}`}>
+      <div class={`${section} flex flex-col gap-12`}>
+        <SectionHead eyebrow={valueSection.eyebrow} title={valueSection.title} lead={valueSection.lead} />
+        <div class="grid gap-5 md:grid-cols-2">
+          {
+            reasons.map((r, n) => (
+              <article class="card card-lift reveal flex flex-col gap-3 p-7" style={`--d:${n * 80}ms`}>
+                <span class="hex-clip card-icon grid h-12 w-11 place-items-center bg-deep font-bold text-gold">{n + 1}</span>
+                <h3 class="text-lg font-bold text-ink">{r.title}</h3>
+                <p class="text-sm text-muted">{r.text}</p>
+              </article>
+            ))
+          }
+        </div>
+        <p class="reveal -mt-6 text-center text-sm text-muted">{valueSection.note}</p>
+
+        <div class="flex flex-col gap-8">
+          <SectionHead title="Perjalanan Peserta Golden Quill 2027" lead="Dari pendaftaran sampai portofolio, setiap tahap meninggalkan bukti yang bisa kamu pakai." />
+          <ol class="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+            {
+              journey.map((j, n) => (
+                <li class="card reveal flex flex-col gap-2 p-5" style={`--d:${n * 70}ms`}>
+                  <span class="font-display text-[28px] font-bold leading-none text-gold-deep">{n + 1}</span>
+                  <h3 class="text-[15px] font-bold text-ink">{j.title}</h3>
+                  <p class="text-[13px] text-muted">{j.text}</p>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+    </section>
+
     <div data-tabs="main">
       <TabBar tabs={tabs} label="Tentang Aksa Inovasi Indonesia" />
     <div role="tabpanel" id="program" aria-labelledby="tab-program" class="is-active">
     <!-- ============ REKAM JEJAK PROGRAM ============ -->
     <section class={pad}>
       <div class={`${section} flex flex-col gap-10`}>
-        <SectionHead title="Program yang Sudah Berjalan" lead="Dua kompetisi SDGs yang kami selenggarakan bersama Pusbisnas pada Juli sampai September 2026." />
+        <SectionHead title="Program yang Sudah Berjalan" lead="Perintis SDGs Competition Indonesia: dua kompetisi nasional, bisnis dan esai, yang kami selenggarakan bersama Pusbisnas pada Juli sampai September 2026." />
         <div class="grid gap-5 md:grid-cols-2">
           {
             programs.map((p, n) => (
@@ -176,6 +217,7 @@ const collab = waLink('Halo Aksa Inovasi Indonesia, kami ingin mengajukan kolabo
           <h2 class="font-display text-[28px] font-bold leading-tight text-ink sm:text-[34px]">Kami Menyebutnya Lentera Dampak.</h2>
           <span class="gold-rule reveal-rule" aria-hidden="true"></span>
           <p class="text-[17px]">Aksa Inovasi Indonesia adalah organisasi non-pemerintah yang berfokus pada pemberdayaan pemuda, inovasi sosial, dan pembangunan berkelanjutan. Kami percaya gagasan yang kuat membutuhkan ruang yang adil untuk diuji, dihargai, dan diteruskan menjadi dampak nyata.</p>
+          <p class="text-[15px] text-muted">Perjalanan kami dimulai lewat SDGs Competition Indonesia 2026: SDGs Canvas Indonesia dan SDGs Essay Indonesia, dua kompetisi nasional bertajuk SDGs yang kami rintis bersama Pusat Bisnis Nasional (Pusbisnas). Semangat yang sama kami bawa ke Golden Quill 2027, dengan keyakinan bahwa gagasan anak muda perlu berpijak pada manusia, bumi, dan ekonomi sekaligus.</p>
           <p class="text-[15px] text-muted">Di era teknologi dan kecerdasan buatan, kemampuan memecahkan masalah nyata dan bukti karya yang bisa dipertanggungjawabkan menjadi pembeda utama. Karena itu setiap program kami dirancang sebagai sarana penciptaan nilai: mendukung pengembangan kompetensi, portofolio akademik, dan daya saing karier generasi muda.</p>
           <p class="text-[15px] text-muted">Seluruh kompetisi berjalan dengan rubrik penilaian terbuka, skor evaluasi yang dibagikan kepada peserta, dan tata kelola yang dapat dipertanggungjawabkan bersama Pusat Bisnis Nasional (Pusbisnas).</p>
           <div class="flex items-center gap-4 pt-2">
@@ -189,19 +231,7 @@ const collab = waLink('Halo Aksa Inovasi Indonesia, kami ingin mengajukan kolabo
     <!-- ============ ALASAN BERGABUNG ============ -->
     <section role="tabpanel" id="mengapa" aria-labelledby="tab-mengapa" class={pad}>
       <div class={`${section} flex flex-col gap-10`}>
-        <SectionHead title="Mengapa Bergabung" />
-        <div class="grid gap-5 md:grid-cols-2">
-          {
-            reasons.map((r, n) => (
-              <article class="card card-lift reveal flex flex-col gap-3 p-7" style={`--d:${n * 80}ms`}>
-                <span class="hex-clip card-icon grid h-12 w-11 place-items-center bg-deep font-bold text-gold">{n + 1}</span>
-                <h3 class="text-lg font-bold text-ink">{r.title}</h3>
-                <p class="text-sm text-muted">{r.text}</p>
-              </article>
-            ))
-          }
-        </div>
-        <div class="flex flex-col gap-8 pt-6">
+<div class="flex flex-col gap-8">
           <SectionHead title="Untuk Siapa Program Ini" lead="Tiga cara untuk ikut menyalakan dampak bersama kami." />
           <div class="grid gap-5 md:grid-cols-3">
             {
@@ -241,6 +271,44 @@ const collab = waLink('Halo Aksa Inovasi Indonesia, kami ingin mengajukan kolabo
       </div>
     </section>
     </div>
+
+    <!-- ============ VISI, MISI, NILAI ============ -->
+    <section id="visi" class={pad}>
+      <div class={`${section} flex flex-col gap-10`}>
+        <SectionHead eyebrow={vision.eyebrow} title={vision.title} />
+        <div class="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+          <div class="on-dark reveal relative flex flex-col justify-center gap-4 overflow-hidden rounded-2xl bg-deep p-8 text-white">
+            <div class="hex-pattern-dark pointer-events-none absolute inset-0" aria-hidden="true"></div>
+            <p class="relative text-xs font-bold tracking-[0.16em] text-gold">VISI</p>
+            <p class="relative font-display text-[24px] font-bold leading-snug sm:text-[28px]">{vision.visi}</p>
+            <ul class="relative flex flex-wrap gap-2 pt-2" aria-label="Nilai yang kami pegang">
+              {vision.nilai.map((v) => <li class="rounded-full border border-gold px-3 py-1 text-sm font-semibold text-gold">{v}</li>)}
+            </ul>
+          </div>
+          <div class="reveal flex flex-col gap-4" style="--d:100ms">
+            <p class="text-xs font-bold tracking-[0.16em] text-gold-deep">MISI</p>
+            <ol class="flex flex-col gap-3">
+              {
+                vision.misi.map((m, n) => (
+                  <li class="card flex items-start gap-4 p-5">
+                    <span class="hex-clip grid h-10 w-9 flex-none place-items-center bg-deep text-sm font-bold text-gold">{n + 1}</span>
+                    <p class="text-[15px] text-body">{m}</p>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+        </div>
+
+        <div class="reveal flex flex-col items-start gap-4 rounded-2xl border-2 border-dashed border-gold bg-champagne p-7 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex max-w-[760px] flex-col gap-2">
+            <h3 class="text-lg font-bold text-ink">{ikuBox.title}</h3>
+            <p class="text-sm text-body">{ikuBox.text}</p>
+          </div>
+          <a href={collab} rel="noopener" data-track="iku_kolaborasi" class="btn btn-outline btn-sm flex-none">{ikuBox.cta}</a>
+        </div>
+      </div>
+    </section>
 
     <!-- ============ KOLABORASI ============ -->
     <section class={`on-dark relative overflow-hidden border-t-[3px] border-gold bg-deep text-center text-white ${pad}`}>
