@@ -319,9 +319,11 @@
 		};
 		document.querySelectorAll("[data-track]").forEach((el) => el.addEventListener("click", () => {
 			try {
+				const data = { ref: refNow() };
+				if (el.dataset.trackGoal) data.goal = el.dataset.trackGoal;
 				window.va?.("event", {
 					name: el.dataset.track,
-					data: { ref: refNow() }
+					data
 				});
 			} catch {}
 		}));
@@ -329,6 +331,31 @@
 			const ok = await copyText(el.dataset.copyLink || location.href);
 			toast(ok ? "Tautan disalin. Silakan bagikan ke temanmu." : "Gagal menyalin otomatis. Silakan salin tautan dari bilah alamat.");
 		}));
+	}
+	{
+		const tiles = Array.from(document.querySelectorAll("[data-sdg-tile]"));
+		const panels = Array.from(document.querySelectorAll("[data-sdg-panel]"));
+		if (tiles.length && panels.length) {
+			const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+			const select = (id) => {
+				for (const t of tiles) t.setAttribute("aria-pressed", String(t.dataset.sdgTile === id));
+				let active;
+				for (const p of panels) {
+					const on = p.dataset.sdgPanel === id;
+					p.hidden = !on;
+					if (on) active = p;
+				}
+				const box = document.getElementById("sdg-panel");
+				if (box && active) {
+					const top = box.getBoundingClientRect().top;
+					if (top > window.innerHeight * .6 || top < 0) box.scrollIntoView({
+						block: "start",
+						behavior: reduce ? "auto" : "smooth"
+					});
+				}
+			};
+			for (const t of tiles) t.addEventListener("click", () => select(t.dataset.sdgTile || ""));
+		}
 	}
 	const sticky = document.getElementById("sticky-cta");
 	const hero = document.querySelector("main > section");
