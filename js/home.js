@@ -216,19 +216,19 @@
 	}];
 	const reasons = [
 		{
-			title: "Akses terbuka dan tanpa hambatan",
+			title: "100% daring, terbuka untuk seluruh Indonesia",
 			text: "Pelajar SMA/SMK/MA, mahasiswa, dan pemuda dari seluruh Indonesia berkompetisi 100% daring, tanpa biaya transportasi dan tanpa prosedur administrasi yang berbelit."
 		},
 		{
-			title: "Penguat portofolio akademik dan karier",
+			title: "Bukti karya untuk portofolio dan karier",
 			text: "Dirancang untuk kebutuhan nyata generasi muda: bukti karya untuk portofolio, SKPI (mengikuti ketentuan kampus), seleksi beasiswa, hingga profil profesional di LinkedIn dan organisasi kampus."
 		},
 		{
-			title: "Penilaian transparan, apresiasi berjenjang",
+			title: "Rubrik terbuka, skor untuk setiap peserta",
 			text: "Rubrik diumumkan sejak awal, skor evaluasi dibagikan kepada setiap peserta, dan penghargaan disusun berjenjang: Juara, Best Paper, Special Distinction, hingga Finalis Top 10, 25, dan 50."
 		},
 		{
-			title: "Kredensial resmi, publikasi terbuka",
+			title: "E-Sertifikat ber-NIB, pemenang dipublikasikan",
 			text: "Peserta memperoleh E-Sertifikat resmi ber-NIB, dan para peraih penghargaan dipublikasikan lewat Instagram dan LinkedIn penyelenggara."
 		}
 	];
@@ -474,7 +474,7 @@
 			question: "Apa kaitan Aksa Inovasi dengan SDGs, 3P, dan Triple Bottom Line?",
 			topic: "SDGs dan kerangka 3P",
 			build: () => ({
-				text: "Kami merintis SDGs Competition Indonesia lewat SDGs Canvas dan SDGs Essay Indonesia 2026, bersama Pusbisnas. Kerangka 3P (Triple Bottom Line) menjadi pegangan kami:",
+				text: "Kami inisiator pertama SDGs BMC Competition dan SDGs Essay Competition di Indonesia, lewat SDGs Canvas dan SDGs Essay Indonesia 2026 bersama Pusbisnas. Kerangka 3P (Triple Bottom Line) menjadi pegangan kami:",
 				list: [
 					"People: gagasan harus bermanfaat bagi orang banyak dan membuka kesempatan yang setara",
 					"Planet: solusi tidak boleh mengorbankan lingkungan, dari sekitar kampus sampai iklim global",

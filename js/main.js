@@ -73,8 +73,8 @@
 				}
 			});
 		}, {
-			rootMargin: "0px 0px -8% 0px",
-			threshold: .08
+			rootMargin: "0px 0px -2% 0px",
+			threshold: .04
 		});
 		afterSplash.then(() => revealEls.forEach((el) => io.observe(el)));
 	} else revealEls.forEach((el) => el.classList.add("in"));
@@ -368,5 +368,62 @@
 			btn.setAttribute("aria-expanded", String(open));
 		});
 	});
+	(() => {
+		const links = Array.from(document.querySelectorAll("nav[aria-label=\"Menu utama\"] a.nav-link[href^=\"#\"]"));
+		if (!links.length || !("IntersectionObserver" in window)) return;
+		const tabsRoot = document.querySelector("[data-tabs=\"main\"]");
+		const targets = [
+			"dampak",
+			"sdgs",
+			"value",
+			"visi",
+			"kontak"
+		].map((id) => ({
+			el: document.getElementById(id),
+			key: id
+		})).filter((t) => t.el);
+		if (tabsRoot) targets.push({
+			el: tabsRoot,
+			key: "__tabs"
+		});
+		const visible = /* @__PURE__ */ new Map();
+		const paint = () => {
+			let best = "";
+			let top = 0;
+			visible.forEach((v, k) => {
+				if (v > top) {
+					top = v;
+					best = k;
+				}
+			});
+			const tabKey = tabsRoot?.querySelector(":scope > [role=\"tabpanel\"]:not([hidden])")?.id;
+			const key = best === "__tabs" ? tabKey : best === "value" ? "sdgs" : best;
+			links.forEach((a) => {
+				if (!!key && a.getAttribute("href") === `#${key}`) a.setAttribute("aria-current", "true");
+				else a.removeAttribute("aria-current");
+			});
+		};
+		const io = new IntersectionObserver((entries) => {
+			entries.forEach((e) => {
+				const t = targets.find((x) => x.el === e.target);
+				if (!t) return;
+				if (e.isIntersecting) visible.set(t.key, e.intersectionRect.height);
+				else visible.delete(t.key);
+			});
+			paint();
+		}, {
+			rootMargin: "-90px 0px -45% 0px",
+			threshold: [
+				0,
+				.1,
+				.25,
+				.5,
+				.75,
+				1
+			]
+		});
+		targets.forEach((t) => io.observe(t.el));
+		tabsRoot?.addEventListener("click", () => requestAnimationFrame(paint));
+	})();
 
 })();
