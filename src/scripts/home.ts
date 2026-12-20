@@ -83,7 +83,7 @@ const ANSWERS: AnswerSet = {
     question: 'Apa kaitan Aksa Inovasi dengan SDGs, 3P, dan Triple Bottom Line?',
     topic: 'SDGs dan kerangka 3P',
     build: () => ({
-      text: 'Kami merintis SDGs Competition Indonesia lewat SDGs Canvas dan SDGs Essay Indonesia 2026, bersama Pusbisnas. Kerangka 3P (Triple Bottom Line) menjadi pegangan kami:',
+      text: 'Kami inisiator pertama SDGs BMC Competition dan SDGs Essay Competition di Indonesia, lewat SDGs Canvas dan SDGs Essay Indonesia 2026 bersama Pusbisnas. Kerangka 3P (Triple Bottom Line) menjadi pegangan kami:',
       list: [
         'People: gagasan harus bermanfaat bagi orang banyak dan membuka kesempatan yang setara',
         'Planet: solusi tidak boleh mengorbankan lingkungan, dari sekitar kampus sampai iklim global',

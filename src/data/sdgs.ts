@@ -13,6 +13,8 @@ export interface SdgTarget {
 export interface SdgGoal {
   n: number;
   name: string;
+  /** nama ringkas untuk tile (maks 2 baris); nama resmi tetap dipakai di panel */
+  short: string;
   /** warna resmi tujuan, dipakai untuk badge dan tile cadangan */
   color: string;
   /** warna teks yang lolos kontras di atas `color` */
@@ -53,6 +55,7 @@ export const sdgGoals: SdgGoal[] = [
   {
     n: 4,
     name: 'Pendidikan Berkualitas',
+    short: 'Pendidikan Berkualitas',
     color: '#C5192D',
     ink: '#ffffff',
     primary: true,
@@ -77,6 +80,7 @@ export const sdgGoals: SdgGoal[] = [
   {
     n: 8,
     name: 'Pekerjaan Layak dan Pertumbuhan Ekonomi',
+    short: 'Pekerjaan Layak dan Ekonomi',
     color: '#A21942',
     ink: '#ffffff',
     primary: true,
@@ -113,6 +117,7 @@ export const sdgGoals: SdgGoal[] = [
   {
     n: 9,
     name: 'Industri, Inovasi, dan Infrastruktur',
+    short: 'Industri dan Inovasi',
     color: '#FD6925',
     ink: '#06281f',
     primary: true,
@@ -137,6 +142,7 @@ export const sdgGoals: SdgGoal[] = [
   {
     n: 12,
     name: 'Konsumsi dan Produksi yang Bertanggung Jawab',
+    short: 'Konsumsi Bertanggung Jawab',
     color: '#BF8B2E',
     ink: '#06281f',
     primary: true,
@@ -161,6 +167,7 @@ export const sdgGoals: SdgGoal[] = [
   {
     n: 13,
     name: 'Penanganan Perubahan Iklim',
+    short: 'Penanganan Iklim',
     color: '#3F7E44',
     ink: '#ffffff',
     primary: true,
@@ -185,6 +192,7 @@ export const sdgGoals: SdgGoal[] = [
   {
     n: 17,
     name: 'Kemitraan untuk Mencapai Tujuan',
+    short: 'Kemitraan Tujuan',
     color: '#19486A',
     ink: '#ffffff',
     primary: true,
@@ -209,6 +217,7 @@ export const sdgGoals: SdgGoal[] = [
   {
     n: 2,
     name: 'Tanpa Kelaparan',
+    short: 'Tanpa Kelaparan',
     color: '#DDA63A',
     ink: '#06281f',
     primary: false,
@@ -233,6 +242,7 @@ export const sdgGoals: SdgGoal[] = [
   {
     n: 3,
     name: 'Kehidupan Sehat dan Sejahtera',
+    short: 'Sehat dan Sejahtera',
     color: '#4C9F38',
     ink: '#06281f',
     primary: false,
@@ -251,6 +261,7 @@ export const sdgGoals: SdgGoal[] = [
   {
     n: 7,
     name: 'Energi Bersih dan Terjangkau',
+    short: 'Energi Bersih',
     color: '#FCC30B',
     ink: '#06281f',
     primary: false,
@@ -275,6 +286,7 @@ export const sdgGoals: SdgGoal[] = [
   {
     n: 10,
     name: 'Berkurangnya Kesenjangan',
+    short: 'Kesenjangan',
     color: '#DD1367',
     ink: '#ffffff',
     primary: false,
@@ -299,6 +311,7 @@ export const sdgGoals: SdgGoal[] = [
   {
     n: 11,
     name: 'Kota dan Permukiman yang Berkelanjutan',
+    short: 'Kota Berkelanjutan',
     color: '#FD9D24',
     ink: '#06281f',
     primary: false,
@@ -323,6 +336,7 @@ export const sdgGoals: SdgGoal[] = [
   {
     n: 16,
     name: 'Perdamaian, Keadilan, dan Kelembagaan yang Tangguh',
+    short: 'Perdamaian dan Keadilan',
     color: '#00689D',
     ink: '#ffffff',
     primary: false,

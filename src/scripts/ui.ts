@@ -44,7 +44,7 @@ if ('IntersectionObserver' in window && !reduce) {
         }
       });
     },
-    { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+    { rootMargin: '0px 0px -2% 0px', threshold: 0.04 },
   );
   afterSplash.then(() => revealEls.forEach((el) => io.observe(el)));
 } else {
@@ -379,3 +379,43 @@ document.querySelectorAll<HTMLElement>('li.stage').forEach((li) => {
     btn.setAttribute('aria-expanded', String(open));
   });
 });
+
+// 12. Penanda menu mengikuti bagian yang sedang terlihat (beranda). Tab utama tetap diatur oleh tab.
+(() => {
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('nav[aria-label="Menu utama"] a.nav-link[href^="#"]'));
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  const tabsRoot = document.querySelector<HTMLElement>('[data-tabs="main"]');
+  const ids = ['dampak', 'sdgs', 'value', 'visi', 'kontak'];
+  const targets: { el: HTMLElement; key: string }[] = ids
+    .map((id) => ({ el: document.getElementById(id) as HTMLElement, key: id }))
+    .filter((t) => t.el);
+  if (tabsRoot) targets.push({ el: tabsRoot, key: '__tabs' });
+  const visible = new Map<string, number>();
+  const paint = () => {
+    // Bagian dengan irisan terbesar di area baca menang.
+    let best = '';
+    let top = 0;
+    visible.forEach((v, k) => { if (v > top) { top = v; best = k; } });
+    const tabKey = tabsRoot?.querySelector<HTMLElement>(':scope > [role="tabpanel"]:not([hidden])')?.id;
+    const key = best === '__tabs' ? tabKey : best === 'value' ? 'sdgs' : best;
+    links.forEach((a) => {
+      const on = !!key && a.getAttribute('href') === `#${key}`;
+      if (on) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  };
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        const t = targets.find((x) => x.el === e.target);
+        if (!t) return;
+        if (e.isIntersecting) visible.set(t.key, e.intersectionRect.height);
+        else visible.delete(t.key);
+      });
+      paint();
+    },
+    { rootMargin: '-90px 0px -45% 0px', threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] },
+  );
+  targets.forEach((t) => io.observe(t.el));
+  tabsRoot?.addEventListener('click', () => requestAnimationFrame(paint));
+})();

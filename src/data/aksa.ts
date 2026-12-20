@@ -37,10 +37,10 @@ export const programs = [
 ];
 
 export const reasons = [
-  { title: 'Akses terbuka dan tanpa hambatan', text: 'Pelajar SMA/SMK/MA, mahasiswa, dan pemuda dari seluruh Indonesia berkompetisi 100% daring, tanpa biaya transportasi dan tanpa prosedur administrasi yang berbelit.' },
-  { title: 'Penguat portofolio akademik dan karier', text: 'Dirancang untuk kebutuhan nyata generasi muda: bukti karya untuk portofolio, SKPI (mengikuti ketentuan kampus), seleksi beasiswa, hingga profil profesional di LinkedIn dan organisasi kampus.' },
-  { title: 'Penilaian transparan, apresiasi berjenjang', text: 'Rubrik diumumkan sejak awal, skor evaluasi dibagikan kepada setiap peserta, dan penghargaan disusun berjenjang: Juara, Best Paper, Special Distinction, hingga Finalis Top 10, 25, dan 50.' },
-  { title: 'Kredensial resmi, publikasi terbuka', text: 'Peserta memperoleh E-Sertifikat resmi ber-NIB, dan para peraih penghargaan dipublikasikan lewat Instagram dan LinkedIn penyelenggara.' },
+  { title: '100% daring, terbuka untuk seluruh Indonesia', text: 'Pelajar SMA/SMK/MA, mahasiswa, dan pemuda dari seluruh Indonesia berkompetisi 100% daring, tanpa biaya transportasi dan tanpa prosedur administrasi yang berbelit.' },
+  { title: 'Bukti karya untuk portofolio dan karier', text: 'Dirancang untuk kebutuhan nyata generasi muda: bukti karya untuk portofolio, SKPI (mengikuti ketentuan kampus), seleksi beasiswa, hingga profil profesional di LinkedIn dan organisasi kampus.' },
+  { title: 'Rubrik terbuka, skor untuk setiap peserta', text: 'Rubrik diumumkan sejak awal, skor evaluasi dibagikan kepada setiap peserta, dan penghargaan disusun berjenjang: Juara, Best Paper, Special Distinction, hingga Finalis Top 10, 25, dan 50.' },
+  { title: 'E-Sertifikat ber-NIB, pemenang dipublikasikan', text: 'Peserta memperoleh E-Sertifikat resmi ber-NIB, dan para peraih penghargaan dipublikasikan lewat Instagram dan LinkedIn penyelenggara.' },
 ];
 
 export const vision = {
@@ -73,8 +73,9 @@ export const journey = [
 
 export const ikuBox = {
   title: 'Untuk Kampus dan Sekolah Mitra',
-  text: 'Kegiatan dan prestasi mahasiswa di luar program studi menjadi salah satu indikator kinerja perguruan tinggi (IKU 3 dalam Kepmendiktisaintek No. 358/M/KEP/2025), dan program bertema SDGs dapat membantu pelaporan keterlibatan kampus pada SDGs (IKU 7). Bentuk pengakuannya mengikuti kebijakan tiap institusi, jadi mari dibicarakan bersama.',
+  text: 'Kegiatan dan prestasi mahasiswa di luar program studi menjadi salah satu indikator kinerja perguruan tinggi (IKU 3 dalam Kepmendiktisaintek No. 358/M/KEP/2025), dan program bertema SDGs dapat membantu pelaporan keterlibatan kampus pada SDGs (IKU 7). Bentuk pengakuannya mengikuti kebijakan tiap institusi.',
   cta: 'Ajak Kampus Berkolaborasi',
+  closing: 'Hubungi tim kami untuk menyusun skema kolaborasi atau delegasi institusi.',
 };
 
 export const audiences = [
