@@ -15,7 +15,7 @@ const ANSWERS: AnswerSet = {
     question: 'Apa itu Aksa Inovasi Indonesia, dan apa yang dilakukan organisasi ini?',
     topic: 'profil Aksa Inovasi Indonesia',
     build: () => ({
-      text: `${site.name} (${site.hashtag}) adalah organisasi non-pemerintah yang berfokus pada pemberdayaan pemuda, inovasi sosial, dan pembangunan berkelanjutan. Kami ingin menjadi ruang bagi pemuda untuk menguji gagasan dan menawarkan solusi nyata bagi negeri.`,
+      text: `${site.name} (${site.hashtag}) adalah organisasi non-pemerintah yang berfokus pada pemberdayaan pemuda, inovasi sosial, dan pembangunan berkelanjutan. Kami ingin menjadi ruang bagi pemuda untuk menguji gagasan dan menawarkan solusi nyata bagi negeri. Kami inisiator pertama SDGs BMC Competition dan SDGs Essay Competition di Indonesia.`,
       list: [
         'Ruang produktif bagi pelajar (SMA/SMK/MA/sederajat), mahasiswa (D3/D4/S1), dan pemuda umum dari seluruh Indonesia',
         'Tempat menguji gagasan dan mengasah nalar kritis',
@@ -98,7 +98,7 @@ const ANSWERS: AnswerSet = {
     question: 'Seperti apa rekam jejak dan capaian program Aksa Inovasi sebelumnya?',
     topic: 'rekam jejak SDGs Competition 2026',
     build: () => ({
-      text: `${impact.note} Capaian gabungannya: ${money(impact.stats[0].value)} peserta terdaftar, ${money(impact.stats[1].value)} tim berpartisipasi, dan ${money(impact.stats[2].value)} instansi terlibat. Rinciannya per program:`,
+      text: `Kami inisiator pertama SDGs BMC Competition dan SDGs Essay Competition di Indonesia. ${impact.note} Capaian gabungannya: ${money(impact.stats[0].value)} peserta terdaftar, ${money(impact.stats[1].value)} tim berpartisipasi, dan ${money(impact.stats[2].value)} instansi terlibat. Rinciannya per program:`,
       list: programs.map((p) => `${p.name}: ${p.stats.map((s) => `${money(s.value)} ${s.label}`).join(', ')}`),
       more: { label: 'Lihat dampak kami', href: '#dampak' },
     }),

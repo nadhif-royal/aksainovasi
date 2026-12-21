@@ -49,11 +49,11 @@ export const vision = {
   visi: 'Menjadi ruang tumbuh generasi muda Indonesia untuk menyalakan dampak nyata lewat gagasan, karya, dan kolaborasi.',
   misi: [
     'Membuka akses kompetisi yang adil, terjangkau, dan 100% daring bagi pelajar, mahasiswa, dan pemuda dari seluruh Indonesia.',
-    'Menilai karya dengan rubrik terbuka dan menyampaikan skor evaluasi kepada peserta, supaya setiap karya memberi bahan belajar.',
+    'Menilai karya dengan rubrik terbuka dan menyampaikan skor evaluasi kepada peserta, agar setiap partisipasi menjadi proses belajar yang terukur.',
     'Membantu peserta membangun bukti karya, portofolio, dan kredensial resmi yang berguna bagi akademik dan karier.',
-    'Menghubungkan gagasan pemuda dengan kampus, sekolah, komunitas, dan mitra agar dampaknya meluas.',
+    'Menghubungkan gagasan berkelanjutan pemuda dengan kampus, sekolah, komunitas, dan mitra agar dampaknya meluas.',
   ],
-  nilai: ['Adil', 'Transparan', 'Bermanfaat', 'Berkolaborasi'],
+  nilai: ['Adil', 'Transparan', 'Bermanfaat', 'Kolaboratif'],
 };
 
 export const valueSection = {
