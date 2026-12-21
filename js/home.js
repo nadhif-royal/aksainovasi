@@ -225,7 +225,7 @@
 		},
 		{
 			title: "Rubrik terbuka, skor untuk setiap peserta",
-			text: "Rubrik diumumkan sejak awal, skor evaluasi dibagikan kepada setiap peserta, dan penghargaan disusun berjenjang: Juara, Best Paper, Special Distinction, hingga Finalis Top 10, 25, dan 50."
+			text: "Rubrik diumumkan sejak awal, skor evaluasi dibagikan kepada setiap peserta, dan penghargaan disusun berjenjang mulai dari Juara, Best Paper, Special Distinction, hingga Finalis Top 10, 25, dan 50 (sesuai skema tiap ajang)."
 		},
 		{
 			title: "E-Sertifikat ber-NIB, pemenang dipublikasikan",

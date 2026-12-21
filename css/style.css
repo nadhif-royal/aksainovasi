@@ -232,6 +232,7 @@ summary::-webkit-details-marker{display:none}
 .border-gold{border-color:var(--color-gold)}
 .border-gold-deep{border-color:var(--color-gold-deep)}
 .border-line{border-color:var(--color-line)}
+.border-mint{border-color:var(--color-mint)}
 .border-white\/20{border-color:#fff3}
 @supports (color:color-mix(in lab, red, red)){.border-white\/20{border-color:color-mix(in oklab, var(--color-white) 20%, transparent)}
 }
@@ -295,6 +296,7 @@ summary::-webkit-details-marker{display:none}
 .px-2{padding-inline:calc(var(--spacing) * 2)}
 .px-2\.5{padding-inline:calc(var(--spacing) * 2.5)}
 .px-3{padding-inline:calc(var(--spacing) * 3)}
+.px-3\.5{padding-inline:calc(var(--spacing) * 3.5)}
 .px-4{padding-inline:calc(var(--spacing) * 4)}
 .px-5{padding-inline:calc(var(--spacing) * 5)}
 .px-6{padding-inline:calc(var(--spacing) * 6)}
@@ -386,6 +388,7 @@ summary::-webkit-details-marker{display:none}
 .text-body{color:var(--color-body)}
 .text-cream{color:var(--color-cream)}
 .text-deep{color:var(--color-deep)}
+.text-deepest{color:var(--color-deepest)}
 .text-gold{color:var(--color-gold)}
 .text-gold-deep{color:var(--color-gold-deep)}
 .text-ink{color:var(--color-ink)}
@@ -411,6 +414,7 @@ summary::-webkit-details-marker{display:none}
 .shadow-\[0_18px_44px_rgb\(6_95_70\/0\.16\)\]{--tw-shadow:0 18px 44px var(--tw-shadow-color,#065f4629);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}
 .shadow-\[0_28px_56px_rgb\(6_95_70\/0\.26\)\]{--tw-shadow:0 28px 56px var(--tw-shadow-color,#065f4642);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}
 .shadow-\[0_32px_64px_rgb\(5_46_34\/0\.35\)\]{--tw-shadow:0 32px 64px var(--tw-shadow-color,#052e2259);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}
+.shadow-sm{--tw-shadow:0 1px 3px 0 var(--tw-shadow-color,#0000001a), 0 1px 2px -1px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}
 .ring-1{--tw-ring-shadow:var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}
 .ring-2{--tw-ring-shadow:var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}
 .ring-gold\/60{--tw-ring-color:#facc1599}
@@ -498,6 +502,7 @@ summary::-webkit-details-marker{display:none}
 .sm\:text-2xl{font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height))}
 .sm\:text-base{font-size:var(--text-base);line-height:var(--tw-leading,var(--text-base--line-height))}
 .sm\:text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}
+.sm\:text-xl{font-size:var(--text-xl);line-height:var(--tw-leading,var(--text-xl--line-height))}
 .sm\:text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}
 .sm\:text-\[13px\]{font-size:13px}
 .sm\:text-\[17px\]{font-size:17px}
