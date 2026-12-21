@@ -3,11 +3,12 @@ interface Props {
   eyebrow?: string;
   title: string;
   lead?: string;
+  leadHtml?: string;
   align?: 'center' | 'left';
   dark?: boolean;
   id?: string;
 }
-const { eyebrow, title, lead, align = 'center', dark = false, id } = Astro.props;
+const { eyebrow, title, lead, leadHtml, align = 'center', dark = false, id } = Astro.props;
 const center = align === 'center';
 ---
 
@@ -15,5 +16,6 @@ const center = align === 'center';
   {eyebrow && <p class:list={['text-xs font-bold tracking-[0.16em]', dark ? 'text-gold' : 'text-gold-deep']}>{eyebrow}</p>}
   <h2 id={id} class:list={['font-display text-[28px] font-bold leading-tight sm:text-[34px]', dark ? 'text-white' : 'text-ink']}>{title}</h2>
   <span class="gold-rule reveal-rule" aria-hidden="true"></span>
-  {lead && <p class:list={['max-w-[640px] text-base', dark ? 'text-cream' : 'text-muted']}>{lead}</p>}
+  {leadHtml && <p class:list={['max-w-[640px] text-base', dark ? 'text-cream' : 'text-muted']} set:html={leadHtml} />}
+  {lead && !leadHtml && <p class:list={['max-w-[640px] text-base', dark ? 'text-cream' : 'text-muted']}>{lead}</p>}
 </div>
