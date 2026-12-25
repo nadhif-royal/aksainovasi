@@ -221,7 +221,7 @@
 		},
 		{
 			title: "Bukti karya untuk portofolio dan karier",
-			text: "Dirancang untuk kebutuhan nyata generasi muda: bukti karya untuk portofolio, SKPI (mengikuti ketentuan kampus), seleksi beasiswa, hingga profil profesional di LinkedIn dan organisasi kampus."
+			text: "Dirancang untuk kebutuhan nyata generasi muda: bukti karya untuk portofolio, SKPI, seleksi beasiswa, hingga profil profesional di LinkedIn dan organisasi kampus."
 		},
 		{
 			title: "Rubrik terbuka, skor untuk setiap peserta",
