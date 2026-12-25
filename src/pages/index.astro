@@ -13,7 +13,7 @@ import sdgsCanvas from '../assets/brand/sdgs-canvas.webp';
 import sdgsEssay from '../assets/brand/sdgs-essay.webp';
 import emblem from '../assets/brand/gq-emblem.webp';
 import { gq, phases } from '../data/golden-quill';
-import { impact, programs, reasons, audiences, vision, valueSection, journey, ikuBox, homeFaqs } from '../data/aksa';
+import { impact, programs, reasons, audiences, vision, collabSection, valueSection, journey, ikuBox, homeFaqs } from '../data/aksa';
 import { links, site, waLink } from '../data/site';
 
 const title = 'Aksa Inovasi Indonesia';
@@ -336,6 +336,26 @@ const collab = waLink('Halo Aksa Inovasi Indonesia, kami ingin mengajukan kolabo
           </div>
           <a href={collab} target="_blank" rel="noopener noreferrer" data-track="iku_kolaborasi" class="btn btn-outline btn-sm flex-none">{ikuBox.cta}</a>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ JEJAK KOLABORASI ============ -->
+    <section id="kolaborasi" class="border-t border-line bg-white py-12 sm:py-16">
+      <div class={`${section} flex flex-col gap-8`}>
+        <SectionHead eyebrow={collabSection.eyebrow} title={collabSection.title} lead={collabSection.lead} />
+        <ul class="grid gap-4 md:grid-cols-3" role="list">
+          {
+            collabSection.items.map((c, n) => (
+              <li class="card lift reveal flex flex-col gap-3 p-6" style={`--d:${n * 70}ms`}>
+                <span class={`w-fit rounded-full px-3 py-1 text-xs font-bold ${c.tone === 'gold' ? 'bg-champagne text-gold-deep' : c.tone === 'mint' ? 'bg-mint-soft text-deepest' : 'bg-canvas text-muted'}`}>{c.status}</span>
+                <h3 class="font-display text-xl font-bold text-ink">{c.title}</h3>
+                <p class="text-sm font-semibold text-deep">{c.role}</p>
+                <p class="text-xs font-semibold tracking-wide text-gold-deep">{c.meta}</p>
+                <p class="text-sm text-body">{c.text}</p>
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </section>
 

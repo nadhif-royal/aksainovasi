@@ -123,3 +123,35 @@ export const homeFaqs = [
     a: 'Hubungi kami lewat WhatsApp atau email. Sertakan nama organisasi dan bentuk kolaborasi yang direncanakan, lalu panitia akan membalas.',
   },
 ];
+
+export const collabSection = {
+  eyebrow: 'JEJAK KOLABORASI',
+  title: 'Tumbuh Bersama Mitra yang Sejalan.',
+  lead: 'Kolaborasi kami dibangun lewat kesepakatan yang jelas dan tertulis, supaya manfaatnya terasa bagi pelajar, mahasiswa, dan komunitas.',
+  items: [
+    {
+      status: 'Akan berlangsung',
+      tone: 'gold',
+      title: 'StudiLanjut Fest 3.0',
+      role: 'Media Partner resmi, kerja sama tertuang dalam MoU',
+      meta: 'Januari 2027, Bandung',
+      text: 'Festival edukasi dari StudiLanjut Indonesia bagi pelajar dan mahasiswa. Aksa Inovasi Indonesia membantu publikasinya lewat Instagram dan jaringan komunitas kami.',
+    },
+    {
+      status: 'Berlangsung',
+      tone: 'mint',
+      title: 'Golden Quill 2027',
+      role: 'Kompetisi esai nasional bersama Pusbisnas',
+      meta: 'Pendaftaran sampai 30 Januari 2027',
+      text: 'Kompetisi esai nasional bertema SDGs dan pembangunan berkelanjutan, diselenggarakan Aksa Inovasi bersama Pusat Bisnis Nasional (Pusbisnas).',
+    },
+    {
+      status: 'Selesai',
+      tone: 'line',
+      title: 'SDGs Competition Indonesia 2026',
+      role: 'SDGs Canvas dan SDGs Essay bersama Pusbisnas',
+      meta: 'Juli sampai September 2026',
+      text: 'Dua kompetisi nasional bertajuk SDGs yang kami inisiasi sebagai yang pertama, dengan ratusan tim dan ratusan instansi dari berbagai daerah.',
+    },
+  ],
+} as const;
