@@ -38,7 +38,7 @@ export const programs = [
 
 export const reasons = [
   { title: '100% daring, terbuka untuk seluruh Indonesia', text: 'Pelajar SMA/SMK/MA, mahasiswa, dan pemuda dari seluruh Indonesia berkompetisi 100% daring, tanpa biaya transportasi dan tanpa prosedur administrasi yang berbelit.' },
-  { title: 'Bukti karya untuk portofolio dan karier', text: 'Dirancang untuk kebutuhan nyata generasi muda: bukti karya untuk portofolio, SKPI (mengikuti ketentuan kampus), seleksi beasiswa, hingga profil profesional di LinkedIn dan organisasi kampus.' },
+  { title: 'Bukti karya untuk portofolio dan karier', text: 'Dirancang untuk kebutuhan nyata generasi muda: bukti karya untuk portofolio, SKPI, seleksi beasiswa, hingga profil profesional di LinkedIn dan organisasi kampus.' },
   { title: 'Rubrik terbuka, skor untuk setiap peserta', text: 'Rubrik diumumkan sejak awal, skor evaluasi dibagikan kepada setiap peserta, dan penghargaan disusun berjenjang mulai dari Juara, Best Paper, Special Distinction, hingga Finalis Top 10, 25, dan 50 (sesuai skema tiap ajang).' },
   { title: 'E-Sertifikat ber-NIB, pemenang dipublikasikan', text: 'Peserta memperoleh E-Sertifikat resmi ber-NIB, dan para peraih penghargaan dipublikasikan lewat Instagram dan LinkedIn penyelenggara.' },
 ];
