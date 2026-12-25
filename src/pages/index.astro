@@ -352,6 +352,11 @@ const collab = waLink('Halo Aksa Inovasi Indonesia, kami ingin mengajukan kolabo
                 <p class="text-sm font-semibold text-deep">{c.role}</p>
                 <p class="text-xs font-semibold tracking-wide text-gold-deep">{c.meta}</p>
                 <p class="text-sm text-body">{c.text}</p>
+                {'links' in c && (
+                  <div class="mt-auto flex flex-wrap gap-2 pt-2">
+                    {c.links.map((l) => <a href={l.href} target="_blank" rel="noopener noreferrer" data-track={l.track} class="btn btn-outline btn-sm">{l.label}</a>)}
+                  </div>
+                )}
               </li>
             ))
           }
