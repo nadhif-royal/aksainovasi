@@ -5,6 +5,7 @@ import { impact, programs, reasons } from '../data/aksa';
 import { site, waLink } from '../data/site';
 import { trust } from '../data/golden-quill';
 import { initQuill, rp, waveNow, type AnswerSet } from './quill';
+import { initTestimonials } from './testimonials';
 
 const money = (v: number) => v.toLocaleString('id-ID') + '+';
 const timelineLine = (re: RegExp) => timeline.find((s) => re.test(s.name))?.date;
@@ -170,3 +171,4 @@ const ANSWERS: AnswerSet = {
 };
 
 initQuill(ANSWERS);
+initTestimonials();

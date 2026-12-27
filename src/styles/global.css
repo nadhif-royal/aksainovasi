@@ -1934,3 +1934,116 @@ html[data-menu='open'] #quill {
 .stage[data-closed] .js-status {
   color: var(--color-muted);
 }
+
+/* ---------- Carousel testimoni ---------- */
+.tm-src {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.tm.tm-on .tm-src {
+  display: none;
+}
+.tm-stage {
+  display: none;
+  touch-action: pan-y;
+}
+.tm.tm-on .tm-stage {
+  display: grid;
+}
+.tm-page {
+  grid-area: 1 / 1;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 1.25rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 360ms ease,
+    visibility 0s linear 360ms;
+}
+.tm-page.is-on {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 520ms ease 140ms,
+    visibility 0s;
+}
+.tm-page .tm-card {
+  flex: 0 0 calc((100% - (var(--per, 1) - 1) * 1.25rem) / var(--per, 1));
+  min-width: 0;
+  margin: 0;
+  transform: translateX(var(--dx, 0px));
+  transition:
+    transform 560ms var(--ease-out-soft),
+    box-shadow 200ms,
+    border-color 200ms,
+    translate 220ms var(--ease-out-soft),
+    scale 220ms var(--ease-out-soft);
+}
+.tm-page.is-out .tm-card {
+  transform: translateX(calc(var(--dx, 0px) * -1));
+  transition-duration: 360ms;
+}
+.tm-page.is-on .tm-card {
+  transform: none;
+}
+.tm-page.is-on .tm-card:nth-child(2) {
+  transition-delay: 70ms, 0s, 0s, 0s, 0s;
+}
+.tm-page.is-on .tm-card:nth-child(3) {
+  transition-delay: 140ms, 0s, 0s, 0s, 0s;
+}
+.tm-dots {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 1.5rem;
+}
+.tm-dots[hidden] {
+  display: none;
+}
+.tm-dot {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+.tm-dot span {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 99px;
+  background: #b9cfc6;
+  transition:
+    width 320ms var(--ease-out-soft),
+    background-color 320ms;
+}
+.tm-dot:hover span {
+  background: var(--color-mint);
+}
+.tm-dot[aria-current='true'] span {
+  width: 28px;
+  background: var(--color-forest);
+}
+.tm-dot:focus-visible {
+  outline: 3px solid var(--color-yolk-deep);
+  outline-offset: 1px;
+  border-radius: 99px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tm-page,
+  .tm-page.is-on,
+  .tm-page .tm-card,
+  .tm-page.is-out .tm-card {
+    transition: none !important;
+    transform: none !important;
+  }
+}

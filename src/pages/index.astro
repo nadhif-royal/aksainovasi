@@ -13,6 +13,7 @@ import sdgsCanvas from '../assets/brand/sdgs-canvas.webp';
 import sdgsEssay from '../assets/brand/sdgs-essay.webp';
 import emblem from '../assets/brand/gq-emblem.webp';
 import { gq, phases } from '../data/golden-quill';
+import Testimonials from '../components/Testimonials.astro';
 import { impact, programs, reasons, audiences, vision, collabSection, valueSection, journey, ikuBox, homeFaqs } from '../data/aksa';
 import { links, site, waLink } from '../data/site';
 
@@ -363,6 +364,9 @@ const collab = waLink('Halo Aksa Inovasi Indonesia, kami ingin mengajukan kolabo
         </ul>
       </div>
     </section>
+
+    <!-- ============ TESTIMONI ============ -->
+    <Testimonials />
 
     <!-- ============ KOLABORASI ============ -->
     <section class={`on-dark relative overflow-hidden border-t-[3px] border-gold bg-deep text-center text-white ${pad}`}>
