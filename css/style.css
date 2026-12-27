@@ -197,6 +197,7 @@ summary::-webkit-details-marker{display:none}
 .gap-10{gap:calc(var(--spacing) * 10)}
 .gap-12{gap:calc(var(--spacing) * 12)}
 .gap-14{gap:calc(var(--spacing) * 14)}
+.gap-x-3{column-gap:calc(var(--spacing) * 3)}
 .gap-x-4{column-gap:calc(var(--spacing) * 4)}
 .gap-x-5{column-gap:calc(var(--spacing) * 5)}
 .gap-x-6{column-gap:calc(var(--spacing) * 6)}
@@ -250,6 +251,7 @@ summary::-webkit-details-marker{display:none}
 .bg-gold\/20{background-color:#facc1533}
 @supports (color:color-mix(in lab, red, red)){.bg-gold\/20{background-color:color-mix(in oklab, var(--color-gold) 20%, transparent)}
 }
+.bg-ink{background-color:var(--color-ink)}
 .bg-line{background-color:var(--color-line)}
 .bg-line\/60{background-color:#b4e8d099}
 @supports (color:color-mix(in lab, red, red)){.bg-line\/60{background-color:color-mix(in oklab, var(--color-line) 60%, transparent)}
@@ -345,6 +347,7 @@ summary::-webkit-details-marker{display:none}
 .text-left{text-align:left}
 .align-middle{vertical-align:middle}
 .font-display{font-family:var(--font-display)}
+.font-sans{font-family:var(--font-sans)}
 .text-2xl{font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height))}
 .text-3xl{font-size:var(--text-3xl);line-height:var(--tw-leading,var(--text-3xl--line-height))}
 .text-base{font-size:var(--text-base);line-height:var(--tw-leading,var(--text-base--line-height))}
@@ -406,6 +409,7 @@ summary::-webkit-details-marker{display:none}
 .uppercase{text-transform:uppercase}
 .italic{font-style:italic}
 .tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, )}
+.line-through{text-decoration-line:line-through}
 .no-underline{text-decoration-line:none}
 .underline{text-decoration-line:underline}
 .underline-offset-4{text-underline-offset:4px}
@@ -938,6 +942,8 @@ to{opacity:1;transform:none}
 .lift,.nilai-pill,.venn-c,.topic-pill,.sdg-target::details-content{transition:none!important}
 .lift:hover,.nilai-pill:hover,.topic-pill:hover{translate:none}
 }
+.stage[data-closed] .stage-name{text-decoration:line-through 1.5px}
+.stage[data-closed] .js-status{color:var(--color-muted)}
 @property --tw-translate-x{syntax:"*";inherits:false;initial-value:0}
 @property --tw-translate-y{syntax:"*";inherits:false;initial-value:0}
 @property --tw-translate-z{syntax:"*";inherits:false;initial-value:0}

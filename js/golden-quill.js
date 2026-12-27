@@ -23,9 +23,9 @@
 		},
 		{
 			id: "early",
-			from: "2026-12-08T00:00:00",
-			badge: "EARLY BIRD DIBUKA SAMPAI 10 JANUARI",
-			countdownLabel: "Early Bird berakhir dalam",
+			from: "2026-12-27T00:00:00",
+			badge: "EARLY BIRD BATCH 2 DIBUKA SAMPAI 10 JANUARI",
+			countdownLabel: "Early Bird Batch 2 berakhir dalam",
 			countdownTo: "2027-01-11T00:00:00"
 		},
 		{
@@ -73,10 +73,19 @@
 	}));
 	const timeline = [
 		{
-			name: "Gelombang 1: Early Bird",
-			tip: "Harga paling hemat: Rp15.000 per karya untuk individu dan Rp20.000 untuk tim. Kuota terbatas, jadi daftar lebih awal lebih aman.",
-			date: "8 Desember 2026 sampai 10 Januari 2027",
+			name: "Early Bird Batch 1",
+			tip: "Kuota Early Bird Batch 1 (Rp15.000 individu, Rp20.000 tim) sudah terpenuhi dan gelombang ini ditutup. Peserta baru mendaftar lewat Early Bird Batch 2.",
+			date: "8 sampai 26 Desember 2026",
 			start: "2026-12-08T00:00:00",
+			end: "2026-12-26T23:59:59",
+			note: "Kuota terpenuhi",
+			closed: true
+		},
+		{
+			name: "Early Bird Batch 2",
+			tip: "Rp20.000 per karya untuk individu dan Rp25.000 untuk tim. Kuota terbatas, jadi daftar lebih awal lebih aman.",
+			date: "27 Desember 2026 sampai 10 Januari 2027",
+			start: "2026-12-27T00:00:00",
 			end: "2027-01-10T23:59:59",
 			note: "Kuota terbatas"
 		},
@@ -130,7 +139,7 @@
 			hours: 1
 		},
 		{
-			title: "Golden Quill 2027: Early Bird berakhir hari ini",
+			title: "Golden Quill 2027: Early Bird Batch 2 berakhir hari ini",
 			start: "2027-01-10T08:00:00",
 			hours: 1
 		},
@@ -158,26 +167,35 @@
 	const waves = [
 		{
 			id: "early",
-			name: "Early Bird",
-			period: "8 Des sampai 10 Jan",
-			individu: 15e3,
-			tim: 2e4
+			name: "Early Bird Batch 2",
+			period: "27 Des sampai 10 Jan",
+			individu: 2e4,
+			tim: 25e3,
+			was: 25e3
 		},
 		{
 			id: "normal",
 			name: "Normal",
 			period: "11 sampai 20 Jan",
 			individu: 25e3,
-			tim: 3e4
+			tim: 3e4,
+			was: 3e4
 		},
 		{
 			id: "last",
 			name: "Last Call dan Extended",
 			period: "21 sampai 30 Jan",
 			individu: 34e3,
-			tim: 39e3
+			tim: 39e3,
+			was: 39e3
 		}
 	];
+	const closedWave = {
+		name: "Early Bird Batch 1",
+		period: "8 sampai 26 Des 2026",
+		individu: 15e3,
+		tim: 2e4
+	};
 	const rubric = [
 		{
 			title: "Ketajaman Analisis dan Urgensi Masalah",
@@ -889,8 +907,8 @@
 				const w = waveNow();
 				if (!w) return { text: "Pendaftaran Golden Quill 2027 sudah ditutup. Pantau pengumuman berikutnya di Instagram @aksa_inovasi." };
 				return {
-					text: `Saat ini kamu berada di gelombang ${w.name}: ${rp$1(w.individu)} per karya untuk individu dan ${rp$1(w.tim)} per karya untuk tim (2 sampai 3 orang). Biaya dihitung per judul karya.${w.id === "early" ? " Kuota Early Bird terbatas, jadi jika penuh lebih awal, harga langsung pindah ke gelombang Normal." : ""} Tidak ada biaya tambahan: pembayaran hanya dilakukan sekali di awal saat mendaftar, dan klaim bonus serta E-Sertifikat (untuk peserta maupun pemenang) 100% gratis.`,
-					list: waves.map((x) => `${x.name} (${x.period}): ${rp$1(x.individu)} individu, ${rp$1(x.tim)} tim`),
+					text: `Saat ini kamu berada di gelombang ${w.name}: ${rp$1(w.individu)} per karya untuk individu dan ${rp$1(w.tim)} per karya untuk tim (2 sampai 3 orang). Biaya dihitung per judul karya.${w.id === "early" ? " Early Bird Batch 1 sudah habis kuotanya dan ditutup. Kuota Early Bird Batch 2 juga terbatas, jadi jika penuh lebih awal, harga langsung pindah ke gelombang Normal." : ""} Tidak ada biaya tambahan: pembayaran hanya dilakukan sekali di awal saat mendaftar, dan klaim bonus serta E-Sertifikat (untuk peserta maupun pemenang) 100% gratis.`,
+					list: [`${closedWave.name} (${closedWave.period}): kuota habis, ditutup`, ...waves.map((x) => `${x.name} (${x.period}): ${rp$1(x.individu)} individu, ${rp$1(x.tim)} tim`)],
 					more: {
 						label: "Lihat semua tarif dan kalkulator",
 						href: "#biaya"
@@ -904,7 +922,7 @@
 			topic: "jadwal",
 			build: () => ({
 				text: "Dua tanggal yang paling perlu kamu catat: naskah dikumpulkan paling lambat 31 Januari 2027 pukul 23.59 WIB, dan pemenang diumumkan pada 6 Februari 2027. Jadwal lengkapnya:",
-				list: timeline.map((s) => `${s.name.replace(/^Gelombang \d: /, "")}: ${s.date}`),
+				list: timeline.map((s) => `${s.name.replace(/^Gelombang \d: /, "")}: ${s.date}${s.closed ? " (kuota habis)" : ""}`),
 				more: {
 					label: "Buka jadwal lengkap",
 					href: "#ringkasan"
@@ -1141,7 +1159,10 @@
 			const status = li.querySelector(".js-status");
 			let state = "upcoming";
 			let text = "";
-			if (now > end) {
+			if (li.hasAttribute("data-closed")) {
+				state = "past";
+				text = "Kuota habis";
+			} else if (now > end) {
 				state = "past";
 				text = "Selesai";
 			} else if (now >= start) {

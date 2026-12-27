@@ -23,9 +23,9 @@
 		},
 		{
 			id: "early",
-			from: "2026-12-08T00:00:00",
-			badge: "EARLY BIRD DIBUKA SAMPAI 10 JANUARI",
-			countdownLabel: "Early Bird berakhir dalam",
+			from: "2026-12-27T00:00:00",
+			badge: "EARLY BIRD BATCH 2 DIBUKA SAMPAI 10 JANUARI",
+			countdownLabel: "Early Bird Batch 2 berakhir dalam",
 			countdownTo: "2027-01-11T00:00:00"
 		},
 		{
@@ -73,10 +73,19 @@
 	}));
 	const timeline = [
 		{
-			name: "Gelombang 1: Early Bird",
-			tip: "Harga paling hemat: Rp15.000 per karya untuk individu dan Rp20.000 untuk tim. Kuota terbatas, jadi daftar lebih awal lebih aman.",
-			date: "8 Desember 2026 sampai 10 Januari 2027",
+			name: "Early Bird Batch 1",
+			tip: "Kuota Early Bird Batch 1 (Rp15.000 individu, Rp20.000 tim) sudah terpenuhi dan gelombang ini ditutup. Peserta baru mendaftar lewat Early Bird Batch 2.",
+			date: "8 sampai 26 Desember 2026",
 			start: "2026-12-08T00:00:00",
+			end: "2026-12-26T23:59:59",
+			note: "Kuota terpenuhi",
+			closed: true
+		},
+		{
+			name: "Early Bird Batch 2",
+			tip: "Rp20.000 per karya untuk individu dan Rp25.000 untuk tim. Kuota terbatas, jadi daftar lebih awal lebih aman.",
+			date: "27 Desember 2026 sampai 10 Januari 2027",
+			start: "2026-12-27T00:00:00",
 			end: "2027-01-10T23:59:59",
 			note: "Kuota terbatas"
 		},
@@ -126,24 +135,27 @@
 	const waves = [
 		{
 			id: "early",
-			name: "Early Bird",
-			period: "8 Des sampai 10 Jan",
-			individu: 15e3,
-			tim: 2e4
+			name: "Early Bird Batch 2",
+			period: "27 Des sampai 10 Jan",
+			individu: 2e4,
+			tim: 25e3,
+			was: 25e3
 		},
 		{
 			id: "normal",
 			name: "Normal",
 			period: "11 sampai 20 Jan",
 			individu: 25e3,
-			tim: 3e4
+			tim: 3e4,
+			was: 3e4
 		},
 		{
 			id: "last",
 			name: "Last Call dan Extended",
 			period: "21 sampai 30 Jan",
 			individu: 34e3,
-			tim: 39e3
+			tim: 39e3,
+			was: 39e3
 		}
 	];
 	const trust = {
