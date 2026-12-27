@@ -112,7 +112,7 @@ export const homeFaqs = [
   },
   {
     q: 'Apakah program kompetisi Aksa Inovasi berbayar?',
-    a: 'Ya, ada biaya pendaftaran per karya yang dipakai untuk operasional penyelenggaraan. Untuk Golden Quill 2027, biayanya mulai Rp15.000 untuk individu. Rincian lengkapnya ada di halaman lomba.',
+    a: 'Ya, ada biaya pendaftaran per karya yang dipakai untuk operasional penyelenggaraan. Untuk Golden Quill 2027, biayanya mulai Rp20.000 untuk individu. Rincian lengkapnya ada di halaman lomba.',
   },
   {
     q: 'Di mana pengumuman pemenang dipublikasikan?',

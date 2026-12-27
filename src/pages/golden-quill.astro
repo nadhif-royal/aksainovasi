@@ -22,14 +22,14 @@ import sdgsCanvas from '../assets/brand/sdgs-canvas.webp';
 import sdgsEssay from '../assets/brand/sdgs-essay.webp';
 import qrGuidebook from '../assets/qrcode-guidebook.png';
 import qrDaftar from '../assets/qrcode-pendaftaran.png';
-import { gq, phases, timeline, waves, topics, rubric, checklist, awards, benefits, steps, faqs, posters, eligibility, rules, topicChips } from '../data/golden-quill';
+import { gq, phases, timeline, waves, closedWave, topics, rubric, checklist, awards, benefits, steps, faqs, posters, eligibility, rules, topicChips } from '../data/golden-quill';
 import { impact, programs } from '../data/aksa';
 import { links, site } from '../data/site';
 
 const rp = (n: number) => 'Rp' + n.toLocaleString('id-ID');
 const title = 'GOLDEN QUILL 2027';
 const description =
-  'Lomba esai nasional 100% daring untuk siswa SMA/SMK/MA, mahasiswa D3/D4/S1, dan pemuda 15 sampai 27 tahun. Tanpa presentasi, mulai Rp15.000. Deadline 31 Januari 2027.';
+  'Lomba esai nasional 100% daring untuk siswa SMA/SMK/MA, mahasiswa D3/D4/S1, dan pemuda 15 sampai 27 tahun. Tanpa presentasi, mulai Rp20.000. Deadline 31 Januari 2027.';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -118,6 +118,10 @@ const pad = 'py-14 sm:py-20';
               <span class="font-display text-[28px] font-bold leading-tight text-gold-deep">{gq.benefitValue}</span>
             </div>
           </div>
+
+          <p class="reveal max-w-[560px] rounded-lg border border-gold bg-champagne px-4 py-3 text-sm text-ink" style="--d:220ms" data-ph="early">
+            <strong class="text-gold-deep">Early Bird Batch 1 kuota habis.</strong> Sekarang Batch 2 dibuka sampai 10 Januari 2027: {rp(waves[0].individu)} individu, {rp(waves[0].tim)} tim, per karya.
+          </p>
 
           <div class="reveal flex flex-wrap items-center gap-4" style="--d:260ms">
             <PhaseCta part="primary" />
@@ -232,12 +236,12 @@ const pad = 'py-14 sm:py-20';
         <ol class="flex flex-col gap-2.5">
           {
             timeline.map((s, n) => (
-              <li class="stage reveal" style={`--d:${n * 40}ms`} data-start={s.start} data-end={s.end} data-state="upcoming">
+              <li class="stage reveal" style={`--d:${n * 40}ms`} data-start={s.start} data-end={s.end} data-state="upcoming" data-closed={s.closed ? '' : undefined}>
                 <button type="button" class="stage-btn" aria-expanded="false" aria-controls={`stage-more-${n}`}>
                   <span class="stage-dot" aria-hidden="true"></span>
                   <span class="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-4 gap-y-1">
                     <span class="flex flex-col">
-                      <span class="font-semibold text-ink">{s.name}</span>
+                      <span class="stage-name font-semibold text-ink">{s.name}</span>
                       <span class="text-sm text-muted">{s.date}{s.note ? `, ${s.note.toLowerCase()}` : ''}</span>
                     </span>
                     <span class="js-status text-xs font-bold text-gold-deep"></span>
@@ -346,6 +350,12 @@ const pad = 'py-14 sm:py-20';
       <div class="mx-auto flex w-full max-w-[920px] flex-col gap-8 px-4 sm:px-6">
         <SectionHead title="Satu Karya, Satu Biaya Jelas" lead="Biaya dihitung per judul karya. Pendaftar individu lebih hemat Rp5.000 di setiap gelombang." />
 
+        <div class="reveal flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-line bg-canvas px-4 py-3 text-sm" data-ph="pre early normal">
+          <span class="rounded-md bg-ink px-2 py-0.5 text-xs font-bold tracking-wide text-white">KUOTA HABIS</span>
+          <span class="font-semibold text-muted line-through">{closedWave.name} ({closedWave.period})</span>
+          <span class="text-muted line-through">{rp(closedWave.individu)} individu, {rp(closedWave.tim)} tim</span>
+        </div>
+
         <div class="reveal overflow-x-auto rounded-xl border border-line">
           <table class="w-full border-collapse text-center sm:min-w-[560px]">
             <caption class="sr-only">Biaya pendaftaran per karya menurut gelombang</caption>
@@ -365,7 +375,7 @@ const pad = 'py-14 sm:py-20';
             <tbody>
               <tr>
                 <th scope="row" class="border-b border-line p-2.5 text-left text-[15px] font-semibold text-ink sm:p-4 sm:text-base">Individu<span class="block text-xs font-normal text-muted">1 orang</span></th>
-                {waves.map((w) => <td data-wave={w.id} class="wave-cell border-b border-line px-1 py-4 font-display text-[17px] font-bold text-ink sm:px-2 sm:py-5 sm:text-2xl">{rp(w.individu)}</td>)}
+                {waves.map((w) => <td data-wave={w.id} class="wave-cell border-b border-line px-1 py-4 font-display text-[17px] font-bold text-ink sm:px-2 sm:py-5 sm:text-2xl">{w.was && <span class="block font-sans text-xs font-normal text-muted line-through sm:text-[13px]">{rp(w.was)}</span>}{rp(w.individu)}</td>)}
               </tr>
               <tr>
                 <th scope="row" class="p-2.5 text-left text-[15px] font-semibold text-ink sm:p-4 sm:text-base">Tim<span class="block text-xs font-normal text-muted">2 sampai 3 orang</span></th>
@@ -411,15 +421,15 @@ const pad = 'py-14 sm:py-20';
               </div>
             </fieldset>
             <div class="rounded-lg bg-champagne p-4" aria-live="polite">
-              <p class="font-display text-[32px] font-bold leading-none text-ink tabular-nums" id="calc-total">Rp15.000</p>
-              <p class="mt-1.5 text-[13px] text-muted" id="calc-detail">1 karya x Rp15.000, gelombang Early Bird</p>
+              <p class="font-display text-[32px] font-bold leading-none text-ink tabular-nums" id="calc-total">Rp20.000</p>
+              <p class="mt-1.5 text-[13px] text-muted" id="calc-detail">1 karya x Rp20.000, gelombang Early Bird Batch 2</p>
             </div>
           </div>
 
           <div class="flex flex-col gap-4">
             <div class="rounded-xl border border-gold bg-champagne p-5 text-center font-semibold text-ink">Setiap pendaftaran valid mendapat benefit senilai {gq.benefitValue} untuk peserta.</div>
             <ul class="flex list-disc flex-col gap-2 pl-5 text-sm text-muted marker:text-gold-deep">
-              <li>Kuota Early Bird terbatas. Jika penuh lebih awal, tarif langsung naik ke gelombang berikutnya dan diumumkan di Instagram penyelenggara.</li>
+              <li>Kuota Early Bird Batch 1 sudah habis dan ditutup per 26 Desember 2026. Kuota Early Bird Batch 2 juga terbatas: jika penuh lebih awal, tarif langsung naik ke gelombang berikutnya dan diumumkan di Instagram penyelenggara.</li>
               <li>Pembayaran lewat QRIS. Kode QRIS ada di guidebook Bab 8 dan formulir pendaftaran; unggah bukti bayar di formulir, tanpa konfirmasi manual ke WhatsApp.</li>
               <li>Biaya yang sudah dibayar tidak dapat dikembalikan, kecuali terjadi force majeure.</li>
             </ul>

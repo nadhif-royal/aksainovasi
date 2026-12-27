@@ -1925,3 +1925,12 @@ html[data-menu='open'] #quill {
   .lift, .nilai-pill, .venn-c, .topic-pill, .sdg-target::details-content { transition: none !important; }
   .lift:hover, .nilai-pill:hover, .topic-pill:hover { translate: none; }
 }
+
+/* Gelombang yang kuotanya sudah habis */
+.stage[data-closed] .stage-name {
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+.stage[data-closed] .js-status {
+  color: var(--color-muted);
+}

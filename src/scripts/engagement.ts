@@ -1,6 +1,6 @@
 // Fitur keterlibatan Golden Quill: kartu Story, asisten Quill, dan kartu balik kepercayaan.
 // Semua berjalan di peramban tanpa pustaka tambahan dan tanpa mengirim data ke server.
-import { at, rubric, gq, steps, timeline, eligibility, rules, checklist, waves } from '../data/golden-quill';
+import { at, rubric, gq, steps, timeline, eligibility, rules, checklist, waves, closedWave } from '../data/golden-quill';
 import { waLink } from '../data/site';
 import { copyText, toast } from './toast';
 import { initQuill, rp, waveNow, type AnswerSet } from './quill';
@@ -410,8 +410,8 @@ if (document.querySelector('#quill')) {
         const w = waveNow();
         if (!w) return { text: 'Pendaftaran Golden Quill 2027 sudah ditutup. Pantau pengumuman berikutnya di Instagram @aksa_inovasi.' };
         return {
-          text: `Saat ini kamu berada di gelombang ${w.name}: ${rp(w.individu)} per karya untuk individu dan ${rp(w.tim)} per karya untuk tim (2 sampai 3 orang). Biaya dihitung per judul karya.${w.id === 'early' ? ' Kuota Early Bird terbatas, jadi jika penuh lebih awal, harga langsung pindah ke gelombang Normal.' : ''} Tidak ada biaya tambahan: pembayaran hanya dilakukan sekali di awal saat mendaftar, dan klaim bonus serta E-Sertifikat (untuk peserta maupun pemenang) 100% gratis.`,
-          list: waves.map((x) => `${x.name} (${x.period}): ${rp(x.individu)} individu, ${rp(x.tim)} tim`),
+          text: `Saat ini kamu berada di gelombang ${w.name}: ${rp(w.individu)} per karya untuk individu dan ${rp(w.tim)} per karya untuk tim (2 sampai 3 orang). Biaya dihitung per judul karya.${w.id === 'early' ? ' Early Bird Batch 1 sudah habis kuotanya dan ditutup. Kuota Early Bird Batch 2 juga terbatas, jadi jika penuh lebih awal, harga langsung pindah ke gelombang Normal.' : ''} Tidak ada biaya tambahan: pembayaran hanya dilakukan sekali di awal saat mendaftar, dan klaim bonus serta E-Sertifikat (untuk peserta maupun pemenang) 100% gratis.`,
+          list: [`${closedWave.name} (${closedWave.period}): kuota habis, ditutup`, ...waves.map((x) => `${x.name} (${x.period}): ${rp(x.individu)} individu, ${rp(x.tim)} tim`)],
           more: { label: 'Lihat semua tarif dan kalkulator', href: '#biaya' },
         };
       },
@@ -422,7 +422,7 @@ if (document.querySelector('#quill')) {
       topic: 'jadwal',
       build: () => ({
         text: 'Dua tanggal yang paling perlu kamu catat: naskah dikumpulkan paling lambat 31 Januari 2027 pukul 23.59 WIB, dan pemenang diumumkan pada 6 Februari 2027. Jadwal lengkapnya:',
-        list: timeline.map((s) => `${s.name.replace(/^Gelombang \d: /, '')}: ${s.date}`),
+        list: timeline.map((s) => `${s.name.replace(/^Gelombang \d: /, '')}: ${s.date}${s.closed ? ' (kuota habis)' : ''}`),
         more: { label: 'Buka jadwal lengkap', href: '#ringkasan' },
       }),
     },

@@ -48,7 +48,10 @@ function tickTimeline() {
     const status = li.querySelector<HTMLElement>('.js-status');
     let state = 'upcoming';
     let text = '';
-    if (now > end) {
+    if (li.hasAttribute('data-closed')) {
+      state = 'past';
+      text = 'Kuota habis';
+    } else if (now > end) {
       state = 'past';
       text = 'Selesai';
     } else if (now >= start) {

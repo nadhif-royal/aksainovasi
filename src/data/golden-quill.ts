@@ -1,4 +1,4 @@
-// Data Golden Quill 2027. Sumber: Guidebook versi 5 Desember 2026 (23.14 WIB).
+// Data Golden Quill 2027. Sumber: Guidebook terbaru (Early Bird Batch 1 ditutup 26 Des 2026, Batch 2 dibuka 27 Des 2026).
 // Semua tanggal memakai zona WIB (+07:00).
 
 export const WIB = '+07:00';
@@ -28,7 +28,7 @@ export interface Phase {
 
 export const phases: Phase[] = [
   { id: 'pre', from: '1970-01-01T00:00:00', badge: 'PENDAFTARAN DIBUKA 8 DESEMBER 2026', countdownLabel: 'Pendaftaran dibuka dalam', countdownTo: '2026-12-08T00:00:00' },
-  { id: 'early', from: '2026-12-08T00:00:00', badge: 'EARLY BIRD DIBUKA SAMPAI 10 JANUARI', countdownLabel: 'Early Bird berakhir dalam', countdownTo: '2027-01-11T00:00:00' },
+  { id: 'early', from: '2026-12-27T00:00:00', badge: 'EARLY BIRD BATCH 2 DIBUKA SAMPAI 10 JANUARI', countdownLabel: 'Early Bird Batch 2 berakhir dalam', countdownTo: '2027-01-11T00:00:00' },
   { id: 'normal', from: '2027-01-11T00:00:00', badge: 'HARGA NORMAL SAMPAI 20 JANUARI', countdownLabel: 'Harga Normal berakhir dalam', countdownTo: '2027-01-21T00:00:00' },
   { id: 'last', from: '2027-01-21T00:00:00', badge: 'LAST CALL, PENDAFTARAN TUTUP 30 JANUARI', countdownLabel: 'Pendaftaran ditutup dalam', countdownTo: '2027-01-31T00:00:00' },
   { id: 'upload', from: '2027-01-31T00:00:00', badge: 'PENDAFTARAN DITUTUP, UNGGAH NASKAH HARI INI', countdownLabel: 'Batas unggah naskah dalam', countdownTo: '2027-02-01T00:00:00' },
@@ -53,10 +53,12 @@ export interface Stage {
   end: string;
   note?: string;
   tip?: string;
+  closed?: boolean;
 }
 
 export const timeline: Stage[] = [
-  { name: 'Gelombang 1: Early Bird', tip: 'Harga paling hemat: Rp15.000 per karya untuk individu dan Rp20.000 untuk tim. Kuota terbatas, jadi daftar lebih awal lebih aman.', date: '8 Desember 2026 sampai 10 Januari 2027', start: '2026-12-08T00:00:00', end: '2027-01-10T23:59:59', note: 'Kuota terbatas' },
+  { name: 'Early Bird Batch 1', tip: 'Kuota Early Bird Batch 1 (Rp15.000 individu, Rp20.000 tim) sudah terpenuhi dan gelombang ini ditutup. Peserta baru mendaftar lewat Early Bird Batch 2.', date: '8 sampai 26 Desember 2026', start: '2026-12-08T00:00:00', end: '2026-12-26T23:59:59', note: 'Kuota terpenuhi', closed: true },
+  { name: 'Early Bird Batch 2', tip: 'Rp20.000 per karya untuk individu dan Rp25.000 untuk tim. Kuota terbatas, jadi daftar lebih awal lebih aman.', date: '27 Desember 2026 sampai 10 Januari 2027', start: '2026-12-27T00:00:00', end: '2027-01-10T23:59:59', note: 'Kuota terbatas' },
   { name: 'Gelombang 2: Normal Price', tip: 'Rp25.000 per karya untuk individu dan Rp30.000 untuk tim.', date: '11 sampai 20 Januari 2027', start: '2027-01-11T00:00:00', end: '2027-01-20T23:59:59' },
   { name: 'Gelombang 3: Last Call', tip: 'Rp34.000 per karya untuk individu dan Rp39.000 untuk tim. Siapkan bukti bayar sebelum mengisi formulir.', date: '21 sampai 26 Januari 2027', start: '2027-01-21T00:00:00', end: '2027-01-26T23:59:59' },
   { name: 'Gelombang Extended', tip: 'Kesempatan terakhir mendaftar dengan biaya Last Call. Pastikan naskahmu sudah hampir rampung.', date: '27 sampai 30 Januari 2027', start: '2027-01-27T00:00:00', end: '2027-01-30T23:59:59' },
@@ -68,7 +70,7 @@ export const timeline: Stage[] = [
 // Acara untuk file kalender (.ics) pada tombol Simpan Tanggal.
 export const calendarEvents = [
   { title: 'Golden Quill 2027: pendaftaran dibuka', start: '2026-12-08T08:00:00', hours: 1 },
-  { title: 'Golden Quill 2027: Early Bird berakhir hari ini', start: '2027-01-10T08:00:00', hours: 1 },
+  { title: 'Golden Quill 2027: Early Bird Batch 2 berakhir hari ini', start: '2027-01-10T08:00:00', hours: 1 },
   { title: 'Golden Quill 2027: harga Normal berakhir hari ini', start: '2027-01-20T08:00:00', hours: 1 },
   { title: 'Golden Quill 2027: pendaftaran ditutup hari ini', start: '2027-01-30T08:00:00', hours: 1 },
   { title: 'Golden Quill 2027: batas unggah naskah 23.59 WIB', start: '2027-01-31T20:00:00', hours: 4 },
@@ -77,11 +79,14 @@ export const calendarEvents = [
 
 // ---------- Biaya ----------
 export type WaveId = 'early' | 'normal' | 'last';
-export const waves: { id: WaveId; name: string; period: string; individu: number; tim: number }[] = [
-  { id: 'early', name: 'Early Bird', period: '8 Des sampai 10 Jan', individu: 15000, tim: 20000 },
-  { id: 'normal', name: 'Normal', period: '11 sampai 20 Jan', individu: 25000, tim: 30000 },
-  { id: 'last', name: 'Last Call dan Extended', period: '21 sampai 30 Jan', individu: 34000, tim: 39000 },
+export const waves: { id: WaveId; name: string; period: string; individu: number; tim: number; was?: number }[] = [
+  { id: 'early', name: 'Early Bird Batch 2', period: '27 Des sampai 10 Jan', individu: 20000, tim: 25000, was: 25000 },
+  { id: 'normal', name: 'Normal', period: '11 sampai 20 Jan', individu: 25000, tim: 30000, was: 30000 },
+  { id: 'last', name: 'Last Call dan Extended', period: '21 sampai 30 Jan', individu: 34000, tim: 39000, was: 39000 },
 ];
+
+// Gelombang yang sudah ditutup (kuota terpenuhi), hanya untuk keterangan.
+export const closedWave = { name: 'Early Bird Batch 1', period: '8 sampai 26 Des 2026', individu: 15000, tim: 20000 };
 
 // ---------- Sub-tema ----------
 export interface Topic { no: string; name: string; majors: string; focus: string; best: boolean }
@@ -177,7 +182,7 @@ export const posters = [
     no: '01',
     title: 'Poster Utama',
     text: 'Syarat, tema, biaya, hadiah, QR guidebook dan pendaftaran, serta linimasa dalam satu lembar.',
-    alt: 'Poster utama Golden Quill 2027: syarat dan ketentuan, tema utama, biaya pendaftaran mulai Rp15.000, benefit dan hadiah, kode QR guidebook dan pendaftaran, serta linimasa kegiatan.',
+    alt: 'Poster utama Golden Quill 2027: syarat dan ketentuan, tema utama, biaya pendaftaran (versi Early Bird Batch 1, kuota sudah habis; tarif terbaru ada di tab Biaya dan Daftar), benefit dan hadiah, kode QR guidebook dan pendaftaran, serta linimasa kegiatan.',
     file: 'poster-golden-quill-2027-slide-1.webp',
   },
   {
@@ -192,8 +197,8 @@ export const posters = [
     id: 'daftar',
     no: '03',
     title: 'Scan dan Daftar',
-    text: 'Kode QR guidebook dan formulir pendaftaran, tautan template esai, serta batas Early Bird.',
-    alt: 'Poster Golden Quill 2027 slide 3: pindai kode QR untuk guidebook dan formulir pendaftaran, tautan template esai, dan batas waktu Early Bird.',
+    text: 'Kode QR guidebook dan formulir pendaftaran, tautan template esai, serta batas waktu pendaftaran.',
+    alt: 'Poster Golden Quill 2027 slide 3: pindai kode QR untuk guidebook dan formulir pendaftaran, tautan template esai, dan batas waktu pendaftaran.',
     file: 'poster-golden-quill-2027-slide-3.webp',
   },
 ];
