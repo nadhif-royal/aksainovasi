@@ -133,6 +133,7 @@ export const collabSection = {
       status: 'Akan berlangsung',
       tone: 'gold',
       title: 'StudiLanjut Fest 3.0',
+      image: 'slf3',
       role: 'Media Partner resmi, kerja sama tertuang dalam MoU',
       meta: 'Sabtu, 23 Januari 2027, Selah Hall Bandung',
       text: 'Festival persiapan studi dari StudiLanjut Indonesia untuk pelajar SMP, SMA/SMK, mahasiswa aktif, dan gap year student, dengan kuota terbatas. Aksa Inovasi Indonesia membantu publikasinya lewat Instagram dan jaringan komunitas kami.',

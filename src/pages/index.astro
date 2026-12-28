@@ -13,6 +13,7 @@ import sdgsCanvas from '../assets/brand/sdgs-canvas.webp';
 import sdgsEssay from '../assets/brand/sdgs-essay.webp';
 import emblem from '../assets/brand/gq-emblem.webp';
 import { gq, phases } from '../data/golden-quill';
+import slf3Title from '../assets/brand/slf3-title.webp';
 import Testimonials from '../components/Testimonials.astro';
 import { impact, programs, reasons, audiences, vision, collabSection, valueSection, journey, ikuBox, homeFaqs } from '../data/aksa';
 import { links, site, waLink } from '../data/site';
@@ -348,6 +349,9 @@ const collab = waLink('Halo Aksa Inovasi Indonesia, kami ingin mengajukan kolabo
           {
             collabSection.items.map((c, n) => (
               <li class="card lift reveal flex flex-col gap-3 p-6" style={`--d:${n * 70}ms`}>
+                {'image' in c && c.image === 'slf3' && (
+                  <Image src={slf3Title} alt="Judul poster StudiLanjut Festival 3.0, festival persiapan studi terseru di Indonesia" widths={[480, 720]} sizes="(min-width: 768px) 360px, 90vw" loading="lazy" class="aspect-[1648/788] w-full rounded-xl border border-line object-cover" />
+                )}
                 <span class={`w-fit rounded-full px-3 py-1 text-xs font-bold ${c.tone === 'gold' ? 'bg-champagne text-gold-deep' : c.tone === 'mint' ? 'bg-mint-soft text-deepest' : 'bg-canvas text-muted'}`}>{c.status}</span>
                 <h3 class="font-display text-xl font-bold text-ink">{c.title}</h3>
                 <p class="text-sm font-semibold text-deep">{c.role}</p>
