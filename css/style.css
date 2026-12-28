@@ -105,6 +105,7 @@ summary::-webkit-details-marker{display:none}
 .hidden{display:none}
 .inline-block{display:inline-block}
 .inline-flex{display:inline-flex}
+.aspect-\[1648\/788\]{aspect-ratio:1648/788}
 .h-1\.5{height:calc(var(--spacing) * 1.5)}
 .h-2\.5{height:calc(var(--spacing) * 2.5)}
 .h-6{height:calc(var(--spacing) * 6)}
@@ -289,6 +290,7 @@ summary::-webkit-details-marker{display:none}
 .to-gold{--tw-gradient-to:var(--color-gold);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}
 .to-mint{--tw-gradient-to:var(--color-mint);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}
 .object-contain{object-fit:contain}
+.object-cover{object-fit:cover}
 .p-1{padding:var(--spacing)}
 .p-1\.5{padding:calc(var(--spacing) * 1.5)}
 .p-2{padding:calc(var(--spacing) * 2)}
