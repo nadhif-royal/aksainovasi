@@ -49,7 +49,7 @@ const og = new URL(ogImage, site.url).toString();
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {jsonLd && <script type="application/ld+json" id="ld-main" set:html={JSON.stringify(jsonLd)} />}
 
     <!-- Tentukan fase pendaftaran sebelum halaman digambar agar tidak berkedip.
          Uji tampilan fase lain lewat ?fase=early, normal, last, upload, judging, done. -->

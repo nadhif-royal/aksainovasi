@@ -207,3 +207,35 @@ setInterval(() => {
   tickCountdown();
 }, 1000);
 setInterval(tickTimeline, 60_000);
+
+// ---------- Data terstruktur: harga Offer mengikuti gelombang aktif ----------
+// HTML statis memuat harga gelombang saat build. Skrip ini menyelaraskannya dengan tanggal sebenarnya
+// agar Google (yang merender JavaScript) tidak membaca harga gelombang yang sudah lewat.
+(function syncOfferJsonLd() {
+  const el = document.getElementById('ld-main');
+  if (!el || forced) return;
+  try {
+    const data = JSON.parse(el.textContent || '{}');
+    if (data['@type'] !== 'Event' || !data.offers) return;
+    const span: Record<string, [string, string]> = {
+      early: ['2026-12-27', '2027-01-10'],
+      normal: ['2027-01-11', '2027-01-20'],
+      last: ['2027-01-21', '2027-01-30'],
+    };
+    const phase = currentPhase();
+    const id = phase === 'pre' ? 'early' : phase;
+    const w = waves.find((x) => x.id === id);
+    if (w && span[id]) {
+      data.offers.price = String(w.individu);
+      data.offers.validFrom = span[id][0] + 'T00:00:00+07:00';
+      data.offers.priceValidUntil = span[id][1];
+      data.offers.availability = 'https://schema.org/InStock';
+    } else {
+      delete data.offers.priceValidUntil;
+      data.offers.availability = 'https://schema.org/SoldOut';
+    }
+    el.textContent = JSON.stringify(data);
+  } catch {
+    /* biarkan data statis */
+  }
+})();
