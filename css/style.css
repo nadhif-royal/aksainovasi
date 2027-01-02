@@ -180,6 +180,7 @@ summary::-webkit-details-marker{display:none}
 .grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid-cols-\[minmax\(0\,1fr\)\]{grid-template-columns:minmax(0,1fr)}
 .flex-col{flex-direction:column}
 .flex-wrap{flex-wrap:wrap}
 .place-items-center{place-items:center}
@@ -979,6 +980,8 @@ to{opacity:1;transform:none}
 .tm-dot[aria-current=true] span{background:var(--color-forest);width:28px}
 .tm-dot:focus-visible{outline:3px solid var(--color-yolk-deep);outline-offset:1px;border-radius:99px}
 @media (prefers-reduced-motion:reduce){.tm-page,.tm-page.is-on,.tm-page .tm-card,.tm-page.is-out .tm-card{transition:none!important;transform:none!important}
+}
+@media (width<=359px){.contact-item{white-space:normal;overflow-wrap:anywhere}
 }
 @property --tw-translate-x{syntax:"*";inherits:false;initial-value:0}
 @property --tw-translate-y{syntax:"*";inherits:false;initial-value:0}
