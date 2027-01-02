@@ -12,7 +12,7 @@ import pusbisnasLogo from '../assets/brand/pusbisnas.webp';
 import sdgsCanvas from '../assets/brand/sdgs-canvas.webp';
 import sdgsEssay from '../assets/brand/sdgs-essay.webp';
 import emblem from '../assets/brand/gq-emblem.webp';
-import { gq, phases } from '../data/golden-quill';
+import { gq, phases, proof } from '../data/golden-quill';
 import slf3Title from '../assets/brand/slf3-title.webp';
 import Testimonials from '../components/Testimonials.astro';
 import { impact, programs, reasons, audiences, vision, collabSection, valueSection, journey, ikuBox, homeFaqs } from '../data/aksa';
@@ -100,6 +100,7 @@ const collab = waLink('Halo Aksa Inovasi Indonesia, kami ingin mengajukan kolabo
             </div>
           </div>
           <p class="relative text-sm text-cream">{gq.prizeLabel} dan benefit senilai {gq.benefitValue} untuk peserta. Mulai Rp20.000 per karya untuk individu.</p>
+          <p class="relative text-sm font-semibold text-gold">{proof.short}. Data per {proof.asOf}.</p>
           <span class="relative inline-flex items-center gap-2 text-sm font-semibold text-gold">
             Lihat detail lomba
             <svg class="transition-transform duration-200 group-hover:translate-x-1.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>

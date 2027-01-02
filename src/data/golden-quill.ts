@@ -274,3 +274,12 @@ export const slfDeal = {
   cta: { label: 'Daftar Pakai Referral Aksa Inovasi', href: 'https://bit.ly/studilanjutfestbandung', helper: 'Wajib tulis "Aksa Inovasi Indonesia" di kolom Asal Instansi (Jalur Individu)' },
   post: { label: 'Lihat Postingan IG Kolaborasi', href: 'https://www.instagram.com/p/DhX3ewOI5vL/?fqnt=Nmg4ZDN3MmxwMzVt' },
 };
+
+// Bukti partisipasi Golden Quill 2027. Angka dari data pendaftaran panitia; perbarui tanggal dan angka bersamaan.
+export const proof = {
+  participants: '1.200+',
+  institutions: '370+',
+  asOf: '2 Januari 2027',
+  line: 'peserta terdaftar dari 370+ sekolah dan perguruan tinggi di seluruh Indonesia, termasuk mahasiswa internasional yang berkuliah di Indonesia',
+  short: '1.200+ peserta terdaftar dari 370+ instansi se-Indonesia, termasuk mahasiswa internasional yang berkuliah di Indonesia',
+};

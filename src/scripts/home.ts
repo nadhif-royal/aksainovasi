@@ -1,6 +1,6 @@
 // Asisten "Tanya Aksa" di beranda. Berbasis aturan, bukan LLM.
 // Semua angka dan tautan diambil dari data situs agar selalu sama dengan halaman.
-import { gq, timeline } from '../data/golden-quill';
+import { gq, timeline, proof } from '../data/golden-quill';
 import { impact, programs, reasons } from '../data/aksa';
 import { site, waLink } from '../data/site';
 import { trust } from '../data/golden-quill';
@@ -131,6 +131,7 @@ const ANSWERS: AnswerSet = {
           w
             ? `Biaya sekarang (gelombang ${w.name}): ${rp(w.individu)} per karya untuk individu, ${rp(w.tim)} untuk tim`
             : 'Pendaftaran sudah ditutup, pantau pengumuman di Instagram',
+          `Partisipasi: ${proof.short} (data per ${proof.asOf})`,
           `Apresiasi: total hadiah jutaan rupiah dan benefit digital senilai ${gq.benefitValue} (bukan uang tunai)`,
           `Naskah paling lambat ${timelineLine(/pengumpulan/i) || '31 Januari 2027'}, penjurian 1 sampai 5 Februari 2027, pengumuman pemenang 6 Februari 2027`,
         ],

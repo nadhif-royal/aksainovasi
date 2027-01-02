@@ -1,6 +1,6 @@
 // Fitur keterlibatan Golden Quill: kartu Story, asisten Quill, dan kartu balik kepercayaan.
 // Semua berjalan di peramban tanpa pustaka tambahan dan tanpa mengirim data ke server.
-import { at, rubric, gq, steps, timeline, eligibility, rules, checklist, waves, closedWave, slfDeal } from '../data/golden-quill';
+import { at, rubric, gq, steps, timeline, eligibility, rules, checklist, waves, closedWave, slfDeal, proof } from '../data/golden-quill';
 import { waLink } from '../data/site';
 import { copyText, toast } from './toast';
 import { initQuill, rp, waveNow, type AnswerSet } from './quill';
@@ -476,7 +476,7 @@ if (document.querySelector('#quill')) {
       question: 'Siapa saja yang boleh mengikuti Golden Quill 2027?',
       topic: 'syarat peserta',
       build: () => ({
-        text: 'Golden Quill 2027 terbuka untuk tiga kelompok, baik secara individu (1 orang) maupun tim (2 sampai 3 orang), dan tim boleh lintas jurusan maupun lintas kampus.',
+        text: `Golden Quill 2027 terbuka untuk tiga kelompok, baik secara individu (1 orang) maupun tim (2 sampai 3 orang), dan tim boleh lintas jurusan maupun lintas kampus. Sampai ${proof.asOf} sudah ada ${proof.short}.`,
         list: [...eligibility.map((e) => `${e.title}: ${e.text}`), ...rules.slice(1, 4)],
         more: { label: 'Lihat ringkasan syarat', href: '#ringkasan' },
       }),
