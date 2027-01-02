@@ -248,3 +248,29 @@ export const trust = {
 
 // ---------- Kartu Story peserta ----------
 export const storyCategories = ['SMA/SMK/MA', 'Mahasiswa', 'Umum'] as const;
+
+// Community Exclusive Deal dari Media Partner. Harga dan syarat berasal dari informasi mitra, pastikan selalu sinkron dengan formulir resmi StudiLanjut.
+export const slfDeal = {
+  badge: 'MEDIA PARTNER EXCLUSIVE DEAL',
+  title: 'Diskon Eksklusif Studilanjut Fest 3.0 Bandung',
+  normal: 'Rp120.000',
+  special: 'Rp80.000',
+  save: 'Hemat Rp40.000',
+  schedule: 'Sabtu, 23 Januari 2027 | 09.00-16.00 WIB | Selah Hall, Kota Bandung',
+  audience: 'Pelajar SMP, SMA/SMK/sederajat, mahasiswa aktif, dan gap year student se-Indonesia',
+  perks: [
+    'Insight persiapan kuliah dan beasiswa',
+    'Inspiring Sharing Session dan Focus Group Discussion (FGD)',
+    'Networking pelajar dan mahasiswa se-Indonesia',
+    'Konsumsi dan merchandise delegasi',
+    'National Certificate',
+  ],
+  steps: [
+    'Daftar melalui tautan pendaftaran di bawah dan pilih jalur pendaftaran Individu.',
+    'Wajib isi "Aksa Inovasi Indonesia" pada kolom Asal Instansi sebagai referral Media Partner.',
+    'Bayar Rp80.000 sesuai instruksi pembayaran resmi StudiLanjut di formulir. Pembayaran bersifat non-refundable.',
+  ],
+  quota: 'Kuota khusus Media Partner terbatas dan diprioritaskan berdasarkan urutan pembayaran (first come, first served). Jika kuota terpenuhi, harga spesial Rp80.000 langsung ditutup.',
+  cta: { label: 'Daftar Pakai Referral Aksa Inovasi', href: 'https://bit.ly/studilanjutfestbandung', helper: 'Wajib tulis "Aksa Inovasi Indonesia" di kolom Asal Instansi (Jalur Individu)' },
+  post: { label: 'Lihat Postingan IG Kolaborasi', href: 'https://www.instagram.com/p/DhX3ewOI5vL/?fqnt=Nmg4ZDN3MmxwMzVt' },
+};

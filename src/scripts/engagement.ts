@@ -1,6 +1,6 @@
 // Fitur keterlibatan Golden Quill: kartu Story, asisten Quill, dan kartu balik kepercayaan.
 // Semua berjalan di peramban tanpa pustaka tambahan dan tanpa mengirim data ke server.
-import { at, rubric, gq, steps, timeline, eligibility, rules, checklist, waves, closedWave } from '../data/golden-quill';
+import { at, rubric, gq, steps, timeline, eligibility, rules, checklist, waves, closedWave, slfDeal } from '../data/golden-quill';
 import { waLink } from '../data/site';
 import { copyText, toast } from './toast';
 import { initQuill, rp, waveNow, type AnswerSet } from './quill';
@@ -450,6 +450,7 @@ if (document.querySelector('#quill')) {
           'E-Book pengembangan diri dan contoh naskah Esai Juara 1',
           'Klaim seluruh bonus dan E-Sertifikat 100% gratis, karena pembayaran hanya sekali di awal saat pendaftaran',
           'Dokumen dan tautan bonus dibagikan serentak lewat grup WhatsApp resmi dan email peserta setelah pengumuman pemenang pada 6 Februari 2027',
+          `Bonus terpisah dari Media Partner: harga khusus ${slfDeal.special}/orang (normalnya ${slfDeal.normal}) untuk StudiLanjut Fest 3.0 Bandung, 23 Januari 2027. Daftar jalur Individu dan isi "Aksa Inovasi Indonesia" di kolom Asal Instansi: ${slfDeal.cta.href}`,
         ],
         more: { label: 'Lihat semua benefit', href: '#benefit' },
       }),

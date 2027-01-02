@@ -22,7 +22,7 @@ import sdgsCanvas from '../assets/brand/sdgs-canvas.webp';
 import sdgsEssay from '../assets/brand/sdgs-essay.webp';
 import qrGuidebook from '../assets/qrcode-guidebook.png';
 import qrDaftar from '../assets/qrcode-pendaftaran.png';
-import { gq, phases, timeline, waves, closedWave, topics, rubric, checklist, awards, benefits, steps, faqs, posters, eligibility, rules, topicChips } from '../data/golden-quill';
+import { gq, phases, timeline, waves, closedWave, topics, rubric, checklist, awards, benefits, steps, faqs, posters, eligibility, rules, topicChips, slfDeal } from '../data/golden-quill';
 import { impact, programs } from '../data/aksa';
 import { links, site } from '../data/site';
 
@@ -557,6 +557,48 @@ const pad = 'py-14 sm:py-20';
             ))
           }
         </ul>
+
+        <article class="reveal grid gap-6 rounded-3xl border-2 border-gold bg-champagne p-6 text-ink shadow-[0_20px_44px_rgb(0_0_0/0.22)] sm:p-8 lg:grid-cols-[1.15fr_0.85fr]" aria-labelledby="slf-deal-title">
+          <div class="flex min-w-0 flex-col gap-4">
+            <span class="w-fit rounded-full bg-gold px-3 py-1 text-[11px] font-extrabold tracking-wide text-ink">{slfDeal.badge}</span>
+            <h3 id="slf-deal-title" class="font-display text-[24px] font-bold leading-tight text-deep sm:text-[28px]">{slfDeal.title}</h3>
+            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-2">
+              <span class="text-base text-muted line-through">{slfDeal.normal}</span>
+              <span aria-hidden="true" class="text-muted">&rarr;</span>
+              <span class="font-display text-[34px] font-extrabold leading-none text-deep sm:text-[40px]">{slfDeal.special}<span class="text-base font-bold text-body">/orang</span></span>
+              <span class="rounded-full bg-deep px-3 py-1 text-xs font-bold text-white">{slfDeal.save}</span>
+            </div>
+            <dl class="grid gap-2 text-sm">
+              <div><dt class="inline font-bold text-deep">Jadwal dan lokasi: </dt><dd class="inline">{slfDeal.schedule}</dd></div>
+              <div><dt class="inline font-bold text-deep">Terbuka untuk: </dt><dd class="inline">{slfDeal.audience}</dd></div>
+            </dl>
+            <ul class="grid gap-2 text-sm sm:grid-cols-2">
+              {slfDeal.perks.map((x) => (
+                <li class="flex items-start gap-2">
+                  <svg class="mt-0.5 h-4 w-4 flex-none text-mint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+                  <span>{x}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="flex min-w-0 flex-col gap-4 rounded-2xl border border-line bg-white p-5">
+            <h4 class="text-base font-bold text-deep">Cara klaim</h4>
+            <ol class="grid gap-3 text-sm">
+              {slfDeal.steps.map((s, i) => (
+                <li class="flex items-start gap-3">
+                  <span class="grid h-6 w-6 flex-none place-items-center rounded-full bg-deep text-xs font-bold text-white">{i + 1}</span>
+                  <span>{s}</span>
+                </li>
+              ))}
+            </ol>
+            <p class="rounded-lg bg-canvas px-3 py-2 text-xs text-body">{slfDeal.quota}</p>
+            <div class="flex flex-col gap-2">
+              <a href={slfDeal.cta.href} target="_blank" rel="noopener noreferrer" class="btn btn-primary w-full text-center" data-track="slf_deal_daftar">{slfDeal.cta.label}</a>
+              <p class="text-xs text-muted">{slfDeal.cta.helper}</p>
+              <a href={slfDeal.post.href} target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm w-full text-center" data-track="slf_deal_post">{slfDeal.post.label}</a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
     </div>
