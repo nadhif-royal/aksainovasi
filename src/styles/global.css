@@ -2047,3 +2047,11 @@ html[data-menu='open'] #quill {
     transform: none !important;
   }
 }
+
+/* Layar sangat sempit: alamat email panjang boleh turun baris */
+@media (max-width: 359px) {
+  .contact-item {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
