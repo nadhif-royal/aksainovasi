@@ -323,6 +323,37 @@
 			nos: ["10", "11"]
 		}
 	];
+	const slfDeal = {
+		badge: "MEDIA PARTNER EXCLUSIVE DEAL",
+		title: "Diskon Eksklusif Studilanjut Fest 3.0 Bandung",
+		normal: "Rp120.000",
+		special: "Rp80.000",
+		save: "Hemat Rp40.000",
+		schedule: "Sabtu, 23 Januari 2027 | 09.00-16.00 WIB | Selah Hall, Kota Bandung",
+		audience: "Pelajar SMP, SMA/SMK/sederajat, mahasiswa aktif, dan gap year student se-Indonesia",
+		perks: [
+			"Insight persiapan kuliah dan beasiswa",
+			"Inspiring Sharing Session dan Focus Group Discussion (FGD)",
+			"Networking pelajar dan mahasiswa se-Indonesia",
+			"Konsumsi dan merchandise delegasi",
+			"National Certificate"
+		],
+		steps: [
+			"Daftar melalui tautan pendaftaran di bawah dan pilih jalur pendaftaran Individu.",
+			"Wajib isi \"Aksa Inovasi Indonesia\" pada kolom Asal Instansi sebagai referral Media Partner.",
+			"Bayar Rp80.000 sesuai instruksi pembayaran resmi StudiLanjut di formulir. Pembayaran bersifat non-refundable."
+		],
+		quota: "Kuota khusus Media Partner terbatas dan diprioritaskan berdasarkan urutan pembayaran (first come, first served). Jika kuota terpenuhi, harga spesial Rp80.000 langsung ditutup.",
+		cta: {
+			label: "Daftar Pakai Referral Aksa Inovasi",
+			href: "https://bit.ly/studilanjutfestbandung",
+			helper: "Wajib tulis \"Aksa Inovasi Indonesia\" di kolom Asal Instansi (Jalur Individu)"
+		},
+		post: {
+			label: "Lihat Postingan IG Kolaborasi",
+			href: "https://www.instagram.com/p/DhX3ewOI5vL/?fqnt=Nmg4ZDN3MmxwMzVt"
+		}
+	};
 
 // src/data/site.ts
 	const site = {
@@ -955,7 +986,8 @@
 					"Ribuan Template Desain Canva (Instagram Kit, portofolio visual, dan digital planner)",
 					"E-Book pengembangan diri dan contoh naskah Esai Juara 1",
 					"Klaim seluruh bonus dan E-Sertifikat 100% gratis, karena pembayaran hanya sekali di awal saat pendaftaran",
-					"Dokumen dan tautan bonus dibagikan serentak lewat grup WhatsApp resmi dan email peserta setelah pengumuman pemenang pada 6 Februari 2027"
+					"Dokumen dan tautan bonus dibagikan serentak lewat grup WhatsApp resmi dan email peserta setelah pengumuman pemenang pada 6 Februari 2027",
+					`Bonus terpisah dari Media Partner: harga khusus ${slfDeal.special}/orang (normalnya ${slfDeal.normal}) untuk StudiLanjut Fest 3.0 Bandung, 23 Januari 2027. Daftar jalur Individu dan isi "Aksa Inovasi Indonesia" di kolom Asal Instansi: ${slfDeal.cta.href}`
 				],
 				more: {
 					label: "Lihat semua benefit",

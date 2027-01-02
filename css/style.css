@@ -103,11 +103,13 @@ summary::-webkit-details-marker{display:none}
 .flex{display:flex}
 .grid{display:grid}
 .hidden{display:none}
+.inline{display:inline}
 .inline-block{display:inline-block}
 .inline-flex{display:inline-flex}
 .aspect-\[1648\/788\]{aspect-ratio:1648/788}
 .h-1\.5{height:calc(var(--spacing) * 1.5)}
 .h-2\.5{height:calc(var(--spacing) * 2.5)}
+.h-4{height:calc(var(--spacing) * 4)}
 .h-6{height:calc(var(--spacing) * 6)}
 .h-7{height:calc(var(--spacing) * 7)}
 .h-10{height:calc(var(--spacing) * 10)}
@@ -130,6 +132,8 @@ summary::-webkit-details-marker{display:none}
 .min-h-\[60px\]{min-height:60px}
 .min-h-\[60vh\]{min-height:60vh}
 .w-2\.5{width:calc(var(--spacing) * 2.5)}
+.w-4{width:calc(var(--spacing) * 4)}
+.w-6{width:calc(var(--spacing) * 6)}
 .w-7{width:calc(var(--spacing) * 7)}
 .w-9{width:calc(var(--spacing) * 9)}
 .w-10{width:calc(var(--spacing) * 10)}
@@ -179,6 +183,7 @@ summary::-webkit-details-marker{display:none}
 .flex-col{flex-direction:column}
 .flex-wrap{flex-wrap:wrap}
 .place-items-center{place-items:center}
+.items-baseline{align-items:baseline}
 .items-center{align-items:center}
 .items-end{align-items:flex-end}
 .items-start{align-items:flex-start}
@@ -409,6 +414,7 @@ summary::-webkit-details-marker{display:none}
 .text-ink\/80{color:#06281fcc}
 @supports (color:color-mix(in lab, red, red)){.text-ink\/80{color:color-mix(in oklab, var(--color-ink) 80%, transparent)}
 }
+.text-mint{color:var(--color-mint)}
 .text-muted{color:var(--color-muted)}
 .text-white{color:var(--color-white)}
 .uppercase{text-transform:uppercase}
@@ -429,6 +435,7 @@ summary::-webkit-details-marker{display:none}
 .shadow-\[0_12px_32px_rgb\(6_95_70\/0\.07\)\]{--tw-shadow:0 12px 32px var(--tw-shadow-color,#065f4612);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}
 .shadow-\[0_18px_40px_rgb\(6_95_70\/0\.25\)\]{--tw-shadow:0 18px 40px var(--tw-shadow-color,#065f4640);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}
 .shadow-\[0_18px_44px_rgb\(6_95_70\/0\.16\)\]{--tw-shadow:0 18px 44px var(--tw-shadow-color,#065f4629);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}
+.shadow-\[0_20px_44px_rgb\(0_0_0\/0\.22\)\]{--tw-shadow:0 20px 44px var(--tw-shadow-color,#00000038);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}
 .shadow-\[0_28px_56px_rgb\(6_95_70\/0\.26\)\]{--tw-shadow:0 28px 56px var(--tw-shadow-color,#065f4642);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}
 .shadow-\[0_32px_64px_rgb\(5_46_34\/0\.35\)\]{--tw-shadow:0 32px 64px var(--tw-shadow-color,#052e2259);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}
 .shadow-sm{--tw-shadow:0 1px 3px 0 var(--tw-shadow-color,#0000001a), 0 1px 2px -1px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}
@@ -500,6 +507,7 @@ summary::-webkit-details-marker{display:none}
 .sm\:p-5{padding:calc(var(--spacing) * 5)}
 .sm\:p-6{padding:calc(var(--spacing) * 6)}
 .sm\:p-7{padding:calc(var(--spacing) * 7)}
+.sm\:p-8{padding:calc(var(--spacing) * 8)}
 .sm\:px-2{padding-inline:calc(var(--spacing) * 2)}
 .sm\:px-5{padding-inline:calc(var(--spacing) * 5)}
 .sm\:px-6{padding-inline:calc(var(--spacing) * 6)}
@@ -528,6 +536,7 @@ summary::-webkit-details-marker{display:none}
 .sm\:text-\[28px\]{font-size:28px}
 .sm\:text-\[32px\]{font-size:32px}
 .sm\:text-\[34px\]{font-size:34px}
+.sm\:text-\[40px\]{font-size:40px}
 .sm\:text-\[42px\]{font-size:42px}
 .sm\:text-\[54px\]{font-size:54px}
 .sm\:text-\[60px\]{font-size:60px}
@@ -559,6 +568,7 @@ summary::-webkit-details-marker{display:none}
 .lg\:grid-cols-\[1\.1fr_0\.9fr\]{grid-template-columns:1.1fr .9fr}
 .lg\:grid-cols-\[1\.5fr_0\.8fr_1fr_1\.7fr\]{grid-template-columns:1.5fr .8fr 1fr 1.7fr}
 .lg\:grid-cols-\[1\.12fr_0\.88fr\]{grid-template-columns:1.12fr .88fr}
+.lg\:grid-cols-\[1\.15fr_0\.85fr\]{grid-template-columns:1.15fr .85fr}
 .lg\:grid-cols-\[1\.25fr_0\.75fr\]{grid-template-columns:1.25fr .75fr}
 .lg\:grid-cols-\[1fr_340px\]{grid-template-columns:1fr 340px}
 .lg\:grid-cols-\[300px_1fr\]{grid-template-columns:300px 1fr}
