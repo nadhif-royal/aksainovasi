@@ -354,6 +354,13 @@
 			href: "https://www.instagram.com/p/DhX3ewOI5vL/?fqnt=Nmg4ZDN3MmxwMzVt"
 		}
 	};
+	const proof = {
+		participants: "1.200+",
+		institutions: "370+",
+		asOf: "2 Januari 2027",
+		line: "peserta terdaftar dari 370+ sekolah dan perguruan tinggi di seluruh Indonesia, termasuk mahasiswa internasional yang berkuliah di Indonesia",
+		short: "1.200+ peserta terdaftar dari 370+ instansi se-Indonesia, termasuk mahasiswa internasional yang berkuliah di Indonesia"
+	};
 
 // src/data/site.ts
 	const site = {
@@ -1019,7 +1026,7 @@
 			question: "Siapa saja yang boleh mengikuti Golden Quill 2027?",
 			topic: "syarat peserta",
 			build: () => ({
-				text: "Golden Quill 2027 terbuka untuk tiga kelompok, baik secara individu (1 orang) maupun tim (2 sampai 3 orang), dan tim boleh lintas jurusan maupun lintas kampus.",
+				text: `Golden Quill 2027 terbuka untuk tiga kelompok, baik secara individu (1 orang) maupun tim (2 sampai 3 orang), dan tim boleh lintas jurusan maupun lintas kampus. Sampai ${proof.asOf} sudah ada ${proof.short}.`,
 				list: [...eligibility.map((e) => `${e.title}: ${e.text}`), ...rules.slice(1, 4)],
 				more: {
 					label: "Lihat ringkasan syarat",

@@ -168,6 +168,13 @@
 			issued: "Februari 2026, melalui OSS"
 		}
 	};
+	const proof = {
+		participants: "1.200+",
+		institutions: "370+",
+		asOf: "2 Januari 2027",
+		line: "peserta terdaftar dari 370+ sekolah dan perguruan tinggi di seluruh Indonesia, termasuk mahasiswa internasional yang berkuliah di Indonesia",
+		short: "1.200+ peserta terdaftar dari 370+ instansi se-Indonesia, termasuk mahasiswa internasional yang berkuliah di Indonesia"
+	};
 
 // src/data/aksa.ts
 	const impact = {
@@ -654,6 +661,7 @@
 					list: [
 						"Peserta: siswa SMA/SMK/MA, mahasiswa D3/D4/S1, dan pemuda umum usia 15 sampai 27 tahun, individu atau tim 2 sampai 3 orang",
 						w ? `Biaya sekarang (gelombang ${w.name}): ${rp(w.individu)} per karya untuk individu, ${rp(w.tim)} untuk tim` : "Pendaftaran sudah ditutup, pantau pengumuman di Instagram",
+						`Partisipasi: ${proof.short} (data per ${proof.asOf})`,
 						`Apresiasi: total hadiah jutaan rupiah dan benefit digital senilai ${gq.benefitValue} (bukan uang tunai)`,
 						`Naskah paling lambat ${timelineLine(/pengumpulan/i) || "31 Januari 2027"}, penjurian 1 sampai 5 Februari 2027, pengumuman pemenang 6 Februari 2027`
 					],
